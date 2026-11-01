@@ -1,0 +1,8 @@
+.modal { width: min(480px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 24px; border: 1.5px solid var(--color-border-strong); border-radius: var(--radius-card); background: var(--surface-card); box-shadow: var(--shadow-raised); color: var(--color-white); }
+.modal::backdrop { background: #040921b8; backdrop-filter: blur(4px); }
+.heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.heading h2 { font-size: 24px; font-weight: 900; font-style: italic; }
+.close { flex: 0 0 44px; height: 44px; border: 1px solid var(--color-border); background: var(--color-panel); font-size: 28px; border-radius: 4px; }
+@media (max-width: 899px) {
+  .sheet { width: min(560px, 100%); max-width: 100%; margin: auto auto 0; padding: 20px 20px calc(20px + env(safe-area-inset-bottom)); border-radius: 12px 12px 0 0; max-height: calc(100dvh - 16px); }
+}

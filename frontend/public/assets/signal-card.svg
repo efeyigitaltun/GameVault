@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="304" height="200" viewBox="0 0 304 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#196;&#176;ll&#195;&#188;strasyon" clip-path="url(#clip0_0_114)">
+<path id="Vector" d="M304 0H0V200H304V0Z" fill="#10233F"/>
+<path id="Vector_2" d="M206 128C236.928 128 262 102.928 262 72C262 41.0721 236.928 16 206 16C175.072 16 150 41.0721 150 72C150 102.928 175.072 128 206 128Z" fill="#245DA5"/>
+<path id="Vector_3" d="M285.874 42.9283C288.141 49.156 254.217 67.2205 210.104 83.2763C165.991 99.3322 128.393 107.299 126.126 101.072C123.859 94.844 157.783 76.7796 201.896 60.7237C246.009 44.6678 283.607 36.7006 285.874 42.9283Z" stroke="#A8CCF6"/>
+<path id="Vector_4" d="M0 172L51 141L111 179L187 148L260 177L304 151V200H0V172Z" fill="#09142D"/>
+<path id="Vector_5" d="M97 97L109 79L121 98L114 130H103L97 97Z" fill="#D9EEFF"/>
+<path id="Vector_6" d="M103 129L109 148L115 130L103 129Z" fill="#F5AC7C"/>
+<g id="Vector_7">
+<path d="M32 34H35ZM265 29H268ZM152 23H155Z" fill="black"/>
+<path d="M32 34H35M265 29H268M152 23H155" stroke-width="3" stroke="#DAF0FF"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_114">
+<rect width="304" height="200" fill="white"/>
+</clipPath>
+</defs>
+</svg>

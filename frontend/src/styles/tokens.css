@@ -1,0 +1,40 @@
+:root {
+  font-family: 'Inter Variable', Inter, sans-serif;
+  color: var(--color-white);
+  background: var(--color-deep);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --color-ink: #071629;
+  --color-white: #fff;
+  --color-cyan: #c2f0fc;
+  --color-blue: #1437d6;
+  --color-deep: #0d147e;
+  --color-panel: #0a217e;
+  --color-muted: #a8c6ee;
+  --color-red: #f6354d;
+  --color-border: #4264aa;
+  --color-border-strong: #729bdd;
+  --surface-card: linear-gradient(180deg, #18358b, #0c1d69);
+  --surface-navigation: linear-gradient(180deg, #152e79, #0a184f);
+  --surface-page: linear-gradient(#0a217e59, #0a217e59), linear-gradient(180deg, #79d2f1 0%, #1688ec 25%, #123dd9 58%, #0b1175 100%);
+  --shadow-navigation: 0 9px 22px #04092161;
+  --shadow-card: 0 6px 16px #04092142, inset 0 1px #c7e8ff1a;
+  --shadow-raised: 0 12px 28px #04092157, inset 0 1px #c7e8ff1a;
+  --shadow-control: inset 0 2px 5px #04092152;
+  --shadow-button: 0 4px 10px #0409213d;
+  --radius-card: 8px;
+  --radius-control: 4px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 28px;
+  --space-7: 32px;
+  --space-8: 48px;
+  --page-gutter: 64px;
+  --content-width: 1312px;
+}
+@media (max-width: 1100px) { :root { --page-gutter: 24px; } }
+@media (max-width: 599px) { :root { --page-gutter: 20px; } }

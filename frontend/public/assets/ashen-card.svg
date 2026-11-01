@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="304" height="200" viewBox="0 0 304 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#196;&#176;ll&#195;&#188;strasyon" clip-path="url(#clip0_0_122)">
+<path id="Vector" d="M304 0H0V200H304V0Z" fill="#352025"/>
+<path id="Vector_2" d="M152 127C180.167 127 203 104.167 203 76C203 47.8335 180.167 25 152 25C123.833 25 101 47.8335 101 76C101 104.167 123.833 127 152 127Z" fill="#D28757"/>
+<path id="Vector_3" d="M25 200L47 122L70 145L100 93L123 149L168 104L207 151L242 99L280 200H25Z" fill="#4B2E30"/>
+<path id="Vector_4" d="M119 200L129 105L152 57L175 105L185 200H119Z" fill="#151923"/>
+<g id="Vector_5">
+<path d="M152 69V159ZM131 107H173Z" fill="black"/>
+<path d="M152 69V159M131 107H173" stroke-width="5" stroke="#EFD3A4"/>
+</g>
+<g id="Vector_6">
+<path d="M23 24L26 28ZM264 55L269 58ZM228 18L230 23Z" fill="black"/>
+<path d="M23 24L26 28M264 55L269 58M228 18L230 23" stroke-width="3" stroke="#EDA56F"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_122">
+<rect width="304" height="200" fill="white"/>
+</clipPath>
+</defs>
+</svg>
