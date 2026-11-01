@@ -2,6 +2,8 @@
 
 1 Kasım 2026
 
+Bu belge ilk arayüz tesliminin kaydıdır. Güncel API bağlantısı ve çalıştırma adımları [sunucu notlarındadır](Backend_Ilk_Adim.md). Sabit oyun verileri sonraki adımda frontend'den kaldırılıp PostgreSQL'e taşındı.
+
 Konuk Keşfet → Oyun detayı akışı, mevcut Figma tasarımından React ve TypeScript'e aktarıldı. Bu adım yerel geliştirme içindir; FastAPI, veritabanı ve kullanıcı oturumu gerektirmez.
 
 ## Bu adımda çalışanlar

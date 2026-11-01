@@ -73,6 +73,7 @@ test('guest personal navigation and save actions require sign in', async ({ page
   await nav.getByRole('button', { name: 'Kütüphanem (giriş gerekli)', exact: true }).click();
   await expect(page.getByText('ÖNCE GİRİŞ YAPMALISIN', { exact: true })).toBeVisible();
   await expect(page).toHaveURL(/\/kesfet$/);
+  await page.screenshot({ path: `test-results/visual/${testInfo.project.name}-guest-notice.png` });
   await page.getByRole('button', { name: 'Uyarıyı kapat' }).click();
   await page.goto('/oyun/neon-rush');
   await page.getByRole('button', { name: /KAYDETMEK İÇİN GİRİŞ YAP|KÜTÜPHANEME EKLE/ }).click();
@@ -105,10 +106,14 @@ test('filter drafts cancel with Escape and restore keyboard focus', async ({ pag
 test('screens have no horizontal overflow, broken assets or runtime errors', async ({ page }, testInfo) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  page.on('response', (response) => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
+  page.on('response', (response) => {
+    const expectedMissingGame = response.status() === 404 && response.url().endsWith('/api/games/bilinmeyen');
+    if (response.status() >= 400 && !expectedMissingGame) errors.push(`${response.status()} ${response.url()}`);
+  });
   for (const path of ['/kesfet', '/oyun/echoes-of-eden', '/oyun/last-signal', '/oyun/bilinmeyen', '/bulunamayan-sayfa']) {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
+    if (path === '/kesfet') await expect(catalogue(page)).toHaveCount(4);
     await expect(page.locator('h1')).toBeVisible();
     const geometry = await page.evaluate(() => ({ viewport: window.innerWidth, width: document.documentElement.scrollWidth, images: [...document.images].filter((image) => image.getBoundingClientRect().width > 0).every((image) => image.complete && image.naturalWidth > 0) }));
     expect(geometry.width).toBeLessThanOrEqual(geometry.viewport);
@@ -118,4 +123,42 @@ test('screens have no horizontal overflow, broken assets or runtime errors', asy
     }
   }
   expect(errors).toEqual([]);
+});
+
+test('catalog loading and service failure recover with retry', async ({ page }, testInfo) => {
+  let release = () => {};
+  const gate = new Promise<void>((resolve) => { release = resolve; });
+  await page.route('**/api/games?*', async (route) => {
+    await gate;
+    await route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ detail: 'Temporarily unavailable' }) });
+  });
+  try {
+    await page.goto('/kesfet');
+    await expect(page.getByRole('heading', { name: 'OYUNLAR YÜKLENİYOR…', exact: true })).toBeVisible();
+  } finally { release(); }
+  await expect(page.getByRole('alert')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'SONUÇ BULUNAMADI.' })).not.toBeVisible();
+  await page.screenshot({ path: `test-results/visual/${testInfo.project.name}-catalog-error.png` });
+  await page.unroute('**/api/games?*');
+  await page.getByRole('button', { name: 'YENİDEN DENE' }).click();
+  await expect(catalogue(page)).toHaveCount(4);
+});
+
+test('detail connection failure is different from a missing game', async ({ page }) => {
+  await page.route('**/api/games/neon-rush', (route) => route.abort());
+  await page.goto('/oyun/neon-rush');
+  await expect(page.getByRole('alert')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'OYUN BULUNAMADI.' })).not.toBeVisible();
+  await page.unroute('**/api/games/neon-rush');
+  await page.getByRole('button', { name: 'YENİDEN DENE' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('NEON RUSH');
+});
+
+test('catalog metadata failure recovers without reloading the page', async ({ page }) => {
+  await page.route('**/api/catalog/options', (route) => route.fulfill({ status: 503, contentType: 'application/json', body: '{}' }));
+  await page.goto('/kesfet');
+  await expect(page.getByRole('alert')).toBeVisible();
+  await page.unroute('**/api/catalog/options');
+  await page.getByRole('button', { name: 'YENİDEN DENE' }).click();
+  await expect(catalogue(page)).toHaveCount(4);
 });

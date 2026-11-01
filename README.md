@@ -2,39 +2,45 @@
 
 Oyun keşfi, kişisel kütüphane, incelemeler ve oyun tercihlerine göre oyuncu karakteri.
 
-Aşama: ilk çalışan arayüz hazır. Konuk kullanıcı Keşfet'te arama/filtreleme yapıp oyun detaylarını açabilir. Şimdilik Figma'daki dört kurgusal örnek oyun kullanılıyor.
+Aşama: Keşfet ve oyun detayı FastAPI üzerinden PostgreSQL'e bağlı. Figma'daki dört kurgusal örnek oyun veritabanında saklanıyor; arama, filtreleme ve sıralama sunucuda yapılıyor.
 
-Arayüz: React + TypeScript + Vite, React Router ve CSS Modules. Sonraki aşama: FastAPI ve PostgreSQL.
+Arayüz: React + TypeScript + Vite, React Router ve CSS Modules. Sunucu: FastAPI, SQLAlchemy ve Alembic. Veritabanı: PostgreSQL 18.6 (Docker).
 
 - [Teknik plan](outputs/GameVault_Teknik_Plan.md)
 - [Son tasarım kontrolü](outputs/GameVault_Gelistirmeye_Gecis_Kontrolu.md)
 - [Figma tasarımı](https://www.figma.com/design/3NbQHueYtY5I2RdJyWUxVl)
 - [İlk arayüz adımı ve dosya düzeni](docs/Frontend_Ilk_Adim.md)
+- [Sunucu kurulumu, API ve veritabanı](docs/Backend_Ilk_Adim.md)
 
 ## Bilgisayarında çalıştır
 
-Node.js 24 ile doğrulandı. Proje klasöründe:
+Node.js 24 ve Python 3.11 ile doğrulandı. Bu bilgisayarda ilk kurulum tamamlandı. Docker Desktop açıkken proje klasöründe bir terminalde:
 
 ```powershell
-cd frontend
-npm ci
-npm run dev
+docker compose up -d --wait db
+backend/.venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8765 --reload
 ```
 
-Terminalin gösterdiği yerel bağlantıyı aç; varsayılan adres `http://localhost:5173`.
+İkinci terminalde:
+
+```powershell
+npm --prefix frontend run dev
+```
+
+Terminalin gösterdiği yerel bağlantıyı aç; varsayılan adres `http://localhost:5173`. [API belgeleri](http://127.0.0.1:8765/docs) sunucu açıkken erişilebilir. Yeni bilgisayarda ilk kurulum için [sunucu notlarını](docs/Backend_Ilk_Adim.md) izle.
 
 ## Kontroller
 
-`frontend` klasöründe:
+Proje klasöründe, PostgreSQL açıkken:
 
 ```powershell
-npm run build
-npx playwright install chromium
-npm run test:e2e
+backend/.venv/Scripts/python.exe -m pytest backend/tests -q
+npm --prefix frontend run build
+npm --prefix frontend run test:e2e
 ```
 
-Tarayıcı testleri 320, 390, 768 ve 1440 px genişliklerde katalog, oyun detayları, filtreler, konuk uyarıları ve klavye kullanımını denetler.
+Tarayıcı testleri API ve Vite'ı otomatik başlatır. 320, 390, 768 ve 1440 px genişliklerde katalog, oyun detayları, filtreler, konuk uyarıları, klavye kullanımı ve bağlantı hatası/yeniden deneme akışlarını denetler.
 
-Giriş, Google bağlantısı, kişisel veri kaydı ve yönetici paneli henüz kodlanmadı. Bu bölümlerin Figma tasarımları hazır; sunucu ve yetkilendirme sonraki adımlarda eklenecek. Yayın yapılmadı.
+Giriş, Google bağlantısı, kişisel veri kaydı ve yönetici paneli henüz kodlanmadı. Bu bölümlerin Figma tasarımları hazır; hesaplar ve yetkilendirme sonraki adımlarda eklenecek. Örnek puanlar ve inceleme önizlemeleri gerçek kullanıcı kayıtları değildir. Yayın yapılmadı.
 
-Her geliştirme adımını ayrı bir Git kaydıyla takip edeceğiz. Yerel çalışma dosyaları, bağımlılıklar ve gizli ortam değişkenleri `.gitignore` ile kapsam dışında tutulur. Ortam ayarları eklendiğinde gerçek değerler yerine `.env.example` dosyaları paylaşılır.
+Her geliştirme adımını ayrı bir Git kaydıyla takip edeceğiz. Yerel çalışma dosyaları, bağımlılıklar ve `.env` kapsam dışında tutulur. Örnek ayarlar `.env.example` dosyasındadır; gerçek yerel parola `scripts/prepare_env.py` ile oluşturulur.

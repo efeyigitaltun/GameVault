@@ -13,6 +13,9 @@
   --color-panel: #0a217e;
   --color-muted: #a8c6ee;
   --color-red: #f6354d;
+  --color-warning-accent: #f36f45;
+  --color-notice-text: #283b63;
+  --color-notice-border: #dce3ed;
   --color-border: #4264aa;
   --color-border-strong: #729bdd;
   --surface-card: linear-gradient(180deg, #18358b, #0c1d69);

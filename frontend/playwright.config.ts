@@ -1,4 +1,8 @@
 import { defineConfig } from '@playwright/test';
+import { fileURLToPath } from 'node:url';
+
+const backendDirectory = fileURLToPath(new URL('../backend', import.meta.url));
+const python = fileURLToPath(new URL(process.platform === 'win32' ? '../backend/.venv/Scripts/python.exe' : '../backend/.venv/bin/python', import.meta.url));
 
 export default defineConfig({
   testDir: './tests',
@@ -19,9 +23,14 @@ export default defineConfig({
     { name: 'mobile', use: { viewport: { width: 390, height: 844 } } },
     { name: 'narrow', use: { viewport: { width: 320, height: 780 } } },
   ],
-  webServer: {
+  webServer: [{
+    command: `"${python}" -m uvicorn app.main:app --host 127.0.0.1 --port 8765`,
+    cwd: backendDirectory,
+    url: 'http://127.0.0.1:8765/api/health',
+    reuseExistingServer: !process.env.CI,
+  }, {
     command: 'npm run dev -- --host 127.0.0.1 --port 5173 --strictPort',
     url: 'http://127.0.0.1:5173',
     reuseExistingServer: !process.env.CI,
-  },
+  }],
 });

@@ -3,8 +3,10 @@ import { useSearchParams } from 'react-router';
 import { Action, ActionLink } from '../components/Action';
 import { GameCard } from '../components/GameCard';
 import { Modal } from '../components/Modal';
-import { filterGames, genres, platforms, readFilters } from '../data/games';
-import type { CatalogFilters } from '../data/games';
+import { RequestState } from '../components/RequestState';
+import { readFilters } from '../lib/filters';
+import { useApi } from '../hooks/useApi';
+import type { CatalogFilters, CatalogOptions, Game, GameList } from '../types/catalog';
 import styles from './DiscoverPage.module.css';
 
 const sortLabels = { popular: 'Popülerlik', rating: 'Puan', name: 'Ad' };
@@ -13,7 +15,14 @@ export function DiscoverPage() {
   const [params, setParams] = useSearchParams();
   const filters = readFilters(params);
   const [draft, setDraft] = useState<CatalogFilters | null>(null);
-  const visibleGames = filterGames(filters);
+  const requestedPage = Number(params.get('sayfa') ?? 1);
+  const page = Number.isSafeInteger(requestedPage) && requestedPage >= 1 && requestedPage <= 100000 ? requestedPage : 1;
+  const apiParams = new URLSearchParams({ q: filters.query, genre: filters.genre, platform: filters.platform, sort: filters.sort, limit: '24', offset: String((page - 1) * 24) });
+  const catalog = useApi<GameList>(`/api/games?${apiParams}`, 150);
+  const options = useApi<CatalogOptions>('/api/catalog/options');
+  const featured = useApi<Game | null>('/api/games/featured');
+  const visibleGames = catalog.data?.items ?? [];
+  const { genres = [], platforms = [] } = options.data ?? {};
   const hasFilters = Boolean(filters.genre || filters.platform || filters.sort !== 'popular');
 
   useEffect(() => { document.title = 'Keşfet · GameVault'; }, []);
@@ -27,25 +36,31 @@ export function DiscoverPage() {
     setParams(nextParams, { replace });
   }
 
-  return <div className={styles.page}>
-    <div className={styles.heading}>
+  const heading = <div className={styles.heading}>
       <h1>SIRADAKİ FAVORİNİ BUL.</h1>
       <p><span className={styles.desktopSubtitle}>Yeni oyunları, öne çıkanları ve toplulukları keşfet.</span><span className={styles.mobileSubtitle}>Yeni oyunları ve öne çıkanları keşfet.</span></p>
-    </div>
+    </div>;
 
-    <section className={styles.feature} aria-labelledby="featured-game">
+  if (options.error || featured.error) {
+    return <div className={styles.page}>{heading}<RequestState error retry={() => { options.retry(); featured.retry(); catalog.retry(); }} /></div>;
+  }
+
+  return <div className={styles.page}>
+    {heading}
+
+    {featured.loading ? <RequestState title="HAFTANIN KEŞFİ YÜKLENİYOR…" /> : featured.data && <section className={styles.feature} aria-labelledby="featured-game">
       <div className={styles.featureInfo}>
         <p className={styles.eyebrow}>HAFTANIN KEŞFİ</p>
-        <h2 id="featured-game">ECHOES OF EDEN</h2>
-        <p className={styles.featureDescription}>Unutulmuş bir dünyanın izini sür. Her seçimde kendi hikâyeni yaz.</p>
-        <img className={styles.mobileFeatureCover} src="/assets/echoes-mobile-feature.svg" width="140" height="92.105" alt="" />
-        <ActionLink to="/oyun/echoes-of-eden" state={{ catalogSearch: params.size ? `?${params}` : '' }}>OYUNU İNCELE</ActionLink>
+        <h2 id="featured-game">{featured.data.title.toUpperCase()}</h2>
+        <p className={styles.featureDescription}>{featured.data.featureText ?? featured.data.description}</p>
+        <img className={styles.mobileFeatureCover} src={featured.data.artwork.featureMobile} width="140" height="92.105" alt="" />
+        <ActionLink to={`/oyun/${featured.data.slug}`} state={{ catalogSearch: params.size ? `?${params}` : '' }}>OYUNU İNCELE</ActionLink>
       </div>
-      <img className={styles.featureCover} src="/assets/echoes-feature.svg" width="364.8" height="240" alt="" />
-    </section>
+      <img className={styles.featureCover} src={featured.data.artwork.feature} width="364.8" height="240" alt="" />
+    </section>}
 
     <div className={styles.tools}>
-      <label className={styles.search}><span>Oyun ara</span><input type="search" aria-label="Oyun ara" placeholder="Oyun adı ara..." value={filters.query} onChange={(event) => updateFilters({ ...filters, query: event.target.value }, true)} /></label>
+      <label className={styles.search}><span>Oyun ara</span><input type="search" maxLength={100} aria-label="Oyun ara" placeholder="Oyun adı ara..." value={filters.query} onChange={(event) => updateFilters({ ...filters, query: event.target.value }, true)} /></label>
       <div className={styles.desktopFilters}>
         <label><span className="sr-only">Tür</span><select value={filters.genre} onChange={(event) => updateFilters({ ...filters, genre: event.target.value as CatalogFilters['genre'] })}>
           <option value="">Tüm türler</option>{genres.map((genre) => <option key={genre}>{genre}</option>)}
@@ -63,11 +78,15 @@ export function DiscoverPage() {
 
     {hasFilters && <div className={styles.filterSummary}><p>{filters.genre || 'Tüm türler'} · {filters.platform || 'Tüm platformlar'} · {sortLabels[filters.sort]}</p><button onClick={() => setParams({})}>Filtreleri temizle</button></div>}
 
-    {visibleGames.length ? <div className={styles.catalog} aria-label="Oyun kataloğu">
+    {catalog.loading ? <RequestState /> : catalog.error ? <RequestState error retry={catalog.retry} /> : visibleGames.length ? <div className={styles.catalog} aria-label="Oyun kataloğu">
       {visibleGames.map((game) => <GameCard key={game.slug} game={game} search={params.size ? `?${params}` : ''} />)}
     </div> : <section className={styles.empty}><h2>SONUÇ BULUNAMADI.</h2><p>Aramanı veya filtrelerini değiştirerek yeniden dene.</p><Action onClick={() => setParams({})}>ARAMAYI VE FİLTRELERİ TEMİZLE</Action></section>}
 
-    <div className={styles.catalogFooter}><p role="status" aria-live="polite">{visibleGames.length} oyun gösteriliyor</p><span aria-label="Sayfa 1">01</span></div>
+    {!catalog.loading && !catalog.error && <div className={styles.catalogFooter}><p role="status" aria-live="polite">{visibleGames.length} oyun gösteriliyor</p><span aria-label={`Sayfa ${page}`}>{String(page).padStart(2, '0')}</span></div>}
+    {catalog.data && (catalog.data.total > catalog.data.limit || page > 1) && <nav className={styles.pageActions} aria-label="Katalog sayfaları">
+      <Action disabled={page === 1} onClick={() => { const next = new URLSearchParams(params); next.set('sayfa', String(page - 1)); setParams(next); }}>ÖNCEKİ</Action>
+      <Action disabled={catalog.data.offset + catalog.data.limit >= catalog.data.total} onClick={() => { const next = new URLSearchParams(params); next.set('sayfa', String(page + 1)); setParams(next); }}>SONRAKİ</Action>
+    </nav>}
 
     {draft && <Modal title="FİLTRELER" sheet onClose={() => setDraft(null)}>
       <form className={styles.filterForm} onSubmit={(event) => { event.preventDefault(); updateFilters(draft); setDraft(null); }}>
