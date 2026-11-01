@@ -2,6 +2,8 @@
 
 1 Kasım 2026
 
+Bu belge katalog API'sinin ilk teslim kaydıdır. Güncel hesap ve oturum uçları ile test yalıtımı [hesap notlarında](Hesap_ve_Oturum.md) açıklanır.
+
 Keşfet ve oyun detayı artık FastAPI üzerinden PostgreSQL'den yükleniyor. Frontend'de oyun verisi veya bağlantı kesildiğinde devreye giren sabit katalog bulunmuyor.
 
 Kilitli alan uyarısı da beyaz zemin, koyu yazı ve altta turuncu çizgiyle güncellendi. Aynı okunaklı yüzey bağlantı hatalarında kullanılıyor.

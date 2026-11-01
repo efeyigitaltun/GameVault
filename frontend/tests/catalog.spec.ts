@@ -4,7 +4,8 @@ import type { Page } from '@playwright/test';
 const catalogue = (page: Page) => page.getByRole('link', { name: /oyununu incele/ });
 
 test('all cards and the weekly feature open their own game; deep links survive reload', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/giris');
+  await page.getByRole('link', { name: 'Konuk olarak devam et', exact: true }).click();
   await expect(page).toHaveURL(/\/kesfet$/);
   for (const title of ['Echoes of Eden', 'Neon Rush', 'Ashen Crown', 'Last Signal']) {
     await page.getByRole('link', { name: `${title} oyununu incele`, exact: true }).click();

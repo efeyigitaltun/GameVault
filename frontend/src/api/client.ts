@@ -1,7 +1,7 @@
 export class ApiError extends Error {
   status: number;
-  constructor(status: number) {
-    super('İstek tamamlanamadı.');
+  constructor(status: number, message = 'İstek tamamlanamadı.') {
+    super(message);
     this.name = 'ApiError';
     this.status = status;
   }

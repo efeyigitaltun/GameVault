@@ -3,6 +3,7 @@ import logging
 
 from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.responses import JSONResponse
+from fastapi.exceptions import RequestValidationError
 from sqlalchemy import func, select, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
@@ -11,6 +12,7 @@ from app.database import get_session
 from app.models import Game, Genre, Platform, game_genres, game_platforms
 from app.schemas import CatalogOptions, GameDetail, GameList
 from app.search import search_key
+from app.auth import router as auth_router
 
 DatabaseSession = Annotated[Session, Depends(get_session)]
 logger = logging.getLogger(__name__)
@@ -35,13 +37,22 @@ def game_data(game: Game, *, detailed: bool = False) -> dict:
 
 def create_app() -> FastAPI:
     application = FastAPI(title="GameVault API", version="0.1.0")
+    application.include_router(auth_router)
+
+    @application.exception_handler(RequestValidationError)
+    async def invalid_request(_request, error):
+        # Validation responses must never echo submitted passwords or tokens.
+        return JSONResponse(status_code=422, content={"detail": [
+            {"loc": list(item["loc"]), "msg": item["msg"], "type": item["type"]}
+            for item in error.errors()
+        ]})
 
     @application.exception_handler(SQLAlchemyError)
     async def database_error(_request, error):
         logger.error("Database operation failed (%s)", type(error).__name__)
         return JSONResponse(
             status_code=503,
-            content={"detail": "Oyun kataloğuna şu an ulaşılamıyor. Biraz sonra tekrar dene."},
+            content={"detail": "İşlem şu an tamamlanamıyor. Biraz sonra tekrar dene."},
             headers={"Retry-After": "5"},
         )
 

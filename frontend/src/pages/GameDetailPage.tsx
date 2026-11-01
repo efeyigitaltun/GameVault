@@ -4,9 +4,11 @@ import { Action, ActionLink } from '../components/Action';
 import { RequestState } from '../components/RequestState';
 import { useApi } from '../hooks/useApi';
 import type { Game } from '../types/catalog';
+import { useAuth } from '../auth/AuthContext';
 import styles from './GameDetailPage.module.css';
 
 export function GameDetailPage({ requireLogin }: { requireLogin: (section: string) => void }) {
+  const auth = useAuth();
   const { slug } = useParams();
   const location = useLocation();
   const request = useApi<Game>(`/api/games/${encodeURIComponent(slug ?? '')}`);
@@ -32,11 +34,12 @@ export function GameDetailPage({ requireLogin }: { requireLogin: (section: strin
         <p className={styles.rating}>★ {game.rating.toFixed(1)} / 5</p>
         <p className={styles.description}>{game.description}</p>
         <div className={styles.actions}>
-          <button className={styles.statusButton} onClick={() => requireLogin('Oyun durumunu seçmek')}>Oynamak istiyorum ▾</button>
-          <Action onClick={() => requireLogin('Oyununu kaydetmek')}><span className={styles.desktopSave}>KAYDETMEK İÇİN GİRİŞ YAP</span><span className={styles.mobileSave}>KÜTÜPHANEME EKLE</span></Action>
-          <div className={styles.mobileReview}><Action onClick={() => requireLogin('Puan vermek ve inceleme yazmak')}>PUAN VER VE İNCELE</Action></div>
+          <button disabled={Boolean(auth.user)} className={styles.statusButton} onClick={() => requireLogin('Oyun durumunu seçmek')}>Oynamak istiyorum ▾</button>
+          <Action disabled={Boolean(auth.user)} onClick={() => requireLogin('Oyununu kaydetmek')}><span className={styles.desktopSave}>{auth.user ? 'KÜTÜPHANEME EKLE' : 'KAYDETMEK İÇİN GİRİŞ YAP'}</span><span className={styles.mobileSave}>KÜTÜPHANEME EKLE</span></Action>
+          <div className={styles.mobileReview}><Action disabled={Boolean(auth.user)} onClick={() => requireLogin('Puan vermek ve inceleme yazmak')}>PUAN VER VE İNCELE</Action></div>
         </div>
         <p className={styles.tags}>{game.tags.join(' · ')}</p>
+        {auth.user && <p className={styles.description}>Oyun kaydetme ve puanlama henüz kullanıma açılmadı.</p>}
       </div>
     </section>
 
@@ -48,7 +51,7 @@ export function GameDetailPage({ requireLogin }: { requireLogin: (section: strin
         <dl><div><dt>Platform</dt><dd>{game.platforms.join(' · ')}</dd></div><div><dt>Dil</dt><dd>{game.languages.join(' · ')}</dd></div></dl>
       </section>
       <section id="reviews" className={styles.reviews} aria-labelledby="reviews-title">
-        <div className={styles.reviewHeading}><h2 id="reviews-title">OYUNCULAR NE DİYOR?</h2><div className={styles.desktopReview}><Action onClick={() => requireLogin('İnceleme yazmak')}>İNCELEME YAZ</Action></div></div>
+        <div className={styles.reviewHeading}><h2 id="reviews-title">OYUNCULAR NE DİYOR?</h2><div className={styles.desktopReview}><Action disabled={Boolean(auth.user)} onClick={() => requireLogin('İnceleme yazmak')}>İNCELEME YAZ</Action></div></div>
         {game.reviews.map((review) => <article key={review.author} className={styles.review}>
           <div><h3>{review.author}</h3><span aria-label={`${review.rating} / 5 yıldız`}>{'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}</span></div>
           <p>{review.text}</p>

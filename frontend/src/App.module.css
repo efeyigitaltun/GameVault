@@ -5,7 +5,7 @@
 .desktopNav { display: flex; align-items: center; gap: 30px; }
 .desktopNav a, .desktopNav button { display: flex; position: relative; gap: 6px; align-items: center; min-height: 48px; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 700; }
 .desktopNav button { color: var(--color-muted); }
-.desktopNav a::after { content: ''; position: absolute; bottom: 5px; left: 0; width: 100%; height: 3px; background: var(--color-red); }
+.desktopNav a.active::after { content: ''; position: absolute; bottom: 5px; left: 0; width: 100%; height: 3px; background: var(--color-red); }
 .desktopNav button:hover { color: var(--color-white); }
 .guest { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 700; }
 .main { max-width: calc(var(--content-width) + 2 * var(--page-gutter)); padding: 36px var(--page-gutter) 64px; margin: auto; outline: none; }
@@ -19,6 +19,9 @@
 .notice p { color: var(--color-notice-text); font-size: 14px; line-height: 1.5; margin-top: 6px; }
 .notice button { width: 44px; height: 44px; flex-shrink: 0; border: 0; background: none; font-size: 24px; }
 .notice button:focus-visible { outline-color: var(--color-deep); }
+.noticeLogin { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 700; color: var(--color-deep); }
+.noticeLogin:focus-visible { outline-color: var(--color-deep); }
+.guest > a { display: flex; align-items: center; min-height: 44px; }
 .mobileMenu { display: flex; flex-direction: column; gap: 8px; }
 .menuGuest { color: var(--color-muted); font-size: 12px; padding-bottom: 12px; }
 .mobileMenu a, .mobileMenu button { min-height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 12px; background: var(--color-panel); border: 1px solid var(--color-border); font-weight: 700; font-size: 14px; color: var(--color-cyan); }

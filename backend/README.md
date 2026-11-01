@@ -11,4 +11,4 @@ Kurulum ve günlük çalıştırma: [sunucu notları](../docs/Backend_Ilk_Adim.m
 - `requirements.lock`: doğrulanmış Python bağımlılık sürümleri.
 - `tests/`: gerçek PostgreSQL üzerinde izole test şemaları.
 
-Otomatik tablo oluşturma veya uygulama açılışında veri sıfırlama yoktur. Migration ve seed komutları açıkça çalıştırılır. Kullanıcı girişi ve yönetici yazma uçları sonraki aşamada eklenecek.
+Otomatik tablo oluşturma veya uygulama açılışında veri sıfırlama yoktur. Migration ve seed komutları açıkça çalıştırılır. Kayıt/giriş ve oturum uçları `app/auth.py` içindedir; yönetici yazma uçları sonraki aşamadadır. [Hesap ve oturum notları](../docs/Hesap_ve_Oturum.md).

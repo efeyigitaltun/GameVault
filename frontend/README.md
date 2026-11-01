@@ -8,6 +8,6 @@ Konuk Keşfet ve oyun detayı, `/api` isteklerini FastAPI'ye iletir. Geliştirme
 - `npx playwright install chromium`: ilk seferde test tarayıcısı kurulumu.
 - `npm run test:e2e`: masaüstü/tablet/mobil kullanıcı akışları.
 
-Tarayıcı testleri PostgreSQL'in çalışmasını ve migration/örnek veri kurulumunun tamamlanmasını gerektirir; API'yi otomatik başlatır.
+Tarayıcı testleri PostgreSQL'in çalışmasını gerektirir. Ayrı 8766/5174 portlarında, geçici test şemasında migration ve örnek veri kurup API'yi otomatik başlatır; gerçek hesaplara dokunmaz. [Hesap ve oturum](../docs/Hesap_ve_Oturum.md).
 
 [Proje başlangıcı](../README.md) · [Sunucu kurulumu](../docs/Backend_Ilk_Adim.md) · [İlk arayüz adımı](../docs/Frontend_Ilk_Adim.md)

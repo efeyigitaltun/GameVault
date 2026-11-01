@@ -1,8 +1,10 @@
 import { defineConfig } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
+import { randomUUID } from 'node:crypto';
 
 const backendDirectory = fileURLToPath(new URL('../backend', import.meta.url));
 const python = fileURLToPath(new URL(process.platform === 'win32' ? '../backend/.venv/Scripts/python.exe' : '../backend/.venv/bin/python', import.meta.url));
+process.env.GAMEVAULT_E2E_SCHEMA ??= `test_gamevault_${randomUUID().replaceAll('-', '')}`;
 
 export default defineConfig({
   testDir: './tests',
@@ -11,8 +13,9 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   workers: 2,
   reporter: 'list',
+  globalTeardown: './tests/global-teardown.ts',
   use: {
-    baseURL: 'http://127.0.0.1:5173',
+    baseURL: 'http://127.0.0.1:5174',
     browserName: 'chromium',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
@@ -24,13 +27,15 @@ export default defineConfig({
     { name: 'narrow', use: { viewport: { width: 320, height: 780 } } },
   ],
   webServer: [{
-    command: `"${python}" -m uvicorn app.main:app --host 127.0.0.1 --port 8765`,
+    command: `"${python}" -m app.e2e_server`,
     cwd: backendDirectory,
-    url: 'http://127.0.0.1:8765/api/health',
-    reuseExistingServer: !process.env.CI,
+    url: 'http://127.0.0.1:8766/api/health',
+    env: { GAMEVAULT_E2E_SCHEMA: process.env.GAMEVAULT_E2E_SCHEMA, AUTH_ALLOWED_ORIGINS: 'http://127.0.0.1:5174' },
+    reuseExistingServer: false,
   }, {
-    command: 'npm run dev -- --host 127.0.0.1 --port 5173 --strictPort',
-    url: 'http://127.0.0.1:5173',
-    reuseExistingServer: !process.env.CI,
+    command: 'npm run dev -- --host 127.0.0.1 --port 5174 --strictPort',
+    url: 'http://127.0.0.1:5174',
+    env: { GAMEVAULT_API_TARGET: 'http://127.0.0.1:8766' },
+    reuseExistingServer: false,
   }],
 });
