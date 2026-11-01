@@ -1,7 +1,7 @@
 from typing import Annotated, Literal
 import logging
 
-from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, HTTPException, Query, Response
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
 from sqlalchemy import func, select, text
@@ -12,32 +12,19 @@ from app.database import get_session
 from app.models import Game, Genre, Platform, game_genres, game_platforms
 from app.schemas import CatalogOptions, GameDetail, GameList
 from app.search import search_key
-from app.auth import router as auth_router
+from app.auth import router as auth_router, AuthSession, current_session
+from app.personal import router as personal_router
+from app.personal_models import LibraryEntry, Review
+from app.catalog import game_data, rating_stats, rating_totals
 
 DatabaseSession = Annotated[Session, Depends(get_session)]
 logger = logging.getLogger(__name__)
 
 
-def game_data(game: Game, *, detailed: bool = False) -> dict:
-    result = {
-        "slug": game.slug, "title": game.title,
-        "genre": game.genres[0].name if game.genres else "",
-        "theme": game.theme, "platforms": [item.name for item in game.platforms],
-        "rating": game.rating, "artwork": game.artwork,
-    }
-    if detailed:
-        result.update(
-            description=game.description, about=game.about,
-            languages=game.languages, mode=game.mode,
-            tags=[tag.name for tag in game.tags], reviews=game.review_previews,
-            feature_text=game.feature_text,
-        )
-    return result
-
-
 def create_app() -> FastAPI:
     application = FastAPI(title="GameVault API", version="0.1.0")
     application.include_router(auth_router)
+    application.include_router(personal_router)
 
     @application.exception_handler(RequestValidationError)
     async def invalid_request(_request, error):
@@ -93,22 +80,29 @@ def create_app() -> FastAPI:
             conditions.append(Game.genres.any(Genre.name == genre))
         if platform:
             conditions.append(Game.platforms.any(Platform.name == platform))
-        ordering = {"popular": Game.popularity.desc(), "rating": Game.rating.desc(), "name": Game.search_title.asc()}[sort]
+        ordering = {"popular": Game.popularity.desc(), "rating": func.coalesce(rating_totals.c.average, Game.rating).desc(), "name": Game.search_title.asc()}[sort]
         total = session.scalar(select(func.count()).select_from(Game).where(*conditions))
-        rows = session.scalars(select(Game).where(*conditions).order_by(ordering, Game.slug).limit(limit).offset(offset)).all()
-        return {"items": [game_data(game) for game in rows], "total": total, "limit": limit, "offset": offset}
+        rows = session.scalars(select(Game).outerjoin(rating_totals, rating_totals.c.game_id == Game.id).where(*conditions).order_by(ordering, Game.slug).limit(limit).offset(offset)).all()
+        metrics = rating_stats(session, [game.id for game in rows])
+        return {"items": [game_data(game, session, metrics=metrics.get(game.id, (0, 0, 0))) for game in rows], "total": total, "limit": limit, "offset": offset}
 
     @application.get("/api/games/featured", response_model=GameDetail | None, tags=["Catalog"])
     def featured(session: DatabaseSession):
         game = session.scalar(select(Game).where(Game.is_featured.is_(True), Game.is_archived.is_(False)))
-        return game_data(game, detailed=True) if game else None
+        return game_data(game, session, detailed=True) if game else None
 
     @application.get("/api/games/{slug}", response_model=GameDetail, tags=["Catalog"])
-    def game_detail(slug: str, session: DatabaseSession):
-        game = session.scalar(select(Game).where(Game.slug == slug, Game.is_archived.is_(False)))
+    def game_detail(slug: str, response: Response, session: DatabaseSession, owner: Annotated[AuthSession | None, Depends(current_session)]):
+        response.headers['Cache-Control'] = 'no-store'
+        game = session.scalar(select(Game).where(Game.slug == slug))
         if game is None:
             raise HTTPException(status_code=404, detail="Oyun bulunamadı.")
-        return game_data(game, detailed=True)
+        if game.is_archived:
+            owned = owner and (session.scalar(select(LibraryEntry.id).where(LibraryEntry.game_id == game.id, LibraryEntry.user_id == owner.user_id))
+                               or session.scalar(select(Review.id).where(Review.game_id == game.id, Review.user_id == owner.user_id)))
+            if not owned:
+                raise HTTPException(status_code=404, detail="Oyun bulunamadı.")
+        return game_data(game, session, detailed=True)
 
     return application
 

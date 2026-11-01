@@ -1,5 +1,6 @@
 from pydantic import BaseModel, ConfigDict
 from pydantic.alias_generators import to_camel
+from datetime import datetime
 
 
 class ApiModel(BaseModel):
@@ -29,6 +30,15 @@ class GameSummary(ApiModel):
     platforms: list[str]
     rating: float
     artwork: Artwork
+    rating_count: int = 0
+    is_demo_rating: bool = True
+    is_archived: bool = False
+
+
+class CommunityReview(ReviewPreview):
+    id: int
+    is_spoiler: bool
+    updated_at: datetime
 
 
 class GameDetail(GameSummary):
@@ -37,7 +47,9 @@ class GameDetail(GameSummary):
     languages: list[str]
     mode: str
     tags: list[str]
-    reviews: list[ReviewPreview]
+    reviews: list[CommunityReview]
+    preview_reviews: list[ReviewPreview]
+    review_count: int
     feature_text: str | None
 
 

@@ -19,7 +19,8 @@ def test_health_and_detail(catalog):
         response = client.get(f"/api/games/{slug}")
         assert response.status_code == 200
         assert response.json()["title"] == title
-        assert len(response.json()["reviews"]) == 2
+        assert response.json()["reviews"] == []
+        assert len(response.json()["previewReviews"]) == 2
         assert response.json()["artwork"]["cardMobile"].endswith("-mobile-card.svg")
     assert client.get("/api/games/no-such-game").status_code == 404
 

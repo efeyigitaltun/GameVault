@@ -12,7 +12,7 @@ Bu adımda e-posta/şifreyle kayıt, giriş, oturumu yeniden yükleme ve sunucud
 - Yenileme ve tarayıcıyı yeniden açmada oturum en fazla 7 gün korunur. Girişte eski tarayıcı oturumu değiştirilir.
 - Çıkış onayı iptal edilebilir. Çıkış isteği başarısız olursa kullanıcıya başarı gösterilmez; yeniden deneme sunulur. Başarılı çıkış sunucudaki oturum kaydını siler.
 - Konuk menüsündeki beyaz/turuncu uyarıdan Giriş yap'a geçilebilir. Başarılı girişten sonra istenen izinli iç sayfaya dönülür; dış adrese yönlendirme kabul edilmez.
-- Profil, oturum sahibinin gerçek kullanıcı adı/e-posta bilgisini gösterir. Kütüphane ve oyuncu karakteri üye başlangıç görünümleridir; kayıt/puanlama işlemleri sonraki adımdadır.
+- Profil, oturum sahibinin gerçek kullanıcı adı/e-posta bilgisini gösterir. Sonraki geliştirmede [kütüphane ve puanlama](Kutuphane_ve_Incelemeler.md) bağlandı; oyuncu karakteri hesaplaması henüz eklenmedi.
 
 Google girişi ve şifre yenileme düğmeleri henüz etkin değildir. E-posta gönderildiği veya doğrulandığı iddia edilmez; yeni hesabın doğrulama durumu `false` kalır.
 

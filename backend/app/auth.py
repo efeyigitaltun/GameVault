@@ -101,6 +101,14 @@ def require_account(session: Annotated[AuthSession | None, Depends(current_sessi
     return session
 
 
+def require_mutation(request: Request, session: Annotated[AuthSession, Depends(require_account)]) -> AuthSession:
+    same_origin(request)
+    provided = request.headers.get("x-csrf-token", "")
+    if not hmac.compare_digest(provided.encode("utf-8"), session.csrf_token.encode("ascii")):
+        raise HTTPException(403, "Oturum doğrulanamadı. Sayfayı yenileyip tekrar dene.")
+    return session
+
+
 def clear_cookie(response: Response):
     response.delete_cookie(COOKIE, path="/api", httponly=True, secure=get_settings().auth_cookie_secure, samesite="lax")
 

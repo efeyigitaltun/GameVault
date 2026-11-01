@@ -2,7 +2,7 @@
 
 Oyun keşfi, kişisel kütüphane, incelemeler ve oyun tercihlerine göre oyuncu karakteri.
 
-Aşama: Keşfet ve oyun detayı PostgreSQL'e bağlı. E-posta/şifreyle kayıt, giriş, kalıcı oturum ve çıkış çalışıyor. Giriş yapan kullanıcı kendi hesap bilgilerini görüntüleyebilir.
+Aşama: Keşfet ve oyun detayı PostgreSQL'e bağlı. Kayıt, giriş ve kalıcı oturumun yanında kişisel kütüphane, oyun durumları, puan verme ve inceleme yazma/düzenleme/silme çalışıyor. Profil gerçek oyun istatistiklerini gösteriyor.
 
 Arayüz: React + TypeScript + Vite, React Router ve CSS Modules. Sunucu: FastAPI, SQLAlchemy ve Alembic. Veritabanı: PostgreSQL 18.6 (Docker).
 
@@ -12,6 +12,7 @@ Arayüz: React + TypeScript + Vite, React Router ve CSS Modules. Sunucu: FastAPI
 - [İlk arayüz adımı ve dosya düzeni](docs/Frontend_Ilk_Adim.md)
 - [Sunucu kurulumu, API ve veritabanı](docs/Backend_Ilk_Adim.md)
 - [Hesap ve oturum aşaması](docs/Hesap_ve_Oturum.md)
+- [Kütüphane ve incelemeler](docs/Kutuphane_ve_Incelemeler.md)
 
 ## Bilgisayarında çalıştır
 
@@ -19,6 +20,7 @@ Node.js 24 ve Python 3.11 ile doğrulandı. Bu bilgisayarda ilk kurulum tamamlan
 
 ```powershell
 docker compose up -d --wait db
+backend/.venv/Scripts/python.exe -m alembic -c backend/alembic.ini upgrade head
 backend/.venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8765 --reload
 ```
 
@@ -40,8 +42,8 @@ npm --prefix frontend run build
 npm --prefix frontend run test:e2e
 ```
 
-Tarayıcı testleri 8766/5174 portlarında ayrı API ve Vite başlatır; rastgele bir PostgreSQL test şeması oluşturup temizler. 320, 390, 768 ve 1440 px genişliklerde katalog, hesaplar, oturum, konuk uyarıları, klavye ve bağlantı hatası akışlarını denetler.
+Tarayıcı testleri 8766/5174 portlarında ayrı API ve Vite başlatır; rastgele bir PostgreSQL test şeması oluşturup temizler. 320, 390, 768 ve 1440 px genişliklerde katalog, hesaplar, oturum, kütüphane, inceleme, konuk uyarıları, klavye ve bağlantı hatası akışlarını denetler. Puanlama testleri katalog sıralama testlerinden sonra çalışır; kayıt denemesi sınırını değiştirmeden aynı test hesabını farklı ekranlarda yeniden kullanır.
 
-Başlangıç adresi `/giris`; konuk olarak Keşfet'e geçilebilir. Şifre politikası 15–128 karakterdir. Google girişi, e-posta doğrulama ve şifre yenileme sonraki aşamada eklenecek. Kütüphane/karakter sayfaları üye için başlangıç görünümüyle açılır; oyun kaydetme, puan/inceleme ve yönetici işlemleri henüz kullanıma açık değildir. Örnek oyun puanları/incelemeleri gösterim verisidir. Yayın yapılmadı.
+Başlangıç adresi `/giris`; konuk olarak Keşfet'e geçilebilir. Şifre politikası 15–128 karakterdir. Google girişi, e-posta doğrulama, şifre yenileme, oyuncu karakteri hesaplama ve yönetici işlemleri sonraki aşamalardadır. Oyuncu karakteri sayfası en az 3 farklı oyun puanına doğru gerçek ilerlemeyi gösterir. Gerçek oyuncu puanları örnek puanlardan ayrı hesaplanır; örnek incelemeler açıkça etiketlenir. Yayın yapılmadı.
 
 Her geliştirme adımını ayrı bir Git kaydıyla takip edeceğiz. Yerel çalışma dosyaları, bağımlılıklar ve `.env` kapsam dışında tutulur. Örnek ayarlar `.env.example` dosyasındadır; gerçek yerel parola `scripts/prepare_env.py` ile oluşturulur.

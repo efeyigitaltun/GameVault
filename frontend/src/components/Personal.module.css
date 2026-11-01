@@ -1,0 +1,27 @@
+.form { display: flex; flex-direction: column; gap: 20px; }
+.form p { color: var(--color-cyan); line-height: 1.5; }
+.game { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.game > div { min-width: 0; }
+.game img { flex-shrink: 0; border-radius: 4px; }
+.game h3 { font-size: 22px; overflow-wrap: anywhere; }
+.game p { font-size: 13px; margin-top: 6px; }
+.rating { margin: 0; padding: 0; border: 0; min-width: 0; }
+.rating legend, .field { font-size: 14px; font-weight: 700; color: var(--color-cyan); }
+.stars { display: flex; gap: 12px; margin: 8px 0; }
+.stars label { position: relative; flex: 0 0 44px; height: 44px; }
+.stars input { position: absolute; opacity: 0; inset: 0; margin: 0; width: 44px; height: 44px; cursor: pointer; }
+.stars span { display: flex; align-items: center; justify-content: center; height: 44px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-panel); color: var(--color-cyan); font-size: 26px; }
+.stars input:checked + span { border: 2px solid var(--color-cyan); }
+.stars input:focus-visible + span { outline: 3px solid var(--color-cyan); outline-offset: 3px; }
+.form textarea, .select { width: 100%; min-width: 0; padding: 12px 16px; border: 1px solid var(--color-border); border-radius: 4px; background: var(--color-deep); color: var(--color-cyan); font: inherit; box-shadow: var(--shadow-control); }
+.form textarea { resize: vertical; min-height: 124px; font-size: 14px; line-height: 1.5; margin-top: -12px; }
+.form textarea::placeholder { color: var(--color-muted); }
+.form .hint { font-size: 12px; color: var(--color-muted); margin-top: -12px; }
+.checkbox { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 13px; color: var(--color-cyan); }
+.checkbox input { width: 20px; height: 20px; accent-color: var(--color-blue); flex-shrink: 0; }
+.actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.secondary { min-height: 44px; border: 1px solid var(--color-border); border-radius: 4px; background: var(--color-panel); color: var(--color-cyan); padding: 10px 14px; font-size: 13px; font-weight: 700; }
+.select { min-height: 48px; font-size: 13px; font-weight: 700; }
+.feedback { margin-bottom: 16px; padding: 14px; border-bottom: 4px solid var(--color-warning-accent); background: var(--color-white); color: var(--color-deep); font-size: 14px; line-height: 1.5; }
+.form .feedback { color: var(--color-deep); }
+@media (max-width: 599px) { .stars { gap: 4px; } .game h3 { font-size: 18px; } .actions { align-items: stretch; flex-direction: column-reverse; } .form { gap: 16px; } }

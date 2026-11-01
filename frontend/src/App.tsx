@@ -67,7 +67,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<StartPage />} />
         <Route path="/kesfet" element={<DiscoverPage />} />
-        <Route path="/oyun/:slug" element={<GameDetailPage requireLogin={requireLogin} />} />
+        <Route path="/oyun/:slug" element={<GameDetailPage key={auth.user?.id ?? 'guest'} requireLogin={requireLogin} />} />
         <Route path="/profil" element={<ProtectedPage section="profile" />} />
         <Route path="/kutuphanem" element={<ProtectedPage section="library" />} />
         <Route path="/karakterim" element={<ProtectedPage section="character" />} />

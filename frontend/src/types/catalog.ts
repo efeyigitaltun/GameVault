@@ -17,6 +17,9 @@ export interface GameSummary {
   platforms: string[];
   rating: number;
   artwork: Artwork;
+  ratingCount: number;
+  isDemoRating: boolean;
+  isArchived: boolean;
 }
 
 export interface Game extends GameSummary {
@@ -25,9 +28,21 @@ export interface Game extends GameSummary {
   languages: string[];
   mode: string;
   tags: string[];
-  reviews: { author: string; rating: number; text: string }[];
+  reviews: { id: number; author: string; rating: number; text: string; isSpoiler: boolean; updatedAt: string }[];
+  previewReviews: { author: string; rating: number; text: string }[];
+  reviewCount: number;
   featureText: string | null;
 }
+
+export type LibraryStatus = 'want_to_play' | 'playing' | 'completed' | 'paused' | 'dropped';
+export interface OwnReview { rating: number; text: string; isSpoiler: boolean }
+export interface PersonalGame { status: LibraryStatus | null; review: OwnReview | null }
+export interface LibraryItem { game: GameSummary; status: LibraryStatus; myRating: number | null }
+export interface LibraryList { items: LibraryItem[]; total: number; counts: Record<LibraryStatus, number>; limit: number; offset: number }
+export interface PersonalStats { libraryCount: number; completedCount: number; ratingCount: number; reviewCount: number }
+export const statusLabels: Record<LibraryStatus, string> = {
+  want_to_play: 'Oynamak istiyorum', playing: 'Oynuyorum', completed: 'Bitirdim', paused: 'Ara verdim', dropped: 'Bıraktım',
+};
 
 export interface GameList {
   items: GameSummary[];

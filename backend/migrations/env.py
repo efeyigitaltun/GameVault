@@ -4,6 +4,7 @@ from app.config import get_settings
 from app.database import Base, get_engine
 from app import models  # Registers the mapped tables in Base.metadata.
 from app import auth_models
+from app import personal_models
 
 config = context.config
 target_metadata = Base.metadata

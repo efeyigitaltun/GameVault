@@ -21,10 +21,12 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   projects: [
-    { name: 'desktop', use: { viewport: { width: 1440, height: 1080 } } },
-    { name: 'tablet', use: { viewport: { width: 768, height: 1024 } } },
-    { name: 'mobile', use: { viewport: { width: 390, height: 844 } } },
-    { name: 'narrow', use: { viewport: { width: 320, height: 780 } } },
+    { name: 'desktop', testIgnore: '**/personal.spec.ts', use: { viewport: { width: 1440, height: 1080 } } },
+    { name: 'tablet', testIgnore: '**/personal.spec.ts', use: { viewport: { width: 768, height: 1024 } } },
+    { name: 'mobile', testIgnore: '**/personal.spec.ts', use: { viewport: { width: 390, height: 844 } } },
+    { name: 'narrow', testIgnore: '**/personal.spec.ts', use: { viewport: { width: 320, height: 780 } } },
+    // Ratings change public sort order; run mutations after the demo-catalog checks.
+    { name: 'personal', testMatch: '**/personal.spec.ts', dependencies: ['desktop', 'tablet', 'mobile', 'narrow'] },
   ],
   webServer: [{
     command: `"${python}" -m app.e2e_server`,

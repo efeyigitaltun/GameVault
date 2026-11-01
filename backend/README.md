@@ -6,9 +6,14 @@ Kurulum ve günlük çalıştırma: [sunucu notları](../docs/Backend_Ilk_Adim.m
 
 - `app/main.py`: herkese açık, yalnızca okuma yapan katalog API'si.
 - `app/models.py`: oyun, tür, platform ve etiket ilişkileri.
+- `app/personal.py`: oturum sahibinin kütüphane, puan, inceleme ve istatistik uçları.
+- `app/personal_models.py`: kullanıcı–oyun başına tek kütüphane ve tek puan/inceleme kaydı.
+- `app/catalog.py`: gerçek puan ortalaması ve herkese açık inceleme gösterimi.
 - `migrations/`: sürümlü PostgreSQL tablo değişiklikleri.
 - `app/seed.py`: mevcut kayıtları değiştirmeden eksik örnek oyunları ekler.
 - `requirements.lock`: doğrulanmış Python bağımlılık sürümleri.
 - `tests/`: gerçek PostgreSQL üzerinde izole test şemaları.
 
 Otomatik tablo oluşturma veya uygulama açılışında veri sıfırlama yoktur. Migration ve seed komutları açıkça çalıştırılır. Kayıt/giriş ve oturum uçları `app/auth.py` içindedir; yönetici yazma uçları sonraki aşamadadır. [Hesap ve oturum notları](../docs/Hesap_ve_Oturum.md).
+
+`0003_library_reviews` migration'ı kişisel kayıt tablolarını ekler. Tüm kişisel değiştirme isteklerinde hesap oturumu, izinli Origin ve CSRF başlığı zorunludur. [Kütüphane ve inceleme notları](../docs/Kutuphane_ve_Incelemeler.md).
