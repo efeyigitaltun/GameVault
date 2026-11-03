@@ -31,12 +31,16 @@
 .form { display: grid; gap: 24px; min-width: 0; }
 .field { display: grid; gap: 10px; min-width: 0; }
 .field label { font-size: 14px; font-weight: 700; color: var(--color-cyan); }
-.field input, .field textarea { width: 100%; min-width: 0; min-height: 48px; padding: 12px 14px; border: 1px solid var(--color-border-strong); border-radius: 4px; background: var(--color-deep); color: var(--color-white); box-shadow: var(--shadow-control); font: inherit; }
+.field input, .field textarea, .field select { width: 100%; min-width: 0; min-height: 48px; padding: 12px 14px; border: 1px solid var(--color-border-strong); border-radius: 4px; background: var(--color-deep); color: var(--color-white); box-shadow: var(--shadow-control); font: inherit; }
 .field textarea { resize: vertical; line-height: 1.6; }
 .field input[aria-invalid="true"] { border-color: var(--color-warning-accent); }
 .field textarea::placeholder { color: var(--color-muted); }
 .field .hint { font-size: 12px; line-height: 1.5; color: var(--color-muted); overflow-wrap: anywhere; }
 .feedback { max-width: 760px; padding: 16px; border-radius: 4px; border-bottom: 4px solid var(--color-warning-accent); background: var(--color-white); color: var(--color-deep); line-height: 1.5; }
 .feedback:focus-visible { outline-color: var(--color-deep); }
+.privacySettings, .privacySummary { display: grid; gap: 12px; width: 100%; border-top: 1px solid var(--color-border); padding-top: 20px; }
+.privacySettings h3, .privacySummary h3 { font-size: 13px; color: var(--color-cyan); }
+.privacySettings p, .privacySummary p, .privacyHint { font-size: 12px; line-height: 1.6; color: var(--color-muted); }
+.privacySummary a { justify-self: start; }
 @media (max-width: 599px) { .formActions { flex-direction: column-reverse; } .formActions > *, .profileActions > * { width: 100%; } .profileActions { width: 100%; } }
 @media (max-width: 599px) { .panel { padding: 20px; } }

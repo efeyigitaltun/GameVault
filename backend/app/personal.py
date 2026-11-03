@@ -135,9 +135,14 @@ def stats(db: Database, owner: Owner):
 def library(db: Database, owner: Owner, q: Annotated[str, Query(max_length=100)] = '',
             status: Status | None = None, sort: Literal['newest', 'name'] = 'newest',
             limit: Annotated[int, Query(ge=1, le=100)] = 24, offset: Annotated[int, Query(ge=0)] = 0):
+    return library_data(db, owner.user_id, q=q, status=status, sort=sort, limit=limit, offset=offset)
+
+
+def library_data(db, user_id, *, q='', status=None, sort='newest', limit=24, offset=0, public=False):
+    visibility = [Game.is_archived.is_(False)] if public else []
     counts = dict.fromkeys(STATUSES, 0)
-    counts.update(dict(db.execute(select(LibraryEntry.status, func.count()).where(LibraryEntry.user_id == owner.user_id).group_by(LibraryEntry.status)).all()))
-    conditions = [LibraryEntry.user_id == owner.user_id]
+    counts.update(dict(db.execute(select(LibraryEntry.status, func.count()).join(Game).where(LibraryEntry.user_id == user_id, *visibility).group_by(LibraryEntry.status)).all()))
+    conditions = [LibraryEntry.user_id == user_id, *visibility]
     if status:
         conditions.append(LibraryEntry.status == status)
     if query := search_key(q.strip()):
@@ -145,7 +150,7 @@ def library(db: Database, owner: Owner, q: Annotated[str, Query(max_length=100)]
     total = db.scalar(select(func.count()).select_from(LibraryEntry).join(Game).where(*conditions))
     ordering = Game.search_title.asc() if sort == 'name' else LibraryEntry.created_at.desc()
     rows = db.execute(select(LibraryEntry, Game, Review.rating).join(Game, Game.id == LibraryEntry.game_id)
-        .outerjoin(Review, (Review.game_id == Game.id) & (Review.user_id == owner.user_id))
+        .outerjoin(Review, (Review.game_id == Game.id) & (Review.user_id == user_id))
         .where(*conditions).order_by(ordering, LibraryEntry.id.desc()).limit(limit).offset(offset)).all()
     metrics = rating_stats(db, [game.id for _, game, _ in rows])
     return {'items': [{'game': game_data(game, db, metrics=metrics.get(game.id, (0, 0, 0))), 'status': entry.status, 'my_rating': rating}

@@ -16,7 +16,7 @@ Kaydedilen görsel profilde, masaüstü üst menüde ve mobil menü penceresinde
 - EXIF yönü uygulanır; yeni piksel görüntüsü 512×512 WebP olarak kodlanır. Orijinal dosya adı, EXIF/GPS ve diğer metadata kaydedilmez.
 - `0005_avatars` migration'ı `profiles` tablosuna `avatar_key`, `avatar_version`, `avatar_image` ekler. Küçük normalize edilmiş görsel PostgreSQL `bytea` alanında tutulur; mevcut veritabanı yedeğine dâhildir. Fotoğraf baytları normal oturum sorgularında yüklenmez (`deferred`).
 - Hazır avatar veya başharf seçimi kaydedildiğinde önceki fotoğraf baytları temizlenir. Dosya yoluyla erişim ve yükleme klasörü yoktur.
-- Fotoğraflar Gemini'ye gönderilen tercih verisine eklenmez. Bu aşamada yüklenen görsel yalnızca oturum sahibine servis edilir; başka kullanıcıya açık profil/görsel paylaşımı sonraki gizlilik adımında ayrıca ele alınacaktır.
+- Fotoğraflar Gemini'ye gönderilen tercih verisine eklenmez. Kişisel görsel ucu yalnızca oturum sahibine servis edilir. Profil açıkça herkese açık yapıldığında ayrı bir paylaşım ucu görünürlük kontrolüyle görseli sunar; [gizlilik notları](Gizlilik_ve_Paylasilan_Profil.md).
 
 ## API
 

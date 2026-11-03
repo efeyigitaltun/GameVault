@@ -9,6 +9,8 @@ export interface Account {
   displayName: string;
   bio: string;
   avatar: { key: string; url: string } | null;
+  isPublic: boolean;
+  libraryIsPublic: boolean;
   isEmailVerified: boolean;
 }
 interface AuthResult { user: Account | null; csrfToken: string | null }

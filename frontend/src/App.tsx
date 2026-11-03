@@ -9,6 +9,7 @@ import { GameDetailPage } from './pages/GameDetailPage';
 import { ActionLink } from './components/Action';
 import { RequestState } from './components/RequestState';
 import { UserAvatar } from './components/UserAvatar';
+import { PublicPlayerPage } from './pages/PublicPlayerPage';
 import styles from './App.module.css';
 
 const sections = [
@@ -70,6 +71,7 @@ export default function App() {
         <Route path="/kesfet" element={<DiscoverPage />} />
         <Route path="/oyun/:slug" element={<GameDetailPage key={auth.user?.id ?? 'guest'} requireLogin={requireLogin} />} />
         <Route path="/profil" element={<ProtectedPage section="profile" />} />
+        <Route path="/oyuncu/:username" element={<PublicPlayerPage />} />
         <Route path="/kutuphanem" element={<ProtectedPage section="library" />} />
         <Route path="/karakterim" element={<ProtectedPage section="character" />} />
         <Route path="*" element={<section className={styles.notFound}><h1>SAYFA BULUNAMADI.</h1><p>Aradığın sayfaya ulaşılamıyor.</p><ActionLink to="/kesfet">KEŞFET'E DÖN</ActionLink></section>} />

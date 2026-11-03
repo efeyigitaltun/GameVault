@@ -21,6 +21,7 @@ class User(Base):
 
 class Profile(Base):
     __tablename__ = "profiles"
+    __table_args__ = (CheckConstraint('NOT library_is_public OR is_public', name='ck_profile_library_visibility'),)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
     username: Mapped[str] = mapped_column(String(24))
     username_key: Mapped[str] = mapped_column(String(24), unique=True)
@@ -29,7 +30,8 @@ class Profile(Base):
     avatar_key: Mapped[str | None] = mapped_column(String(24))
     avatar_version: Mapped[str | None] = mapped_column(String(64))
     avatar_image: Mapped[bytes | None] = mapped_column(LargeBinary, deferred=True)
-    is_public: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true())
+    is_public: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
+    library_is_public: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
     user: Mapped[User] = relationship(back_populates="profile")
 
 

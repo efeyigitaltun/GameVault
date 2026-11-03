@@ -58,6 +58,8 @@ class Account(ApiModel):
     display_name: str
     bio: str
     avatar: AccountAvatar | None
+    is_public: bool
+    library_is_public: bool
     is_email_verified: bool
 
 
@@ -81,7 +83,8 @@ class AuthResult(ApiModel):
 
 def account(user: User) -> dict:
     return {"id": user.id, "email": user.email, "username": user.profile.username,
-            "display_name": user.profile.display_name, "bio": user.profile.bio, "avatar": avatar_info(user.profile), "is_email_verified": user.is_email_verified}
+            "display_name": user.profile.display_name, "bio": user.profile.bio, "avatar": avatar_info(user.profile),
+            "is_public": user.profile.is_public, "library_is_public": user.profile.library_is_public, "is_email_verified": user.is_email_verified}
 
 
 def same_origin(request: Request):

@@ -7,9 +7,10 @@ import { Action } from './Action';
 import { Modal } from './Modal';
 import { AvatarEditor } from './AvatarEditor';
 import { UserAvatar } from './UserAvatar';
+import { PrivacyEditor } from './PrivacyEditor';
 import styles from '../pages/AccountPage.module.css';
 
-export function ProfileEditor({ user, onClose, onSaved, onAvatarSaved }: { user: Account; onClose: () => void; onSaved: (user: Account) => void; onAvatarSaved: (user: Account) => void }) {
+export function ProfileEditor({ user, onClose, onSaved, onAvatarSaved, onPrivacySaved }: { user: Account; onClose: () => void; onSaved: (user: Account) => void; onAvatarSaved: (user: Account) => void; onPrivacySaved: (user: Account) => void }) {
   const auth = useAuth();
   const [displayName, setDisplayName] = useState(user.displayName);
   const [bio, setBio] = useState(user.bio);
@@ -17,7 +18,8 @@ export function ProfileEditor({ user, onClose, onSaved, onAvatarSaved }: { user:
   const [error, setError] = useState('');
   const [invalidName, setInvalidName] = useState(false);
   const [avatarOpen, setAvatarOpen] = useState(false);
-  const [avatarReturned, setAvatarReturned] = useState(false);
+  const [privacyOpen, setPrivacyOpen] = useState(false);
+  const [returnFocus, setReturnFocus] = useState<string>();
   const errorRef = useRef<HTMLParagraphElement>(null);
   useEffect(() => { if (error) errorRef.current?.focus(); }, [error]);
 
@@ -41,10 +43,11 @@ export function ProfileEditor({ user, onClose, onSaved, onAvatarSaved }: { user:
     } finally { setBusy(false); }
   }
 
-  function returnToProfile() { setAvatarOpen(false); setAvatarReturned(true); }
-  if (avatarOpen) return <AvatarEditor user={user} onClose={returnToProfile} onSaved={(updated) => { onAvatarSaved(updated); returnToProfile(); }} />;
+  function returnToProfile(selector: string) { setAvatarOpen(false); setPrivacyOpen(false); setReturnFocus(selector); }
+  if (avatarOpen) return <AvatarEditor user={user} onClose={() => returnToProfile('#profile-avatar-change')} onSaved={(updated) => { onAvatarSaved(updated); returnToProfile('#profile-avatar-change'); }} />;
+  if (privacyOpen) return <PrivacyEditor user={user} onClose={() => returnToProfile('#profile-privacy-change')} onSaved={(updated) => { onPrivacySaved(updated); returnToProfile('#profile-privacy-change'); }} />;
 
-  return <Modal locked={busy} title="PROFİLİNİ DÜZENLE" onClose={onClose} initialFocusSelector={avatarReturned ? '#profile-avatar-change' : undefined}>
+  return <Modal locked={busy} title="PROFİLİNİ DÜZENLE" onClose={onClose} initialFocusSelector={returnFocus}>
     <form className={styles.form} onSubmit={save} noValidate aria-busy={busy}>
       {error && <p ref={errorRef} tabIndex={-1} className={styles.feedback} role="alert" id="profile-error">{error}</p>}
       <div className={styles.avatarSettings}>
@@ -65,6 +68,7 @@ export function ProfileEditor({ user, onClose, onSaved, onAvatarSaved }: { user:
         <button type="button" className={styles.secondary} disabled={busy} onClick={onClose}>VAZGEÇ</button>
         <Action type="submit" disabled={busy}>{busy ? 'KAYDEDİLİYOR…' : 'PROFİLİ KAYDET'}</Action>
       </div>
+      <div className={styles.privacySettings}><h3>Gizlilik</h3><p>Profil: {user.isPublic ? 'Herkese açık' : 'Yalnızca ben'} · Kütüphane: {user.libraryIsPublic ? 'Herkese açık' : 'Yalnızca ben'}</p><button id="profile-privacy-change" type="button" className={styles.secondary} disabled={busy} onClick={() => setPrivacyOpen(true)}>GİZLİLİĞİ DÜZENLE</button><p>Gizlilik ayarın kendi penceresinde kaydedilir.</p></div>
     </form>
   </Modal>;
 }
