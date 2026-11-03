@@ -83,6 +83,7 @@ def test_private_requests_require_session_origin_and_csrf(catalog, players):
     with TestClient(a.app) as guest:
         assert guest.get('/api/me/library').status_code == 401
         assert guest.get('/api/me/stats').status_code == 401
+        assert guest.get('/api/me/character').status_code == 401
         assert guest.put('/api/me/reviews/echoes-of-eden', json={'rating': 4}, headers=headers).status_code == 401
         assert guest.delete('/api/me/library/echoes-of-eden', headers=headers).status_code == 401
 
@@ -106,3 +107,31 @@ def test_archived_history_stays_readable_only_for_owner(players):
     assert b.get('/api/games/echoes-of-eden').status_code == 404
     assert a.put('/api/me/reviews/echoes-of-eden', json={'rating': 5}, headers=headers).status_code == 409
     assert a.delete('/api/me/library/echoes-of-eden', headers=headers).status_code == 204
+
+
+def test_character_is_private_and_updates_with_rating_edit_delete_and_archive(players):
+    a, headers, b, _, engine = players
+    empty = a.get('/api/me/character')
+    assert empty.status_code == 200 and empty.headers['Cache-Control'] == 'no-store'
+    assert empty.json()['status'] == 'insufficient' and empty.json()['ratingCount'] == 0
+    for slug, rating in [('echoes-of-eden', 5), ('neon-rush', 2), ('last-signal', 4)]:
+        assert a.put(f'/api/me/reviews/{slug}', json={'rating': rating}, headers=headers).status_code == 200
+    # Re-saving the same game does not count as another rated game.
+    a.put('/api/me/reviews/last-signal', json={'rating': 5}, headers=headers)
+    result = a.get('/api/me/character').json()
+    assert result['status'] == 'ready' and result['ratingCount'] == 3
+    assert result['preferences'][0]['key'] == 'exploration'
+    assert result['preferences'][0]['strength'] == 'trend'
+    assert all(item['key'] != 'competition' for item in result['preferences'])
+    # Query parameters cannot select a different user's private data.
+    assert b.get('/api/me/character?userId=1').json()['ratingCount'] == 0
+    with Session(engine) as db, db.begin():
+        db.scalar(select(Game).where(Game.slug == 'echoes-of-eden')).is_archived = True
+    assert a.get('/api/me/character').json() == result
+    a.put('/api/me/reviews/last-signal', json={'rating': 1}, headers=headers)
+    changed = a.get('/api/me/character').json()
+    exploration = next(item for item in changed['preferences'] if item['key'] == 'exploration')
+    assert exploration['strength'] == 'hint' and len(exploration['evidence']) == 1
+    a.delete('/api/me/reviews/last-signal', headers=headers)
+    result = a.get('/api/me/character').json()
+    assert result['status'] == 'insufficient' and result['ratingCount'] == 2 and result['preferences'] == []

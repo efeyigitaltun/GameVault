@@ -95,6 +95,41 @@ for (const [name, width, height] of [['desktop', 1440, 1080], ['tablet', 768, 10
     await expect(page.getByText('Henüz kayıtlı oyunun yok.', { exact: true })).toBeVisible();
     await page.goto('/karakterim');
     await expect(page.getByText(/İlerlemen: 1 \/ 3/)).toBeVisible();
+    await expect(page.getByRole('progressbar', { name: 'Puanlanan oyun ilerlemesi' })).toHaveAttribute('value', '1');
+    await page.screenshot({ path: `test-results/visual/${name}-character-start.png`, fullPage: true });
+    const { csrfToken } = await (await page.request.get('/api/auth/me')).json();
+    const headers = { Origin: 'http://127.0.0.1:5174', 'X-CSRF-Token': csrfToken };
+    for (const [slug, rating] of [['neon-rush', 2], ['last-signal', 5]] as const) {
+      expect((await page.request.put(`/api/me/reviews/${slug}`, { headers, data: { rating } })).ok()).toBe(true);
+    }
+    await page.reload();
+    const exploration = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Keşif', exact: true }) });
+    await expect(exploration.getByText('ORTAK TERCİH', { exact: true })).toBeVisible();
+    await expect(exploration.getByRole('link', { name: /Echoes of Eden/ })).toBeVisible();
+    await expect(exploration.getByRole('link', { name: /Last Signal/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Rekabet', exact: true })).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.screenshot({ path: `test-results/visual/${name}-character-ready.png`, fullPage: true });
+    await page.getByText('Nasıl hesaplanıyor?', { exact: true }).click();
+    await expect(page.getByText(/Sıralamada 5 yıldız 2/)).toBeVisible();
+    await exploration.getByRole('link', { name: /Last Signal/ }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('LAST SIGNAL');
+    await page.goto('/karakterim');
+    expect((await page.request.put('/api/me/reviews/last-signal', { headers, data: { rating: 1 } })).ok()).toBe(true);
+    await page.getByRole('button', { name: 'YENİDEN HESAPLA', exact: true }).click();
+    await expect(exploration.getByText('İLK İPUCU · 1 OYUN', { exact: true })).toBeVisible();
+    await expect(exploration.getByRole('link', { name: /Last Signal/ })).toHaveCount(0);
+    await page.route('**/api/me/character', (route) => route.fulfill({ status: 503, contentType: 'application/json', body: '{}' }));
+    await page.getByRole('button', { name: 'YENİDEN HESAPLA', exact: true }).click();
+    await expect(page.getByRole('alert')).toContainText('ŞU AN ULAŞILAMIYOR.');
+    await page.unroute('**/api/me/character');
+    await page.getByRole('button', { name: 'YENİDEN DENE', exact: true }).click();
+    await expect(exploration).toBeVisible();
+    for (const slug of ['neon-rush', 'last-signal']) {
+      expect((await page.request.delete(`/api/me/reviews/${slug}`, { headers })).status()).toBe(204);
+    }
+    await page.getByRole('button', { name: 'YENİDEN HESAPLA', exact: true }).click();
+    await expect(page.getByText(/İlerlemen: 1 \/ 3/)).toBeVisible();
     await page.goto('/profil');
     await expect(page.getByText('Puan verdiğin oyun', { exact: true }).locator('..').locator('dd')).toHaveText('1');
     await expect(page.getByText('Kütüphanendeki oyun', { exact: true }).locator('..').locator('dd')).toHaveText('0');

@@ -40,6 +40,22 @@ export interface PersonalGame { status: LibraryStatus | null; review: OwnReview 
 export interface LibraryItem { game: GameSummary; status: LibraryStatus; myRating: number | null }
 export interface LibraryList { items: LibraryItem[]; total: number; counts: Record<LibraryStatus, number>; limit: number; offset: number }
 export interface PersonalStats { libraryCount: number; completedCount: number; ratingCount: number; reviewCount: number }
+export interface CharacterResult {
+  status: 'insufficient' | 'ready';
+  minimumRatings: number;
+  ratingCount: number;
+  likedCount: number;
+  unmappedLikedCount: number;
+  title: string;
+  summary: string;
+  preferences: {
+    key: string;
+    label: string;
+    description: string;
+    strength: 'hint' | 'trend';
+    evidence: { slug: string; title: string; rating: number }[];
+  }[];
+}
 export const statusLabels: Record<LibraryStatus, string> = {
   want_to_play: 'Oynamak istiyorum', playing: 'Oynuyorum', completed: 'Bitirdim', paused: 'Ara verdim', dropped: 'Bıraktım',
 };
