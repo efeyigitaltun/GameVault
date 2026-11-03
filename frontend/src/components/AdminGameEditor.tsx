@@ -4,7 +4,7 @@ import { useAuth } from '../auth/AuthContext';
 import { ApiError, mutateJson } from '../api/client';
 import { Action } from './Action';
 import { Modal } from './Modal';
-import { coverLabels } from '../types/admin';
+import { coverLabels, gameModes, gameThemes } from '../types/admin';
 import type { AdminGame, AdminGameInput } from '../types/admin';
 import styles from '../pages/AdminPage.module.css';
 
@@ -19,9 +19,16 @@ export function AdminGameEditor({ game, onClose, onSaved }: { game?: AdminGame; 
   const [error, setError] = useState('');
   const errorRef = useRef<HTMLParagraphElement>(null);
   useEffect(() => { if (error) errorRef.current?.focus(); }, [error]);
-  const textField = (key: 'title' | 'slug' | 'theme' | 'mode' | 'description' | 'about' | 'featureText', label: string, max: number, multiline = false, required = true) => <label className={styles.field}>{label}{multiline
+  const textField = (key: 'title' | 'slug' | 'description' | 'about' | 'featureText', label: string, max: number, multiline = false, required = true) => <label className={styles.field}>{label}{multiline
     ? <textarea value={draft[key] ?? ''} onChange={(event) => setDraft({ ...draft, [key]: event.target.value })} maxLength={max} required={required} rows={key === 'about' ? 5 : 3} />
     : <input value={draft[key] ?? ''} onChange={(event) => setDraft({ ...draft, [key]: event.target.value })} maxLength={max} required={required} readOnly={key === 'slug' && Boolean(game)} pattern={key === 'slug' ? '[a-z0-9]+(-[a-z0-9]+)*' : undefined} />}</label>;
+  const selectField = (key: 'theme' | 'mode', label: string, choices: string[]) => {
+    const options = [...new Set([...choices, ...(game?.[key] ? [game[key]] : [])])];
+    return <div className={styles.field}><label htmlFor={`admin-game-${key}`}>{label}</label><select id={`admin-game-${key}`} required value={draft[key]} onChange={(event) => setDraft({ ...draft, [key]: event.target.value })}>
+      <option value="" disabled>{label} seç</option>
+      {options.map((value) => <option value={value} key={value}>{value}</option>)}
+    </select></div>;
+  };
 
   async function save(event: FormEvent) {
     event.preventDefault();
@@ -47,7 +54,7 @@ export function AdminGameEditor({ game, onClose, onSaved }: { game?: AdminGame; 
         {textField('title', 'Oyun adı', 200)}
         {textField('slug', 'Bağlantı adı', 120)}
         <p className={styles.hint}>Örnek: yeni-oyun. Küçük İngilizce harf, rakam ve tire kullan. Kaydettikten sonra değişmez.</p>
-        <div className={styles.columns}>{textField('theme', 'Tema', 100)}{textField('mode', 'Oynanış modu', 64)}</div>
+        <div className={styles.columns}>{selectField('theme', 'Tema', gameThemes)}{selectField('mode', 'Oynanış modu', gameModes)}</div>
         {textField('description', 'Kısa açıklama', 2000, true)}
         {textField('about', 'Oyun hakkında', 10000, true)}
         <div className={styles.columns}>{Object.entries({ genres: 'Ana tür', platforms: 'Platformlar', languages: 'Diller', tags: 'Etiketler · İsteğe bağlı' }).map(([key, label]) => <label className={styles.field} key={key}>{label}<input value={names[key as keyof typeof names]} onChange={(event) => setNames({ ...names, [key]: event.target.value })} maxLength={key === 'genres' ? 64 : 778} required={key !== 'tags'} /></label>)}</div>

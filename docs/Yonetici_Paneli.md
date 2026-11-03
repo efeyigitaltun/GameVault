@@ -7,6 +7,7 @@ Adres: `/yonetim`. Yalnızca etkin `admin` hesabı erişir. Masaüstünde üstte
 ## Yapılabilen işlemler
 
 - Oyun ekleme ve düzenleme: ad, kalıcı bağlantı adı, ana tür, tema, platform, dil, etiket, açıklamalar ve oynanış modu.
+- Tema ve oynanış modu açılır listelerden seçilir. Tema için hikâye, rekabet, aksiyon, keşif, strateji, gizem, hayatta kalma, iş birliği, rahatlatıcı ve yaratıcılık seçenekleri vardır. Mod için tek oyunculu, çevrimiçi/yerel çok oyunculu, kooperatif ve tek/çok oyunculu seçenekleri sunulur. Eski bir oyunun farklı değeri varsa düzenleme sırasında mevcut seçim olarak korunur.
 - Hazır kapak seçimi. Yeni oyun için genel GameVault kapağı var; özel kapak yükleme bu sürümde yok.
 - Keşfet'in popülerlik sırası için sıralama önceliği belirleme. Bu değer puanı veya oyuncu sayısını değiştirmez.
 - Haftanın keşfini değiştirme. Aynı anda yalnızca bir oyun seçilebilir; önceki seçim aynı işlemde kaldırılır.
