@@ -61,7 +61,7 @@ test('avatar waves move automatically without a button for either motion prefere
 test('home fits common viewport heights for guests and administrators without hiding controls', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'This test covers desktop and mobile sizes in one matrix.');
   test.setTimeout(60000);
-  const sizes = [[1440, 900], [1366, 620], [1280, 560], [1024, 600], [768, 660], [390, 844], [390, 664], [320, 780], [320, 640]];
+  const sizes = [[1440, 900], [1366, 620], [1280, 560], [1024, 600], [768, 1024], [768, 660], [390, 844], [390, 664], [320, 780], [320, 640]];
   async function assertFits(label: string) {
     const viewport = page.viewportSize()!;
     const dimensions = await page.evaluate(() => ({ height: document.documentElement.scrollHeight, width: document.documentElement.scrollWidth }));
@@ -76,7 +76,9 @@ test('home fits common viewport heights for guests and administrators without hi
         return { top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right };
       });
       expect(textBox.top, label + ': wordmark top edge').toBeGreaterThanOrEqual(0);
+      expect(textBox.top, label + ': wordmark fills to top edge').toBeLessThanOrEqual(8);
       expect(textBox.bottom, label + ': entire GAMEVAULT within height').toBeLessThanOrEqual(viewport.height);
+      expect(textBox.bottom, label + ': wordmark fills to bottom edge').toBeGreaterThanOrEqual(viewport.height - 8);
       expect(textBox.left, label + ': wordmark left edge').toBeGreaterThanOrEqual(0);
       expect(textBox.right, label + ': wordmark right edge').toBeLessThanOrEqual(viewport.width);
     }
