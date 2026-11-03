@@ -4,7 +4,7 @@ Oyun keşfi, kişisel kütüphane, incelemeler ve oyun tercihlerine göre oyuncu
 
 Aşama: Keşfet ve oyun detayı PostgreSQL'e bağlı. Kayıt, giriş ve kalıcı oturumun yanında kişisel kütüphane, oyun durumları, puan verme ve inceleme yazma/düzenleme/silme çalışıyor. Profil gerçek oyun istatistiklerini gösteriyor. Oyuncu karakteri, kullanıcının puanlarından dayanak oyunları gösteren bir tercih özeti çıkarıyor.
 
-İsteğe bağlı Gemini yorumu eklendi: tüm oyun puanları JSON olarak sunucudan gönderilir, doğrulanan son yanıt özel olarak saklanır. Yerel API anahtarı henüz eklenmediği için canlı Gemini doğrulaması bekliyor; sahte sağlayıcı yanıtlarıyla test edilir.
+İsteğe bağlı Gemini yorumu eklendi: tüm oyun puanları JSON olarak sunucudan gönderilir, doğrulanan son yanıt özel olarak saklanır. Yerel anahtarla Gemini 3.5 Flash-Lite üzerinden örnek puanlarla canlı JSON yanıtı doğrulandı. Kullanıcının kendi yorumunu başlatması için en az 3 farklı oyun puanı gerekir. Otomatik testler gerçek sağlayıcı çağrısı yapmaz.
 
 Arayüz: React + TypeScript + Vite, React Router ve CSS Modules. Sunucu: FastAPI, SQLAlchemy ve Alembic. Veritabanı: PostgreSQL 18.6 (Docker).
 

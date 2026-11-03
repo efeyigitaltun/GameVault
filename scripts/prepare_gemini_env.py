@@ -8,7 +8,7 @@ missing = []
 if 'GEMINI_API_KEY' not in keys:
     missing.append('GEMINI_API_KEY=')
 if 'GEMINI_MODEL' not in keys:
-    missing.append('GEMINI_MODEL=gemini-3.8-flash')
+    missing.append('GEMINI_MODEL=gemini-3.5-flash-lite')
 if missing:
     with destination.open('a', encoding='utf-8') as output:
         output.write('\n# Gemini (server only; never use VITE_ for this key)\n' + '\n'.join(missing) + '\n')

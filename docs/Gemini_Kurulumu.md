@@ -5,7 +5,7 @@
 ## Anahtarını ekle
 
 1. [Google AI Studio API anahtarları](https://aistudio.google.com/api-keys) sayfasına kendi Google hesabınla gir. **Create API key / API anahtarı oluştur** seçeneğiyle anahtar oluştur; istenirse bir proje seç veya oluştur. Hesabının kota ve ücretlendirme durumunu AI Studio'dan kontrol et.
-2. Projenin kökündeki, Git tarafından yok sayılan `.env` dosyasında `GEMINI_API_KEY=` satırının sağına anahtarı yapıştır. Anahtarı sohbete veya frontend dosyalarına yazma. `GEMINI_MODEL=gemini-3.8-flash` ilk model ayarıdır; hesabında erişilebilir başka bir structured-output modeliyle değiştirilebilir.
+2. Projenin kökündeki, Git tarafından yok sayılan `.env` dosyasında `GEMINI_API_KEY=` satırının sağına anahtarı yapıştır. Anahtarı sohbete veya frontend dosyalarına yazma. `GEMINI_MODEL=gemini-3.5-flash-lite` canlı denemede doğrulanan ilk model ayarıdır; hesabında erişilebilir başka bir structured-output modeliyle değiştirilebilir.
 3. FastAPI sunucusunu yeniden başlat. Anahtar/model ayarları açılışta okunur. Arayüzü yeniden derlemek gerekmez.
 4. En az 3 farklı oyuna puan ver. **Oyuncu Karakterim → Gönderilecek oyun verilerini gör** bölümünü incele ve **Gemini ile yorumla** düğmesine bas.
 
@@ -46,7 +46,9 @@ Kullanıcı kimliği, adı, e-postası, şifresi, oturum bilgileri, inceleme met
 
 ## Doğrulama durumu
 
-Gerçek API anahtarı henüz yok. Bağlantı ve hata davranışları sahte HTTP yanıtlarıyla test edilir; bunlar canlı Gemini testi sayılmaz. Gerçek anahtar eklendikten sonra ilk canlı yorum birlikte kontrol edilmelidir. Arayüz testleri gerçek anahtarı devre dışı bırakır ve Google'a veri göndermez.
+3 Kasım 2026'da yerel anahtarla Gemini 3.5 Flash-Lite üzerinden üç örnek oyunun deneme puanlarına gerçek yanıt alındı; JSON şeması ve dayanak adresleri doğrulandı. Örnek sonuç hiçbir kullanıcı hesabına yazılmadı. Kullanıcının kendi sonucu için en az üç farklı oyunu puanlaması gerekir. Gemini 3.8 Flash bu denemede yoğunluk nedeniyle 503 döndürdü; Gemini 2.5 Flash ise yeni hesaplara kapalı olduğunu bildirdi. Kullanılabilir model ve kota hesaba/zamana göre değişebilir.
+
+Sunucu testleri ayrıca sahte HTTP yanıtlarıyla hata davranışlarını denetler. Arayüz testleri gerçek anahtarı devre dışı bırakır ve Google'a veri göndermez. Canlı bağlantının başarılı olması, üretilen her yorumun doğru olduğu anlamına gelmez; örneklerde özellikle az sayıda oyundan yapılan genel çıkarımlar kullanıcı tarafından kontrol edilmelidir.
 
 ## Resmî kaynaklar
 
