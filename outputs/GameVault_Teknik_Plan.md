@@ -2,6 +2,12 @@
 
 31 Ekim 2026 · Planlama aşaması
 
+## 3 Kasım 2026 durum güncellemesi
+
+Çalışan yerel sürümde Keşfet/oyun detayı, kayıt/oturum, kütüphane, puan/inceleme, profil/avatarlı fotoğraf, paylaşım gizliliği, oyuncu karakteri ve isteğe bağlı Gemini yorumu tamamlandı. Yönetici panelinde oyun ekleme/düzenleme, hazır kapak seçimi, haftanın keşfi ve geçmişi koruyan arşivleme var. İlk yönetici hesabı açık atamayla etkinleştirilir; normal üyeler katalog yönetemez.
+
+Sıradaki işler: Google ile giriş, e-posta doğrulama ve şifre yenileme; özel oyun kapağı yükleme; yayın ortamı ve son cihaz/tarayıcı kontrolleri. Aşağıdaki adım tablosu ilk planı korur; güncel uygulama ayrıntıları [ana README](../README.md) ve [yönetici notlarında](../docs/Yonetici_Paneli.md).
+
 ## Teknoloji kararı
 
 İlk tercih FastAPI ve PostgreSQL. React deneyimine uygun olarak arayüzü TypeScript ile geliştireceğiz.

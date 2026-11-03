@@ -23,7 +23,7 @@ def game_data(game: Game, db, *, detailed=False, metrics=None) -> dict:
         "slug": game.slug, "title": game.title, "genre": game.genres[0].name if game.genres else "",
         "theme": game.theme, "platforms": [item.name for item in game.platforms], "artwork": game.artwork,
         "rating": round(average, 1) if count else game.rating, "rating_count": count,
-        "is_demo_rating": count == 0, "is_archived": game.is_archived,
+        "is_demo_rating": count == 0 and game.is_demo, "is_archived": game.is_archived,
     }
     if detailed:
         rows = db.execute(select(Review, Profile.username).join(Profile, Profile.user_id == Review.user_id)

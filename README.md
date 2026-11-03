@@ -18,6 +18,7 @@ Arayüz: React + TypeScript + Vite, React Router ve CSS Modules. Sunucu: FastAPI
 - [Oyuncu karakteri ve hesaplama kuralları](docs/Oyuncu_Karakteri.md)
 - [Gemini anahtarı ve yapay zekâ yorumu](docs/Gemini_Kurulumu.md)
 - [Profil düzenleme](docs/Profil_Duzenleme.md)
+- [Yönetici paneli ve ilk yönetici ataması](docs/Yonetici_Paneli.md)
 - [Hazır avatarlar ve fotoğraf yükleme](docs/Avatar_ve_Fotograf.md)
 - [Gizlilik ve paylaşılan profil](docs/Gizlilik_ve_Paylasilan_Profil.md)
 
@@ -51,6 +52,6 @@ npm --prefix frontend run test:e2e
 
 Tarayıcı testleri 8766/5174 portlarında ayrı API ve Vite başlatır; rastgele bir PostgreSQL test şeması oluşturup temizler. 320, 390, 768 ve 1440 px genişliklerde katalog, hesaplar, oturum, kütüphane, inceleme, konuk uyarıları, klavye ve bağlantı hatası akışlarını denetler. Puanlama testleri katalog sıralama testlerinden sonra çalışır; kayıt denemesi sınırını değiştirmeden aynı test hesabını farklı ekranlarda yeniden kullanır.
 
-Başlangıç adresi `/giris`; konuk olarak Keşfet'e geçilebilir. Şifre politikası 15–128 karakterdir. Profilde hazır avatar veya kırpılabilen fotoğraf kaydedilebilir. Profil/kütüphane paylaşımı varsayılan olarak kapalıdır; kullanıcı ayrı ayrı açabilir. `/oyuncu/{username}` görünümü gizliliği sunucuda uygular; e-posta ve oyuncu karakteri/Gemini yorumu kişisel kalır. Google girişi, e-posta doğrulama, şifre yenileme ve yönetici işlemleri sonraki aşamalardadır. Oyuncu karakteri en az 3 farklı oyun puanından sonra, 4–5 yıldız verilen oyunların tür/tema/etiketleri üzerinden açıklanabilir tercih ipuçları gösterir; puan değişince yeniden hesaplanır. Gerçek oyuncu puanları örnek puanlardan ayrı hesaplanır; örnek incelemeler açıkça etiketlenir. Yayın yapılmadı.
+Başlangıç adresi `/giris`; konuk olarak Keşfet'e geçilebilir. Şifre politikası 15–128 karakterdir. Profilde hazır avatar veya kırpılabilen fotoğraf kaydedilebilir. Profil/kütüphane paylaşımı varsayılan olarak kapalıdır; kullanıcı ayrı ayrı açabilir. `/oyuncu/{username}` görünümü gizliliği sunucuda uygular; e-posta ve oyuncu karakteri/Gemini yorumu kişisel kalır. `/yonetim` panelinde yönetici oyun ekleyebilir, düzenleyebilir, haftanın keşfini seçebilir ve arşivleyebilir; kullanıcı geçmişi korunur. İlk yönetici ataması açık yerel komutla yapılır. Google girişi, e-posta doğrulama ve şifre yenileme sonraki aşamalardadır. Oyuncu karakteri en az 3 farklı oyun puanından sonra, 4–5 yıldız verilen oyunların tür/tema/etiketleri üzerinden açıklanabilir tercih ipuçları gösterir; puan değişince yeniden hesaplanır. Gerçek oyuncu puanları örnek puanlardan ayrı hesaplanır; örnek incelemeler açıkça etiketlenir. Yayın yapılmadı.
 
 Her geliştirme adımını ayrı bir Git kaydıyla takip edeceğiz. Yerel çalışma dosyaları, bağımlılıklar ve `.env` kapsam dışında tutulur. Örnek ayarlar `.env.example` dosyasındadır; gerçek yerel parola `scripts/prepare_env.py` ile oluşturulur.

@@ -8,7 +8,7 @@ import { Modal } from '../components/Modal';
 import styles from './AuthPage.module.css';
 
 export function safeNext(value: string | null) {
-  return value && (['/kesfet', '/profil', '/kutuphanem', '/karakterim'].includes(value) || /^\/oyun\/[a-z0-9-]+$/.test(value)) ? value : '/kesfet';
+  return value && (['/kesfet', '/profil', '/kutuphanem', '/karakterim', '/yonetim'].includes(value) || /^\/oyun\/[a-z0-9-]+$/.test(value)) ? value : '/kesfet';
 }
 
 export function AuthPage({ register = false }: { register?: boolean }) {

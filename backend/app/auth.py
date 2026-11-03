@@ -2,7 +2,7 @@ from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import hmac
 import secrets
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
@@ -61,6 +61,7 @@ class Account(ApiModel):
     is_public: bool
     library_is_public: bool
     is_email_verified: bool
+    role: Literal['user', 'admin']
 
 
 class ProfileInput(ApiModel):
@@ -84,7 +85,7 @@ class AuthResult(ApiModel):
 def account(user: User) -> dict:
     return {"id": user.id, "email": user.email, "username": user.profile.username,
             "display_name": user.profile.display_name, "bio": user.profile.bio, "avatar": avatar_info(user.profile),
-            "is_public": user.profile.is_public, "library_is_public": user.profile.library_is_public, "is_email_verified": user.is_email_verified}
+            "is_public": user.profile.is_public, "library_is_public": user.profile.library_is_public, "is_email_verified": user.is_email_verified, "role": user.role}
 
 
 def same_origin(request: Request):

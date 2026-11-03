@@ -14,6 +14,8 @@ from app.config import get_settings
 from app.database import get_session
 from app.main import create_app
 from app.seed import seed_demo
+from app.auth import password_hasher
+from app.auth_models import Profile, User
 
 
 def checked_schema(value: str) -> str:
@@ -50,6 +52,11 @@ def main():
             command.upgrade(config, "head")
         with Session(engine) as session, session.begin():
             seed_demo(session)
+            # Known credentials exist ONLY in this disposable, checked test schema.
+            manager = User(email='catalog-admin@example.com', role='admin',
+                           password_hash=password_hasher.hash('Disposable admin test passphrase!'))
+            manager.profile = Profile(username='CatalogAdmin', username_key='catalogadmin', display_name='Katalog Yöneticisi')
+            session.add(manager)
         app = create_app()
 
         def test_session():

@@ -131,6 +131,10 @@ test('register, restore session, reject duplicate and wrong password, logout and
   expect((await (await page.request.get('/api/account')).json()).displayName).toBe(visibleName);
   await exerciseAvatar(page, testInfo.project.name);
   await exercisePrivacy(page, testInfo.project.name);
+  await page.goto('/yonetim');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('YÖNETİCİ YETKİSİ GEREKLİ');
+  expect((await page.request.get('/api/admin/games')).status()).toBe(403);
+  await expect(page.getByRole('link', { name: 'Yönetim', exact: true })).toHaveCount(0);
 });
 
 test('auth forms have validation, guest access and responsive layout', async ({ page }, testInfo) => {

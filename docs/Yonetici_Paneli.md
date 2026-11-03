@@ -1,0 +1,53 @@
+# Yönetici paneli
+
+3 Kasım 2026
+
+Adres: `/yonetim`. Yalnızca etkin `admin` hesabı erişir. Masaüstünde üstte **Yönetim**, mobilde **Menü → Yönetim** bağlantısı görünür.
+
+## Yapılabilen işlemler
+
+- Oyun ekleme ve düzenleme: ad, kalıcı bağlantı adı, ana tür, tema, platform, dil, etiket, açıklamalar ve oynanış modu.
+- Hazır kapak seçimi. Yeni oyun için genel GameVault kapağı var; özel kapak yükleme bu sürümde yok.
+- Keşfet'in popülerlik sırası için sıralama önceliği belirleme. Bu değer puanı veya oyuncu sayısını değiştirmez.
+- Haftanın keşfini değiştirme. Aynı anda yalnızca bir oyun seçilebilir; önceki seçim aynı işlemde kaldırılır.
+- Oyun adıyla arama, yayın durumuna göre filtreleme ve sayfalama.
+- Onay penceresiyle arşivleme ve yayına geri alma.
+
+Yeni oyun örnek puan veya sahte inceleme almaz. İlk gerçek puan gelene kadar `0 oyuncu puanı` gösterir. Örnek oyunlar panelde etiketlidir.
+
+Arşivleme oyunu herkese açık katalogdan ve paylaşılan kütüphanelerden kaldırır. Oyuncuların kendi kütüphane, puan ve inceleme kayıtları silinmez. Geçmişi olan oyuncu arşivlenmiş detayı okuyabilir; yeni kayıt yapamaz. Yayına geri alma eski puanları korur; haftanın keşfi otomatik seçilmez. Kalıcı silme uç noktası yoktur.
+
+## Yetkiler
+
+Menü bağlantısını gizlemek tek başına koruma değildir. Bütün `/api/admin/*` istekleri oturumdaki hesabın güncel rolünü ve etkinliğini kontrol eder. Kayıt ve profil düzenleme istekleriyle `admin` olunamaz. Yazma işlemlerinde izinli Origin ve CSRF belirteci de zorunludur. Hesap rolü düşürülünce mevcut oturumun yönetici erişimi bir sonraki istekte kesilir.
+
+Katalog yazmaları PostgreSQL transaction advisory lock ile sıraya alınır. Haftanın keşfi için mevcut benzersiz indeks korunur. Kapak alanı dosya yolu veya dış URL kabul etmez; yalnızca uygulamada paketlenmiş şablonlar seçilir.
+
+## İlk yönetici hesabı
+
+Uygulama gerçek bir hesabı kendiliğinden yükseltmez. Önce hangi etkin hesabın yönetici olacağı belirlenir. Proje kökünde aşağıdaki komut yalnızca **önizleme** yapar:
+
+```powershell
+backend/.venv/Scripts/python.exe -m app.admin_account --username KULLANICI_ADI --role admin
+```
+
+Seçilen hesaba açıkça yetki vermek için `--apply` eklenir. Yetkiyi geri almak için aynı komutta `--role user --apply` kullanılır. Komut mevcut hesabın parolasını veya e-postasını göstermez. Rol yönetimi web API'sine açılmamıştır.
+
+Rol değiştikten sonra sayfayı yenilemek yeterlidir. Yönetici hesabı için ayrıca farklı bir şifre oluşturulmaz; kendi mevcut girişi kullanılır.
+
+## API
+
+| İstek | İşlem |
+|---|---|
+| `GET /api/admin/games?q=&status=all&limit=20&offset=0` | Arşivdekiler dahil liste |
+| `POST /api/admin/games` | Yeni oyun |
+| `PUT /api/admin/games/{slug}` | Oyun bilgilerini düzenleme |
+| `PUT /api/admin/games/{slug}/archive` | `{ "isArchived": true/false }` ile arşivle/geri al |
+
+Bağlantı adı kayıttan sonra değişmez. Puan, örnek oyun durumu ve incelemeler bu formla değiştirilemez.
+
+## Doğrulama
+
+Sunucu testleri konuk/üye engelini, rol taklidini, CSRF kontrolünü, kayıt doğrulamayı, keşif seçiminin devrini, arşiv geçmişini ve yetki iptalini izole PostgreSQL şemalarında denetler. Tarayıcı testleri yönetici işlemlerini 1440, 768, 390 ve 320 px genişliklerde gerçek API ile çalıştırır; kayıt hatasında taslağın korunmasını ve klavye odağının geri dönmesini kontrol eder.
+
+Tarayıcı testindeki bilinen yönetici hesabı sadece `app.e2e_server` tarafından rastgele ve doğrulanmış test şemasında oluşturulur. Normal API başlangıcında veya gerçek veritabanında bu hesap oluşturulmaz.

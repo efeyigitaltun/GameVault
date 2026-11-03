@@ -12,6 +12,7 @@ export interface Account {
   isPublic: boolean;
   libraryIsPublic: boolean;
   isEmailVerified: boolean;
+  role: 'user' | 'admin';
 }
 interface AuthResult { user: Account | null; csrfToken: string | null }
 interface AuthState extends AuthResult { loading: boolean; error: boolean }

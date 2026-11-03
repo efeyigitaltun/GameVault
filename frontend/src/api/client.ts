@@ -16,7 +16,7 @@ export async function getJson<T>(url: string, signal: AbortSignal): Promise<T> {
   return response.json() as Promise<T>;
 }
 
-export async function mutateJson<T>(url: string, method: 'PUT' | 'DELETE', body: object | undefined, csrf: string | null): Promise<T> {
+export async function mutateJson<T>(url: string, method: 'POST' | 'PUT' | 'DELETE', body: object | undefined, csrf: string | null): Promise<T> {
   const response = await fetch(url, {
     method, credentials: 'same-origin', signal: AbortSignal.timeout(15000),
     headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf ?? '' },
