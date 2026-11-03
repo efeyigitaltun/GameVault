@@ -39,7 +39,7 @@ export function HomePage() {
       <div className={styles.player}>
         <div className={styles.avatarStage}>
           <div className={styles.avatarWaves} aria-hidden="true"><span /><span /><span /></div>
-          <div className={styles.portrait}>{auth.user ? <UserAvatar user={auth.user} size={280} /> : <img src="/assets/home-guest-avatar.svg" width="280" height="280" alt="Konuk oyuncu avatarı" />}</div>
+          <div className={styles.portrait}>{auth.user ? <UserAvatar user={auth.user} responsive /> : <img src="/assets/home-guest-avatar.svg" width="280" height="280" alt="Konuk oyuncu avatarı" />}</div>
         </div>
         <p>{auth.user ? `@${auth.user.username}` : 'BİR SONRAKİ OYUNUNU BUL.'}</p>
         <span>{auth.user ? 'OYUN EVRENİN SENİ BEKLİYOR' : 'Keşfetmek için bir hesap şart değil.'}</span>

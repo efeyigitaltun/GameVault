@@ -57,3 +57,47 @@ test('avatar waves move automatically without a button for either motion prefere
     await expect.poll(async () => (await states())[0].time).toBeGreaterThan(before + 100);
   }
 });
+
+test('home fits common viewport heights for guests and administrators without hiding controls', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'This test covers desktop and mobile sizes in one matrix.');
+  test.setTimeout(60000);
+  const sizes = [[1440, 900], [1366, 620], [1280, 560], [1024, 600], [768, 660], [390, 844], [390, 664], [320, 780], [320, 640]];
+  async function assertFits(label: string) {
+    const viewport = page.viewportSize()!;
+    const dimensions = await page.evaluate(() => ({ height: document.documentElement.scrollHeight, width: document.documentElement.scrollWidth }));
+    expect(dimensions.height, label + ': page height').toBeLessThanOrEqual(viewport.height + 1);
+    expect(dimensions.width, label + ': page width').toBeLessThanOrEqual(viewport.width + 1);
+    const menu = page.getByRole('navigation', { name: 'Oyun menüsü', exact: true });
+    const headerBox = (await page.locator('main > header').boundingBox())!;
+    const footerBox = (await page.getByRole('status').boundingBox())!;
+    for (const control of await menu.locator('a, button').all()) {
+      const box = (await control.boundingBox())!;
+      expect(box.y, label + ': menu below header').toBeGreaterThanOrEqual(headerBox.y + headerBox.height);
+      expect(box.y + box.height, label + ': menu above footer').toBeLessThanOrEqual(footerBox.y);
+      expect(box.x, label + ': control left').toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width, label + ': control right').toBeLessThanOrEqual(viewport.width);
+    }
+    expect(footerBox.y + footerBox.height, label + ': footer visible').toBeLessThanOrEqual(viewport.height);
+  }
+  for (const viewer of ['guest', 'admin']) {
+    if (viewer === 'admin') {
+      const login = await page.request.post('/api/auth/login', { headers: { Origin: 'http://127.0.0.1:5174' }, data: { email: 'catalog-admin@example.com', password: 'Disposable admin test passphrase!' } });
+      expect(login.status()).toBe(200);
+    }
+    for (const [width, height] of sizes) {
+      await page.setViewportSize({ width, height });
+      await page.goto('/');
+      const menu = page.getByRole('navigation', { name: 'Oyun menüsü', exact: true });
+      await expect(menu).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+      if (viewer === 'admin') await expect(menu.getByRole('link', { name: 'Yönetim', exact: true })).toBeVisible();
+      await assertFits(`${viewer} ${width}x${height}`);
+      if (viewer === 'guest') {
+        await menu.getByRole('button', { name: 'Kütüphanem (giriş gerekli)', exact: true }).click();
+        await expect(page.getByRole('status')).toContainText('önce giriş yapmalısın');
+        await assertFits(`${viewer} locked ${width}x${height}`);
+      }
+      if ((width === 1366 && height === 620) || (width === 390 && height === 844)) await page.screenshot({ path: `test-results/visual/home-fit-${viewer}-${width}-${height}.png` });
+    }
+  }
+});
