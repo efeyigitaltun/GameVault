@@ -2,7 +2,9 @@
 
 3 Kasım 2026
 
-**Profil → Görseli değiştir** ekranında altı hazır oyun avatarı (robot, büyücü, şövalye, astronot, hayalet, ejderha) veya bilgisayar/telefondan fotoğraf seçilir. Fotoğraf dairesel önizlemede yakınlaştırılıp yatay/dikey konumlandırılabilir. Seçim yalnızca **Görseli kaydet** ile kalıcı olur. **Vazgeç** taslağı bırakır; **Başharfimi kullan** seçilip kaydedilirse eski görsel kaldırılır.
+**Profil → Profili düzenle → Profil fotoğrafı → Görseli değiştir** yoluyla veya doğrudan profil fotoğrafına tıklayarak seçim açılır. Altı hazır oyun avatarı (robot, büyücü, şövalye, astronot, hayalet, ejderha) veya bilgisayar/telefondan fotoğraf seçilir. Fotoğraf dairesel önizlemede yakınlaştırılıp yatay/dikey konumlandırılabilir. Seçim yalnızca **Görseli kaydet** ile kalıcı olur. **Vazgeç** görsel taslağını bırakır; **Başharfimi kullan** seçilip kaydedilirse eski görsel kaldırılır.
+
+Profil düzenlemeden açılırsa kaydetme veya vazgeçme sonrasında aynı profil taslağına dönülür; yazılan ad ve biyografi korunur. Görsel kendi penceresinde ayrı kaydedilir; sonradan profil düzenlemeden vazgeçmek kaydedilmiş görseli geri almaz. Fotoğrafa tıklayarak doğrudan açılmışsa kapanışta profil sayfasına dönülür. Her iki giriş klavye ile kullanılabilir.
 
 Kaydedilen görsel profilde, masaüstü üst menüde ve mobil menü penceresinde görünür. Kaydetme hatasında seçim ve kırpma ayarları korunur. Görsel yüklenemezse başharf gösterilir. Dosya seçimi cihazın standart seçicisini kullanır; metin dili tarayıcıya/işletim sistemine bağlı olabilir.
 

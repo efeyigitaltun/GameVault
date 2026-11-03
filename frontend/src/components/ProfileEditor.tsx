@@ -5,15 +5,19 @@ import type { Account } from '../auth/AuthContext';
 import { ApiError, mutateJson } from '../api/client';
 import { Action } from './Action';
 import { Modal } from './Modal';
+import { AvatarEditor } from './AvatarEditor';
+import { UserAvatar } from './UserAvatar';
 import styles from '../pages/AccountPage.module.css';
 
-export function ProfileEditor({ user, onClose, onSaved }: { user: Account; onClose: () => void; onSaved: (user: Account) => void }) {
+export function ProfileEditor({ user, onClose, onSaved, onAvatarSaved }: { user: Account; onClose: () => void; onSaved: (user: Account) => void; onAvatarSaved: (user: Account) => void }) {
   const auth = useAuth();
   const [displayName, setDisplayName] = useState(user.displayName);
   const [bio, setBio] = useState(user.bio);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [invalidName, setInvalidName] = useState(false);
+  const [avatarOpen, setAvatarOpen] = useState(false);
+  const [avatarReturned, setAvatarReturned] = useState(false);
   const errorRef = useRef<HTMLParagraphElement>(null);
   useEffect(() => { if (error) errorRef.current?.focus(); }, [error]);
 
@@ -37,9 +41,16 @@ export function ProfileEditor({ user, onClose, onSaved }: { user: Account; onClo
     } finally { setBusy(false); }
   }
 
-  return <Modal locked={busy} title="PROFİLİNİ DÜZENLE" onClose={onClose}>
+  function returnToProfile() { setAvatarOpen(false); setAvatarReturned(true); }
+  if (avatarOpen) return <AvatarEditor user={user} onClose={returnToProfile} onSaved={(updated) => { onAvatarSaved(updated); returnToProfile(); }} />;
+
+  return <Modal locked={busy} title="PROFİLİNİ DÜZENLE" onClose={onClose} initialFocusSelector={avatarReturned ? '#profile-avatar-change' : undefined}>
     <form className={styles.form} onSubmit={save} noValidate aria-busy={busy}>
       {error && <p ref={errorRef} tabIndex={-1} className={styles.feedback} role="alert" id="profile-error">{error}</p>}
+      <div className={styles.avatarSettings}>
+        <UserAvatar user={user} size={64} />
+        <div><h3>Profil fotoğrafı</h3><button id="profile-avatar-change" type="button" className={styles.avatarButton} disabled={busy} onClick={() => setAvatarOpen(true)}>GÖRSELİ DEĞİŞTİR</button><p>Görselin kendi penceresinde kaydedilir.</p></div>
+      </div>
       <div className={styles.field}>
         <label htmlFor="profile-name">Görünen ad</label>
         <input id="profile-name" value={displayName} onChange={(event) => { setDisplayName(event.target.value); setInvalidName(false); }} maxLength={80} autoComplete="nickname" disabled={busy} aria-invalid={invalidName} aria-describedby={invalidName ? 'profile-error profile-name-hint' : 'profile-name-hint'} />

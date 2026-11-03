@@ -3,10 +3,24 @@ import type { Page } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
 
 export async function exerciseAvatar(page: Page, name: string) {
-  const edit = page.getByRole('button', { name: 'GÖRSELİ DEĞİŞTİR', exact: true });
+  const edit = page.getByRole('button', { name: 'Profil fotoğrafını değiştir', exact: true });
   const dialog = page.getByRole('dialog');
   const mainPhoto = page.locator('main').getByRole('img', { name: 'Profil fotoğrafın', exact: true });
-  await edit.click();
+  const accountBefore = await (await page.request.get('/api/account')).json();
+  await page.getByRole('button', { name: 'PROFİLİ DÜZENLE', exact: true }).click();
+  await dialog.getByLabel('Görünen ad', { exact: true }).fill('Korunacak profil taslağı');
+  await dialog.getByLabel('Biyografi · İsteğe bağlı', { exact: true }).fill('Avatar seçerken bu taslak korunmalı.');
+  await dialog.getByRole('button', { name: 'GÖRSELİ DEĞİŞTİR', exact: true }).click();
+  await expect(dialog.getByRole('heading', { name: 'PROFİL GÖRSELİNİ SEÇ', exact: true })).toBeVisible();
+  await dialog.getByRole('button', { name: 'VAZGEÇ', exact: true }).click();
+  await expect(dialog.getByRole('heading', { name: 'PROFİLİNİ DÜZENLE', exact: true })).toBeVisible();
+  await expect(dialog.getByLabel('Görünen ad', { exact: true })).toHaveValue('Korunacak profil taslağı');
+  await expect(dialog.getByLabel('Biyografi · İsteğe bağlı', { exact: true })).toHaveValue('Avatar seçerken bu taslak korunmalı.');
+  await expect(dialog.getByRole('button', { name: 'GÖRSELİ DEĞİŞTİR', exact: true })).toBeFocused();
+  await page.screenshot({ path: `test-results/visual/${name}-profile-photo-settings.png`, fullPage: true });
+  await dialog.getByRole('button', { name: 'VAZGEÇ', exact: true }).click();
+  expect((await (await page.request.get('/api/account')).json()).displayName).toBe(accountBefore.displayName);
+  await edit.focus(); await edit.press('Enter');
   const options = dialog.getByRole('group', { name: 'Hazır avatarlar', exact: true });
   await expect(options.getByRole('button')).toHaveCount(6);
   await options.getByRole('button', { name: 'Robot', exact: true }).click();
@@ -74,4 +88,17 @@ export async function exerciseAvatar(page: Page, name: string) {
   await expect(mainPhoto).toHaveCount(0);
   expect((await (await page.request.get('/api/account')).json()).avatar).toBeNull();
   expect((await page.request.get(before)).status()).toBe(404);
+  // Saving an avatar from settings returns to the preserved profile draft.
+  await page.getByRole('button', { name: 'PROFİLİ DÜZENLE', exact: true }).click();
+  await dialog.getByLabel('Görünen ad', { exact: true }).fill('İkinci profil taslağı');
+  await dialog.getByRole('button', { name: 'GÖRSELİ DEĞİŞTİR', exact: true }).click();
+  await options.getByRole('button', { name: 'Şövalye', exact: true }).click();
+  await dialog.getByRole('button', { name: 'GÖRSELİ KAYDET', exact: true }).click();
+  await expect(dialog.getByRole('heading', { name: 'PROFİLİNİ DÜZENLE', exact: true })).toBeVisible();
+  await expect(dialog.getByLabel('Görünen ad', { exact: true })).toHaveValue('İkinci profil taslağı');
+  await expect(dialog.getByRole('img', { name: 'Profil fotoğrafın', exact: true })).toHaveAttribute('src', '/assets/avatars/knight.svg');
+  await dialog.getByRole('button', { name: 'VAZGEÇ', exact: true }).click();
+  const accountAfter = await (await page.request.get('/api/account')).json();
+  expect(accountAfter.displayName).toBe(accountBefore.displayName);
+  expect(accountAfter.avatar.key).toBe('knight');
 }

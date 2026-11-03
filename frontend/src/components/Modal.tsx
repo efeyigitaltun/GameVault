@@ -1,15 +1,16 @@
 import { useEffect, useId, useRef } from 'react';
 import type { ReactNode } from 'react';
 import styles from './Modal.module.css';
-export function Modal({ title, children, onClose, sheet = false, wide = false, locked = false }: { title: string; children: ReactNode; onClose: () => void; sheet?: boolean; wide?: boolean; locked?: boolean }) {
+export function Modal({ title, children, onClose, sheet = false, wide = false, locked = false, initialFocusSelector }: { title: string; children: ReactNode; onClose: () => void; sheet?: boolean; wide?: boolean; locked?: boolean; initialFocusSelector?: string }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   useEffect(() => {
     const dialog = ref.current;
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     dialog?.showModal();
+    if (initialFocusSelector) dialog?.querySelector<HTMLElement>(initialFocusSelector)?.focus();
     return () => { dialog?.close(); previous?.focus(); };
-  }, []);
+  }, [initialFocusSelector]);
   return (
     <dialog ref={ref} className={`${styles.modal} ${sheet ? styles.sheet : ''} ${wide ? styles.wide : ''}`} aria-labelledby={titleId} onCancel={(event) => { if (locked) event.preventDefault(); else onClose(); }}
       onKeyDown={(event) => {
