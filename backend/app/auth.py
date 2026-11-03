@@ -50,7 +50,21 @@ class Account(ApiModel):
     email: str
     username: str
     display_name: str
+    bio: str
     is_email_verified: bool
+
+
+class ProfileInput(ApiModel):
+    model_config = ConfigDict(extra='forbid', str_strip_whitespace=True)
+    display_name: str = Field(min_length=1, max_length=80)
+    bio: str = Field(max_length=500)
+
+    @field_validator('display_name')
+    @classmethod
+    def single_line_name(cls, value):
+        if any(ord(character) < 32 or ord(character) == 127 for character in value):
+            raise ValueError('Görünen ad tek satır olmalı.')
+        return value
 
 
 class AuthResult(ApiModel):
@@ -60,7 +74,7 @@ class AuthResult(ApiModel):
 
 def account(user: User) -> dict:
     return {"id": user.id, "email": user.email, "username": user.profile.username,
-            "display_name": user.profile.display_name, "is_email_verified": user.is_email_verified}
+            "display_name": user.profile.display_name, "bio": user.profile.bio, "is_email_verified": user.is_email_verified}
 
 
 def same_origin(request: Request):
@@ -181,4 +195,14 @@ def logout(request: Request, db: Database, session: Annotated[AuthSession | None
 @router.get("/account", response_model=Account)
 def own_account(response: Response, session: Annotated[AuthSession, Depends(require_account)]):
     response.headers["Cache-Control"] = "no-store"
+    return account(session.user)
+
+
+@router.put('/account/profile', response_model=Account)
+def save_profile(data: ProfileInput, response: Response, db: Database,
+                 session: Annotated[AuthSession, Depends(require_mutation)]):
+    response.headers['Cache-Control'] = 'no-store'
+    session.user.profile.display_name = data.display_name
+    session.user.profile.bio = data.bio
+    db.commit()
     return account(session.user)

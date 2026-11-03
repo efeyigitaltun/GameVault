@@ -6,6 +6,7 @@ import { useApi } from '../hooks/useApi';
 import { Action } from '../components/Action';
 import { Modal } from '../components/Modal';
 import { RequestState } from '../components/RequestState';
+import { ProfileEditor } from '../components/ProfileEditor';
 import { LibraryPage } from './LibraryPage';
 import { CharacterPage } from './CharacterPage';
 import type { PersonalStats } from '../types/catalog';
@@ -31,12 +32,15 @@ function AccountPage() {
   const [confirm, setConfirm] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [editing, setEditing] = useState(false);
+  const [saved, setSaved] = useState<Account | null>(null);
+  const [notice, setNotice] = useState('');
   const title = 'PROFİL';
   useEffect(() => { document.title = `${title} · GameVault`; }, [title]);
   useEffect(() => { if (request.error?.status === 401) void refresh(); }, [request.error, refresh]);
   if (request.loading) return <RequestState title="HESABIN YÜKLENİYOR…" />;
   if (request.error) return <RequestState error retry={request.retry} />;
-  const user = request.data;
+  const user = saved ?? request.data;
   if (!user) return null;
 
   async function logout() {
@@ -48,13 +52,16 @@ function AccountPage() {
 
   return <section className={styles.page}>
     <h1>{title}</h1>
+    {notice && <p className={styles.feedback} role="status">{notice}</p>}
     <div className={styles.panel}>
       <div className={styles.identity}><span className={styles.avatar} aria-hidden="true">{user.displayName[0].toUpperCase()}</span><div><h2>{user.displayName}</h2><p>@{user.username}</p></div></div>
+      <div className={styles.biography}><h3>HAKKIMDA</h3><p>{user.bio || 'Henüz biyografi eklemedin.'}</p></div>
       <dl><div><dt>E-posta</dt><dd>{user.email}</dd></div><div><dt>Doğrulama</dt><dd>{user.isEmailVerified ? 'Doğrulandı' : 'E-posta henüz doğrulanmadı'}</dd></div></dl>
       {stats.data && <dl className={styles.stats}><div><dt>Kütüphanendeki oyun</dt><dd>{stats.data.libraryCount}</dd></div><div><dt>Bitirdiğin oyun</dt><dd>{stats.data.completedCount}</dd></div><div><dt>Puan verdiğin oyun</dt><dd>{stats.data.ratingCount}</dd></div><div><dt>Yazdığın inceleme</dt><dd>{stats.data.reviewCount}</dd></div></dl>}
       {stats.error && <p role="alert">Oyun istatistiklerin yüklenemedi. <button onClick={stats.retry}>Yeniden dene</button></p>}
-      <Action onClick={() => setConfirm(true)}>ÇIKIŞ YAP</Action>
+      <div className={styles.profileActions}><Action onClick={() => { setNotice(''); setEditing(true); }}>PROFİLİ DÜZENLE</Action><button className={styles.secondary} onClick={() => setConfirm(true)}>ÇIKIŞ YAP</button></div>
     </div>
+    {editing && <ProfileEditor user={user} onClose={() => setEditing(false)} onSaved={(updated) => { setSaved(updated); setEditing(false); setNotice('Profilin kaydedildi.'); }} />}
     {confirm && <Modal locked={busy} title="ÇIKIŞ YAPILSIN MI?" onClose={() => { if (!busy) setConfirm(false); }}><div className={styles.confirm}><p>Bu cihazdaki oturumun kapanacak.</p>{error && <p role="alert">{error}</p>}<Action disabled={busy} onClick={() => { void logout(); }}>{busy ? 'ÇIKIŞ YAPILIYOR…' : 'EVET, ÇIKIŞ YAP'}</Action><button disabled={busy} onClick={() => setConfirm(false)}>Vazgeç</button></div></Modal>}
   </section>;
 }

@@ -7,6 +7,7 @@ export interface Account {
   email: string;
   username: string;
   displayName: string;
+  bio: string;
   isEmailVerified: boolean;
 }
 interface AuthResult { user: Account | null; csrfToken: string | null }

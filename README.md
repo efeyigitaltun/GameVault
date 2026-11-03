@@ -2,7 +2,7 @@
 
 Oyun keşfi, kişisel kütüphane, incelemeler ve oyun tercihlerine göre oyuncu karakteri.
 
-Aşama: Keşfet ve oyun detayı PostgreSQL'e bağlı. Kayıt, giriş ve kalıcı oturumun yanında kişisel kütüphane, oyun durumları, puan verme ve inceleme yazma/düzenleme/silme çalışıyor. Profil gerçek oyun istatistiklerini gösteriyor. Oyuncu karakteri, kullanıcının puanlarından dayanak oyunları gösteren bir tercih özeti çıkarıyor.
+Aşama: Keşfet ve oyun detayı PostgreSQL'e bağlı. Kayıt, giriş ve kalıcı oturumun yanında kişisel kütüphane, oyun durumları, puan verme ve inceleme yazma/düzenleme/silme çalışıyor. Profil gerçek oyun istatistiklerini gösteriyor; görünen ad ve biyografi düzenlenebiliyor. Oyuncu karakteri, kullanıcının puanlarından dayanak oyunları gösteren bir tercih özeti çıkarıyor.
 
 İsteğe bağlı Gemini yorumu eklendi: tüm oyun puanları JSON olarak sunucudan gönderilir, doğrulanan son yanıt özel olarak saklanır. Yerel anahtarla Gemini 3.5 Flash-Lite üzerinden örnek puanlarla canlı JSON yanıtı doğrulandı. Kullanıcının kendi yorumunu başlatması için en az 3 farklı oyun puanı gerekir. Otomatik testler gerçek sağlayıcı çağrısı yapmaz.
 
@@ -17,6 +17,7 @@ Arayüz: React + TypeScript + Vite, React Router ve CSS Modules. Sunucu: FastAPI
 - [Kütüphane ve incelemeler](docs/Kutuphane_ve_Incelemeler.md)
 - [Oyuncu karakteri ve hesaplama kuralları](docs/Oyuncu_Karakteri.md)
 - [Gemini anahtarı ve yapay zekâ yorumu](docs/Gemini_Kurulumu.md)
+- [Profil düzenleme](docs/Profil_Duzenleme.md)
 
 ## Bilgisayarında çalıştır
 
@@ -48,6 +49,6 @@ npm --prefix frontend run test:e2e
 
 Tarayıcı testleri 8766/5174 portlarında ayrı API ve Vite başlatır; rastgele bir PostgreSQL test şeması oluşturup temizler. 320, 390, 768 ve 1440 px genişliklerde katalog, hesaplar, oturum, kütüphane, inceleme, konuk uyarıları, klavye ve bağlantı hatası akışlarını denetler. Puanlama testleri katalog sıralama testlerinden sonra çalışır; kayıt denemesi sınırını değiştirmeden aynı test hesabını farklı ekranlarda yeniden kullanır.
 
-Başlangıç adresi `/giris`; konuk olarak Keşfet'e geçilebilir. Şifre politikası 15–128 karakterdir. Profil/avatarda düzenleme, gizlilik ayarları, Google girişi, e-posta doğrulama, şifre yenileme ve yönetici işlemleri sonraki aşamalardadır. Oyuncu karakteri en az 3 farklı oyun puanından sonra, 4–5 yıldız verilen oyunların tür/tema/etiketleri üzerinden açıklanabilir tercih ipuçları gösterir; puan değişince yeniden hesaplanır. Gerçek oyuncu puanları örnek puanlardan ayrı hesaplanır; örnek incelemeler açıkça etiketlenir. Yayın yapılmadı.
+Başlangıç adresi `/giris`; konuk olarak Keşfet'e geçilebilir. Şifre politikası 15–128 karakterdir. Avatar seçimi, gizlilik ayarları, Google girişi, e-posta doğrulama, şifre yenileme ve yönetici işlemleri sonraki aşamalardadır. Oyuncu karakteri en az 3 farklı oyun puanından sonra, 4–5 yıldız verilen oyunların tür/tema/etiketleri üzerinden açıklanabilir tercih ipuçları gösterir; puan değişince yeniden hesaplanır. Gerçek oyuncu puanları örnek puanlardan ayrı hesaplanır; örnek incelemeler açıkça etiketlenir. Yayın yapılmadı.
 
 Her geliştirme adımını ayrı bir Git kaydıyla takip edeceğiz. Yerel çalışma dosyaları, bağımlılıklar ve `.env` kapsam dışında tutulur. Örnek ayarlar `.env.example` dosyasındadır; gerçek yerel parola `scripts/prepare_env.py` ile oluşturulur.

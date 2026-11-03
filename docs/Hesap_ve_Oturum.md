@@ -33,6 +33,7 @@ npm --prefix frontend ci
 | `GET /api/auth/me` | Mevcut kullanıcı/CSRF belirteci; konukta null |
 | `POST /api/auth/logout` | Oturumu sunucudan sil, çerezi temizle |
 | `GET /api/account` | Yalnızca oturum sahibinin hesap bilgisi |
+| `PUT /api/account/profile` | Görünen ad ve biyografiyi kaydetme; oturum, Origin ve CSRF gerekli |
 
 Şifreler pwdlib üzerinden Argon2id ile özetlenir. Rastgele 256 bitlik oturum belirtecinin yalnızca SHA-256 özeti veritabanındadır. Oturum çerezi `HttpOnly`, `SameSite=Lax`, `Path=/api` özelliklerine sahiptir. Kimlik belirteci localStorage'a yazılmaz.
 

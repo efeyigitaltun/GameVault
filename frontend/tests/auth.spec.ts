@@ -55,6 +55,77 @@ test('register, restore session, reject duplicate and wrong password, logout and
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('PROFİL');
   await expect(page.getByText(email, { exact: true })).toBeVisible();
   await expect(nav.getByRole('link', { name: 'Profil', exact: true })).toBeVisible();
+
+  // Exercise profile editing on the existing account without extra registrations.
+  const edit = page.getByRole('button', { name: 'PROFİLİ DÜZENLE', exact: true });
+  const dialog = page.getByRole('dialog');
+  const visibleName = `Oyuncu ${testInfo.project.name} 🎮`;
+  const bio = 'Hikâyeli oyunlar ve keşif.\n<img src=x onerror="alert(1)">';
+  await edit.click();
+  await dialog.getByLabel('Görünen ad', { exact: true }).fill('Kaydedilmeyecek ad');
+  await dialog.getByLabel('Biyografi · İsteğe bağlı', { exact: true }).fill('Kaydedilmeyecek taslak');
+  await dialog.getByRole('button', { name: 'VAZGEÇ', exact: true }).click();
+  await expect(edit).toBeFocused();
+  await edit.click();
+  const nameInput = dialog.getByLabel('Görünen ad', { exact: true });
+  const bioInput = dialog.getByLabel('Biyografi · İsteğe bağlı', { exact: true });
+  await expect(nameInput).toHaveValue(username);
+  await expect(bioInput).toHaveValue('');
+  await expect(nameInput).toHaveAttribute('maxlength', '80');
+  await expect(bioInput).toHaveAttribute('maxlength', '500');
+  await nameInput.fill('   ');
+  await dialog.getByRole('button', { name: 'PROFİLİ KAYDET', exact: true }).click();
+  await expect(dialog.getByRole('alert')).toHaveText('Görünen adın 1–80 karakter ve tek satır olmalı.');
+  await expect(nameInput).toHaveAttribute('aria-invalid', 'true');
+  await nameInput.fill(visibleName);
+  await bioInput.fill(bio);
+  await page.route('**/api/account/profile', (route) => route.fulfill({ status: 503, json: { detail: 'Profil şu an kaydedilemedi.' } }));
+  await dialog.getByRole('button', { name: 'PROFİLİ KAYDET', exact: true }).click();
+  await expect(dialog.getByRole('alert')).toHaveText('Profil şu an kaydedilemedi.');
+  await expect(nameInput).toHaveValue(visibleName);
+  await expect(bioInput).toHaveValue(bio);
+  const feedback = await dialog.getByRole('alert').evaluate((element) => {
+    const css = getComputedStyle(element);
+    return { background: css.backgroundColor, border: css.borderBottomColor };
+  });
+  expect(feedback).toEqual({ background: 'rgb(255, 255, 255)', border: 'rgb(243, 111, 69)' });
+  expect(await dialog.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+  await page.screenshot({ path: `test-results/visual/${testInfo.project.name}-profile-edit.png`, fullPage: true });
+  await page.unroute('**/api/account/profile');
+  let release: (() => void) | null = null;
+  await page.route('**/api/account/profile', async (route) => {
+    await new Promise<void>((resolve) => { release = resolve; });
+    await route.continue();
+  });
+  await dialog.getByRole('button', { name: 'PROFİLİ KAYDET', exact: true }).click();
+  await expect(dialog.getByRole('button', { name: 'KAYDEDİLİYOR…', exact: true })).toBeDisabled();
+  await expect(dialog.getByRole('button', { name: 'VAZGEÇ', exact: true })).toBeDisabled();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeVisible();
+  await expect.poll(() => release !== null).toBe(true);
+  release!();
+  await expect(dialog).not.toBeVisible();
+  await expect(page.getByRole('status').filter({ hasText: 'Profilin kaydedildi.' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: visibleName, exact: true })).toBeVisible();
+  await expect(page.getByText(bio, { exact: true })).toBeVisible();
+  await expect(page.getByText(email, { exact: true })).toBeVisible();
+  await page.unroute('**/api/account/profile');
+  await page.reload();
+  await expect(page.getByRole('heading', { level: 2, name: visibleName, exact: true })).toBeVisible();
+  await expect(page.getByText(bio, { exact: true })).toBeVisible();
+  expect(await page.locator('main img[onerror]').count()).toBe(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: `test-results/visual/${testInfo.project.name}-profile-saved.png`, fullPage: true });
+  await edit.click();
+  await bioInput.fill('');
+  await dialog.getByRole('button', { name: 'PROFİLİ KAYDET', exact: true }).click();
+  await expect(dialog).not.toBeVisible();
+  await expect(page.getByText('Henüz biyografi eklemedin.', { exact: true })).toBeVisible();
+  await edit.click();
+  await nameInput.fill('Vazgeçilen ikinci taslak');
+  await page.keyboard.press('Escape');
+  await expect(edit).toBeFocused();
+  expect((await (await page.request.get('/api/account')).json()).displayName).toBe(visibleName);
 });
 
 test('auth forms have validation, guest access and responsive layout', async ({ page }, testInfo) => {
