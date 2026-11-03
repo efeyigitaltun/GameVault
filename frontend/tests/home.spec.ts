@@ -43,3 +43,17 @@ test('home session check has a retry state instead of showing authenticated link
   await page.getByRole('button', { name: 'YENİDEN DENE', exact: true }).click();
   await expect(page.getByRole('navigation', { name: 'Oyun menüsü', exact: true })).toBeVisible();
 });
+
+test('avatar waves move automatically without a button for either motion preference', async ({ page }) => {
+  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto('/');
+    await expect(page.getByRole('navigation', { name: 'Oyun menüsü', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Dalgaları/ })).toHaveCount(0);
+    const states = () => page.evaluate(() => document.getAnimations().map(animation => ({ state: animation.playState, time: Number(animation.currentTime) })));
+    expect(await states()).toHaveLength(3);
+    expect((await states()).every(animation => animation.state === 'running')).toBe(true);
+    const before = (await states())[0].time;
+    await expect.poll(async () => (await states())[0].time).toBeGreaterThan(before + 100);
+  }
+});
