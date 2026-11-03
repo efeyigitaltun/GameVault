@@ -1,0 +1,77 @@
+import { expect } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { fileURLToPath } from 'node:url';
+
+export async function exerciseAvatar(page: Page, name: string) {
+  const edit = page.getByRole('button', { name: 'GÖRSELİ DEĞİŞTİR', exact: true });
+  const dialog = page.getByRole('dialog');
+  const mainPhoto = page.locator('main').getByRole('img', { name: 'Profil fotoğrafın', exact: true });
+  await edit.click();
+  const options = dialog.getByRole('group', { name: 'Hazır avatarlar', exact: true });
+  await expect(options.getByRole('button')).toHaveCount(6);
+  await options.getByRole('button', { name: 'Robot', exact: true }).click();
+  await dialog.getByRole('button', { name: 'VAZGEÇ', exact: true }).click();
+  expect((await (await page.request.get('/api/account')).json()).avatar).toBeNull();
+  await edit.click();
+  await options.getByRole('button', { name: 'Robot', exact: true }).click();
+  await page.route('**/api/account/avatar', (route) => route.fulfill({ status: 503, json: { detail: 'Görsel kaydedilemedi.' } }));
+  await dialog.getByRole('button', { name: 'GÖRSELİ KAYDET', exact: true }).click();
+  await expect(dialog.getByRole('alert')).toHaveText('Görsel kaydedilemedi.');
+  await expect(options.getByRole('button', { name: 'Robot', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  expect(await dialog.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+  await page.screenshot({ path: `test-results/visual/${name}-avatar-presets.png`, fullPage: true });
+  await page.unroute('**/api/account/avatar');
+  await dialog.getByRole('button', { name: 'GÖRSELİ KAYDET', exact: true }).click();
+  await expect(dialog).not.toBeVisible();
+  await expect(mainPhoto).toHaveAttribute('src', '/assets/avatars/robot.svg');
+  await page.reload();
+  await expect(mainPhoto).toHaveAttribute('src', '/assets/avatars/robot.svg');
+  if (name === 'desktop') await expect(page.locator('header').getByRole('img', { name: 'Profil fotoğrafın', exact: true })).toHaveAttribute('src', '/assets/avatars/robot.svg');
+  else {
+    await page.getByRole('button', { name: 'MENÜ', exact: true }).click();
+    await expect(dialog.getByRole('img', { name: 'Profil fotoğrafın', exact: true })).toHaveAttribute('src', '/assets/avatars/robot.svg');
+    await dialog.getByRole('button', { name: 'Kapat', exact: true }).click();
+  }
+  await edit.click();
+  await dialog.getByRole('button', { name: 'FOTOĞRAF YÜKLE', exact: true }).click();
+  const file = dialog.getByLabel('Fotoğraf seç', { exact: true });
+  await file.setInputFiles({ name: 'bad.svg', mimeType: 'image/svg+xml', buffer: Buffer.from('<svg/>') });
+  await expect(dialog.getByRole('alert')).toHaveText('JPG, PNG veya WebP dosyası seç.');
+  await file.setInputFiles({ name: 'big.png', mimeType: 'image/png', buffer: Buffer.alloc(5 * 1024 * 1024 + 1) });
+  await expect(dialog.getByRole('alert')).toHaveText('Fotoğraf en fazla 5 MB olabilir.');
+  await file.setInputFiles({ name: 'broken.png', mimeType: 'image/png', buffer: Buffer.from('not an image') });
+  await expect(dialog.getByRole('alert')).toHaveText('Fotoğraf açılamadı. Başka bir dosya seç.');
+  await file.setInputFiles(fileURLToPath(new URL('./fixtures/avatar-crop.png', import.meta.url)));
+  await expect(dialog.getByRole('img', { name: 'Kırpılmış fotoğraf önizlemesi', exact: true })).toBeVisible();
+  await dialog.getByRole('slider', { name: 'Yakınlaştır', exact: true }).press('End');
+  await dialog.getByRole('slider', { name: 'Yatay konum', exact: true }).press('End');
+  await dialog.getByRole('slider', { name: 'Dikey konum', exact: true }).press('Home');
+  await expect(dialog.getByRole('slider', { name: 'Yakınlaştır', exact: true })).toHaveValue('3');
+  await page.route('**/api/account/avatar/upload', (route) => route.fulfill({ status: 503, json: { detail: 'Fotoğraf şu an kaydedilemedi.' } }));
+  await dialog.getByRole('button', { name: 'GÖRSELİ KAYDET', exact: true }).click();
+  await expect(dialog.getByRole('alert')).toHaveText('Fotoğraf şu an kaydedilemedi.');
+  await expect(dialog.getByRole('slider', { name: 'Yakınlaştır', exact: true })).toHaveValue('3');
+  await page.screenshot({ path: `test-results/visual/${name}-avatar-crop.png`, fullPage: true });
+  await page.unroute('**/api/account/avatar/upload');
+  await dialog.getByRole('button', { name: 'GÖRSELİ KAYDET', exact: true }).click();
+  await expect(dialog).not.toBeVisible();
+  await expect(mainPhoto).toHaveAttribute('src', /^\/api\/account\/avatar\/image\?v=/);
+  await expect.poll(() => mainPhoto.evaluate((element) => (element as HTMLImageElement).complete && (element as HTMLImageElement).naturalWidth === 512)).toBe(true);
+  const pixel = await mainPhoto.evaluate((element) => {
+    const canvas = document.createElement('canvas'); canvas.width = canvas.height = 512;
+    const context = canvas.getContext('2d')!; context.drawImage(element as HTMLImageElement, 0, 0);
+    return Array.from(context.getImageData(256, 256, 1, 1).data);
+  });
+  expect(pixel[0]).toBeGreaterThan(190); expect(pixel[2]).toBeLessThan(100);
+  const before = (await (await page.request.get('/api/account')).json()).avatar.url;
+  await page.reload();
+  await expect(mainPhoto).toHaveAttribute('src', before);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await edit.click();
+  await dialog.getByRole('button', { name: 'BAŞHARFİMİ KULLAN', exact: true }).click();
+  await dialog.getByRole('button', { name: 'GÖRSELİ KAYDET', exact: true }).click();
+  await expect(dialog).not.toBeVisible();
+  await expect(mainPhoto).toHaveCount(0);
+  expect((await (await page.request.get('/api/account')).json()).avatar).toBeNull();
+  expect((await page.request.get(before)).status()).toBe(404);
+}

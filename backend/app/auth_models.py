@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import Boolean, CheckConstraint, DateTime, ForeignKey, Integer, String, Text, false, func, true
+from sqlalchemy import Boolean, CheckConstraint, DateTime, ForeignKey, Integer, LargeBinary, String, Text, false, func, true
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -26,6 +26,9 @@ class Profile(Base):
     username_key: Mapped[str] = mapped_column(String(24), unique=True)
     display_name: Mapped[str] = mapped_column(String(80))
     bio: Mapped[str] = mapped_column(Text, default="", server_default="")
+    avatar_key: Mapped[str | None] = mapped_column(String(24))
+    avatar_version: Mapped[str | None] = mapped_column(String(64))
+    avatar_image: Mapped[bytes | None] = mapped_column(LargeBinary, deferred=True)
     is_public: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true())
     user: Mapped[User] = relationship(back_populates="profile")
 

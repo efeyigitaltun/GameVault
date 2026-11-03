@@ -1,7 +1,9 @@
 import { expect, test } from '@playwright/test';
 import { randomUUID } from 'node:crypto';
+import { exerciseAvatar } from './avatar-flow';
 
 test('register, restore session, reject duplicate and wrong password, logout and login again', async ({ page, context }, testInfo) => {
+  test.setTimeout(60000);
   const suffix = randomUUID().replaceAll('-', '').slice(0, 12);
   const username = `p_${suffix}`;
   const email = `${username}@example.com`;
@@ -126,6 +128,7 @@ test('register, restore session, reject duplicate and wrong password, logout and
   await page.keyboard.press('Escape');
   await expect(edit).toBeFocused();
   expect((await (await page.request.get('/api/account')).json()).displayName).toBe(visibleName);
+  await exerciseAvatar(page, testInfo.project.name);
 });
 
 test('auth forms have validation, guest access and responsive layout', async ({ page }, testInfo) => {

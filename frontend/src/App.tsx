@@ -8,6 +8,7 @@ import { DiscoverPage } from './pages/DiscoverPage';
 import { GameDetailPage } from './pages/GameDetailPage';
 import { ActionLink } from './components/Action';
 import { RequestState } from './components/RequestState';
+import { UserAvatar } from './components/UserAvatar';
 import styles from './App.module.css';
 
 const sections = [
@@ -60,7 +61,7 @@ export default function App() {
     <header className={styles.header}><div className={styles.headerInner}>
       <Link to="/kesfet" className={styles.logo} aria-label="GameVault ana sayfa">GAMEVAULT</Link>
       <nav className={styles.desktopNav} aria-label="Ana gezinme"><Link to="/kesfet" className={activeExplore ? styles.active : ''}>Keşfet</Link>{sections.map((item) => navItem(item))}</nav>
-      <div className={styles.guest}><img src="/assets/guest-avatar.svg" width="38" height="38" alt="" />{auth.user ? <Link to="/profil">{auth.user.username}</Link> : <><span>KONUK</span><Link to="/giris">Giriş yap</Link></>}</div>
+      <div className={styles.guest}>{auth.user ? <UserAvatar user={auth.user} size={38} /> : <img src="/assets/guest-avatar.svg" width="38" height="38" alt="" />}{auth.user ? <Link to="/profil">{auth.user.username}</Link> : <><span>KONUK</span><Link to="/giris">Giriş yap</Link></>}</div>
       <button className={styles.menuButton} onClick={() => setMenuOpen(true)} aria-haspopup="dialog" aria-expanded={menuOpen}><img src="/assets/hamburger.svg" width="20" height="20" alt="" />MENÜ</button>
     </div></header>
     <main id="main" className={styles.main} tabIndex={-1} ref={mainRef}>
@@ -76,6 +77,6 @@ export default function App() {
     </main>
     <nav className={styles.bottomNav} aria-label="Mobil gezinme"><Link to="/kesfet" className={activeExplore ? styles.active : ''}>Keşfet</Link>{sections.map((item) => navItem(item, true))}</nav>
     <div className={styles.noticeRegion} role="status" aria-live="polite" aria-atomic="true">{notice && <div className={styles.notice}><div><strong>ÖNCE GİRİŞ YAPMALISIN</strong><p>{notice}</p><Link className={styles.noticeLogin} to={`/giris?sonraki=${encodeURIComponent(loginTarget)}`}>GİRİŞ YAP →</Link></div><button onClick={() => setNotice('')} aria-label="Uyarıyı kapat">×</button></div>}</div>
-    {menuOpen && <Modal title="MENÜ" onClose={() => setMenuOpen(false)}><div className={styles.mobileMenu}><p className={styles.menuGuest}>{auth.user?.username ?? 'KONUK OYUNCU'}</p><Link to="/kesfet" onClick={() => setMenuOpen(false)}>Keşfet <span>↗</span></Link>{sections.map((item) => auth.user ? <Link key={item.path} to={item.path}>{item.title}</Link> : <button key={item.path} disabled={auth.loading} onClick={() => requireLogin(item.title)} aria-label={`${item.title} (giriş gerekli)`}><s>{item.title}</s><img src="/assets/lock.svg" width="14" height="14" alt="" /></button>)}{!auth.user && <Link to="/giris">Giriş yap</Link>}</div></Modal>}
+    {menuOpen && <Modal title="MENÜ" onClose={() => setMenuOpen(false)}><div className={styles.mobileMenu}>{auth.user && <UserAvatar user={auth.user} size={64} />}<p className={styles.menuGuest}>{auth.user?.username ?? 'KONUK OYUNCU'}</p><Link to="/kesfet" onClick={() => setMenuOpen(false)}>Keşfet <span>↗</span></Link>{sections.map((item) => auth.user ? <Link key={item.path} to={item.path}>{item.title}</Link> : <button key={item.path} disabled={auth.loading} onClick={() => requireLogin(item.title)} aria-label={`${item.title} (giriş gerekli)`}><s>{item.title}</s><img src="/assets/lock.svg" width="14" height="14" alt="" /></button>)}{!auth.user && <Link to="/giris">Giriş yap</Link>}</div></Modal>}
   </div>;
 }

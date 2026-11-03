@@ -16,6 +16,7 @@ from app.auth_models import AuthSession, AuthThrottle, Profile, User
 from app.config import get_settings
 from app.database import get_session
 from app.schemas import ApiModel
+from app.avatar_options import avatar_info
 
 router = APIRouter(prefix="/api", tags=["Account"])
 Database = Annotated[Session, Depends(get_session)]
@@ -45,12 +46,18 @@ class RegisterInput(LoginInput):
     password: str = Field(min_length=15, max_length=128)
 
 
+class AccountAvatar(ApiModel):
+    key: str
+    url: str
+
+
 class Account(ApiModel):
     id: int
     email: str
     username: str
     display_name: str
     bio: str
+    avatar: AccountAvatar | None
     is_email_verified: bool
 
 
@@ -74,7 +81,7 @@ class AuthResult(ApiModel):
 
 def account(user: User) -> dict:
     return {"id": user.id, "email": user.email, "username": user.profile.username,
-            "display_name": user.profile.display_name, "bio": user.profile.bio, "is_email_verified": user.is_email_verified}
+            "display_name": user.profile.display_name, "bio": user.profile.bio, "avatar": avatar_info(user.profile), "is_email_verified": user.is_email_verified}
 
 
 def same_origin(request: Request):

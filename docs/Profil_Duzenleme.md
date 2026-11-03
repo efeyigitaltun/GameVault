@@ -21,4 +21,4 @@ Profil sayfasındaki **Profili düzenle** düğmesi mevcut bilgilerle bir form a
 
 PostgreSQL testleri oturum, CSRF/Origin, hesap ayrımı, sınır değerleri, geçersiz/korunan alanlar, Unicode, kalıcılık ve biyografiyi temizlemeyi kapsar. Tarayıcı kontrolleri aynı test hesaplarını kullanarak 320, 390, 768 ve 1440 px genişlikte kaydetme, vazgeçme, hata sonrası taslağı koruma, kayıtta kapatmayı engelleme, odak geri dönüşü ve düz metin gösterimini denetler. Kullanıcının gerçek profil bilgileri testlerde değiştirilmez.
 
-Sonraki adım hazır avatar seçimi; ardından profil ve kütüphane görünürlüğünün sunucuda uygulanması.
+Hazır avatar ve fotoğraf yükleme de eklendi; [avatar notları](Avatar_ve_Fotograf.md). Sonraki adım profil ve kütüphane görünürlüğünün sunucuda uygulanması.
