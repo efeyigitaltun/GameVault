@@ -67,6 +67,19 @@ test('home fits common viewport heights for guests and administrators without hi
     const dimensions = await page.evaluate(() => ({ height: document.documentElement.scrollHeight, width: document.documentElement.scrollWidth }));
     expect(dimensions.height, label + ': page height').toBeLessThanOrEqual(viewport.height + 1);
     expect(dimensions.width, label + ': page width').toBeLessThanOrEqual(viewport.width + 1);
+    const wordmark = page.locator('main > div[aria-hidden="true"]');
+    if (await wordmark.isVisible()) {
+      const textBox = await wordmark.evaluate(element => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        const rect = range.getBoundingClientRect();
+        return { top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right };
+      });
+      expect(textBox.top, label + ': wordmark top edge').toBeGreaterThanOrEqual(0);
+      expect(textBox.bottom, label + ': entire GAMEVAULT within height').toBeLessThanOrEqual(viewport.height);
+      expect(textBox.left, label + ': wordmark left edge').toBeGreaterThanOrEqual(0);
+      expect(textBox.right, label + ': wordmark right edge').toBeLessThanOrEqual(viewport.width);
+    }
     const menu = page.getByRole('navigation', { name: 'Oyun menüsü', exact: true });
     const headerBox = (await page.locator('main > header').boundingBox())!;
     const footerBox = (await page.getByRole('status').boundingBox())!;
