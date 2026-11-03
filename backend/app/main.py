@@ -15,6 +15,7 @@ from app.search import search_key
 from app.auth import router as auth_router, AuthSession, current_session
 from app.personal import router as personal_router
 from app.character import router as character_router
+from app.character_ai import router as character_ai_router
 from app.personal_models import LibraryEntry, Review
 from app.catalog import game_data, rating_stats, rating_totals
 
@@ -27,6 +28,7 @@ def create_app() -> FastAPI:
     application.include_router(auth_router)
     application.include_router(personal_router)
     application.include_router(character_router)
+    application.include_router(character_ai_router)
 
     @application.exception_handler(RequestValidationError)
     async def invalid_request(_request, error):

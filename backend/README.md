@@ -10,6 +10,7 @@ Kurulum ve günlük çalıştırma: [sunucu notları](../docs/Backend_Ilk_Adim.m
 - `app/personal_models.py`: kullanıcı–oyun başına tek kütüphane ve tek puan/inceleme kaydı.
 - `app/catalog.py`: gerçek puan ortalaması ve herkese açık inceleme gösterimi.
 - `app/character.py`: oturum sahibinin puanlarından açıklanabilir oyun tercihi özeti; [kurallar](../docs/Oyuncu_Karakteri.md).
+- `app/character_ai.py`: Gemini'ye tüm puanları JSON gönderme, yanıt doğrulama, özel kayıt ve kota kontrolü; [kurulum](../docs/Gemini_Kurulumu.md).
 - `migrations/`: sürümlü PostgreSQL tablo değişiklikleri.
 - `app/seed.py`: mevcut kayıtları değiştirmeden eksik örnek oyunları ekler.
 - `requirements.lock`: doğrulanmış Python bağımlılık sürümleri.

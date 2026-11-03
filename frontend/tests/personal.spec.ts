@@ -110,7 +110,7 @@ for (const [name, width, height] of [['desktop', 1440, 1080], ['tablet', 768, 10
     await expect(page.getByRole('heading', { name: 'Rekabet', exact: true })).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: `test-results/visual/${name}-character-ready.png`, fullPage: true });
-    await page.getByText('Nasıl hesaplanıyor?', { exact: true }).click();
+    await page.getByText('Temel özet nasıl hesaplanıyor?', { exact: true }).click();
     await expect(page.getByText(/Sıralamada 5 yıldız 2/)).toBeVisible();
     await exploration.getByRole('link', { name: /Last Signal/ }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('LAST SIGNAL');

@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     postgres_port: int = 5433
     app_env: str = "development"
     auth_cookie_secure: bool = False
+    gemini_api_key: SecretStr = SecretStr('')
+    gemini_model: str = 'gemini-3.8-flash'
     auth_allowed_origins: str = "http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:8765,http://localhost:8765"
 
     @model_validator(mode="after")

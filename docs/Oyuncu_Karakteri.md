@@ -2,7 +2,7 @@
 
 3 Kasım 2026 · İlk çalışan sürüm
 
-`GET /api/me/character`, yalnızca oturum sahibinin oyun tercihlerini döndürür. Yanıt önbelleğe alınmaz. Sonuç her istekte mevcut puanlardan hesaplanır; yeni tablo veya migration gerekmez.
+`GET /api/me/character`, yalnızca oturum sahibinin temel oyun tercihlerini döndürür. Yanıt önbelleğe alınmaz. Temel özet her istekte mevcut puanlardan hesaplanır. İsteğe bağlı Gemini yorumu ayrıca eklendi; kurulumu ve `0004_character_ai` migration'ı için [Gemini notları](Gemini_Kurulumu.md).
 
 ## Kurallar
 
