@@ -55,6 +55,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [refresh]);
 
   async function authenticate(mode: 'login' | 'register', values: { email: string; password: string; username?: string }) {
+    if (mode === 'register') {
+      await postAuth<{ message: string }>('register', values);
+      return;
+    }
     const result = await postAuth<AuthResult>(mode, values);
     version.current++;
     setState({ ...result, loading: false, error: false });

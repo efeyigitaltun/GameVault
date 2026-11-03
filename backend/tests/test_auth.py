@@ -19,13 +19,21 @@ def register(client, **changes):
     return client.post("/api/auth/register", json=body, headers=ORIGIN)
 
 
-def test_registration_hash_cookie_and_own_account(catalog):
+def test_registration_hash_success_and_explicit_login_required(catalog):
     client, engine, _ = catalog
     response = register(client)
     assert response.status_code == 201
-    assert response.json()["user"]["username"] == "PlayerOne"
+    assert response.json() == {'message': 'Hesabın oluşturuldu. Devam etmek için giriş yap.'}
     assert response.headers["cache-control"] == "no-store"
     assert PASSWORD not in response.text and "password" not in response.text.lower()
+    assert 'set-cookie' not in response.headers and client.cookies.get(COOKIE) is None
+    assert client.get('/api/auth/me').json() == {'user': None, 'csrfToken': None}
+    assert client.get('/api/account').status_code == 401
+    assert client.get('/api/me/library').status_code == 401
+    with Session(engine) as db:
+        assert db.scalar(select(AuthSession)) is None
+    response = client.post('/api/auth/login', json={'email': 'player@example.com', 'password': PASSWORD}, headers=ORIGIN)
+    assert response.status_code == 200 and response.json()['user']['username'] == 'PlayerOne'
     cookie = response.headers["set-cookie"]
     assert "HttpOnly" in cookie and "SameSite=lax" in cookie and "Path=/api" in cookie
     assert client.get("/api/auth/me").json()["user"]["email"] == "player@example.com"
@@ -55,7 +63,8 @@ def test_duplicate_case_insensitive_identifiers_and_validation(catalog):
 
 def test_login_generic_error_rotation_logout_and_replay(catalog):
     client, _, _ = catalog
-    result = register(client).json()
+    assert register(client).status_code == 201
+    result = client.post('/api/auth/login', json={'email': 'player@example.com', 'password': PASSWORD}, headers=ORIGIN).json()
     old_token = client.cookies.get(COOKIE)
     wrong = client.post("/api/auth/login", json={"email": "player@example.com", "password": "not correct"}, headers=ORIGIN)
     missing = client.post("/api/auth/login", json={"email": "missing@example.com", "password": "not correct"}, headers=ORIGIN)
@@ -76,6 +85,7 @@ def test_login_generic_error_rotation_logout_and_replay(catalog):
 def test_expired_and_disabled_sessions_are_rejected(catalog):
     client, engine, _ = catalog
     register(client)
+    client.post('/api/auth/login', json={'email': 'player@example.com', 'password': PASSWORD}, headers=ORIGIN)
     with Session(engine) as db, db.begin():
         session = db.scalar(select(AuthSession))
         session.expires_at = datetime.now(timezone.utc) - timedelta(seconds=1)
@@ -114,4 +124,7 @@ def test_production_requires_https_and_sets_secure_cookie(catalog, monkeypatch):
     monkeypatch.setattr("app.auth.get_settings", lambda: settings)
     response = client.post("/api/auth/register", json={"email": "secure@example.com", "username": "SecurePlayer", "password": PASSWORD}, headers={"Origin": "https://app.example"})
     assert response.status_code == 201
+    assert 'set-cookie' not in response.headers
+    response = client.post('/api/auth/login', json={'email': 'secure@example.com', 'password': PASSWORD}, headers={'Origin': 'https://app.example'})
+    assert response.status_code == 200
     assert "Secure" in response.headers["set-cookie"]

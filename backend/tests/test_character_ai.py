@@ -1,3 +1,4 @@
+from account_helpers import register_and_login
 import json
 from types import SimpleNamespace
 
@@ -23,9 +24,9 @@ RAW = {'title': 'Hikâye ve keşif', 'summary': 'Hikâyeli keşif oyunlarına da
 def ai_player(catalog, monkeypatch):
     client, engine, _ = catalog
     monkeypatch.setattr(ai, 'get_settings', lambda: SETTINGS)
-    response = client.post('/api/auth/register', json={'username': 'GeminiPlayer', 'email': 'private@example.com',
+    response = register_and_login(client, json={'username': 'GeminiPlayer', 'email': 'private@example.com',
         'password': 'A long Gemini testing passphrase!'}, headers=ORIGIN)
-    assert response.status_code == 201
+    assert response.status_code == 200
     headers = {**ORIGIN, 'X-CSRF-Token': response.json()['csrfToken']}
     for slug, rating in [('echoes-of-eden', 5), ('neon-rush', 1), ('last-signal', 3)]:
         assert client.put(f'/api/me/reviews/{slug}', json={'rating': rating, 'text': 'Private review not for Google'}, headers=headers).status_code == 200
@@ -81,9 +82,9 @@ def test_provider_json_is_validated_cached_private_and_updated(ai_player, monkey
     assert generate(client, headers).json() == result.json() and len(calls) == 1
     with TestClient(client.app) as guest:
         assert guest.get('/api/me/character/ai').status_code == 401
-        response = guest.post('/api/auth/register', json={'username': 'GeminiOther', 'email': 'other@example.com',
+        response = register_and_login(guest, json={'username': 'GeminiOther', 'email': 'other@example.com',
             'password': 'Another long Gemini passphrase!'}, headers=ORIGIN)
-        assert response.status_code == 201
+        assert response.status_code == 200
         other = guest.get('/api/me/character/ai?userId=1').json()
         assert other['result'] is None and other['payload']['games'] == []
     client.put('/api/me/reviews/neon-rush', json={'rating': 2}, headers=headers)

@@ -1,3 +1,4 @@
+from account_helpers import register_and_login
 from io import BytesIO
 
 from alembic import command
@@ -17,9 +18,9 @@ ORIGIN = {'Origin': 'http://127.0.0.1:5173'}
 def players(catalog):
     owner, engine, config = catalog
     def register(client, name):
-        result = client.post('/api/auth/register', json={'username': name, 'email': f'{name.lower()}@example.com',
+        result = register_and_login(client, json={'username': name, 'email': f'{name.lower()}@example.com',
             'password': 'A long privacy testing passphrase!'}, headers=ORIGIN)
-        assert result.status_code == 201
+        assert result.status_code == 200
         return {**ORIGIN, 'X-CSRF-Token': result.json()['csrfToken']}
     headers = register(owner, 'PrivatePlayer')
     owner.put('/api/account/profile', json={'displayName': 'Visible gamer', 'bio': 'A public bio'}, headers=headers)

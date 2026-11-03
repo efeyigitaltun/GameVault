@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, Navigate, Route, Routes, useLocation } from 'react-router';
+import { Link, Route, Routes, useLocation } from 'react-router';
 import { useAuth } from './auth/AuthContext';
 import { AuthPage } from './pages/AuthPage';
 import { ProtectedPage } from './pages/AccountPage';
@@ -7,10 +7,10 @@ import { Modal } from './components/Modal';
 import { DiscoverPage } from './pages/DiscoverPage';
 import { GameDetailPage } from './pages/GameDetailPage';
 import { ActionLink } from './components/Action';
-import { RequestState } from './components/RequestState';
 import { UserAvatar } from './components/UserAvatar';
 import { PublicPlayerPage } from './pages/PublicPlayerPage';
 import { AdminPage } from './pages/AdminPage';
+import { HomePage } from './pages/HomePage';
 import styles from './App.module.css';
 
 const sections = [
@@ -18,12 +18,6 @@ const sections = [
   { title: 'Oyuncu Karakterim', short: 'Karakterim', path: '/karakterim' },
   { title: 'Profil', short: 'Profil', path: '/profil' },
 ];
-
-function StartPage() {
-  const auth = useAuth();
-  if (auth.loading) return <RequestState title="OTURUM KONTROL EDİLİYOR…" />;
-  return <Navigate to={auth.user ? '/kesfet' : '/giris'} replace />;
-}
 
 export default function App() {
   const auth = useAuth();
@@ -52,6 +46,7 @@ export default function App() {
     timer.current = setTimeout(() => setNotice(''), 10000);
   };
   if (location.pathname === '/giris' || location.pathname === '/kayit') return <AuthPage key={location.pathname} register={location.pathname === '/kayit'} />;
+  if (location.pathname === '/') return <HomePage />;
 
   const activeExplore = location.pathname === '/kesfet' || location.pathname.startsWith('/oyun/');
   const navItem = (item: typeof sections[number], mobile = false) => auth.user
@@ -61,14 +56,13 @@ export default function App() {
   return <div className={styles.app}>
     <a href="#main" className={styles.skip}>İçeriğe geç</a>
     <header className={styles.header}><div className={styles.headerInner}>
-      <Link to="/kesfet" className={styles.logo} aria-label="GameVault ana sayfa">GAMEVAULT</Link>
+      <Link to="/" className={styles.logo} aria-label="GameVault ana sayfa">GAMEVAULT</Link>
       <nav className={styles.desktopNav} aria-label="Ana gezinme"><Link to="/kesfet" className={activeExplore ? styles.active : ''}>Keşfet</Link>{sections.map((item) => navItem(item))}</nav>
       <div className={styles.guest}>{auth.user?.role === 'admin' && <Link to="/yonetim">Yönetim</Link>}{auth.user ? <UserAvatar user={auth.user} size={38} /> : <img src="/assets/guest-avatar.svg" width="38" height="38" alt="" />}{auth.user ? <Link to="/profil">{auth.user.username}</Link> : <><span>KONUK</span><Link to="/giris">Giriş yap</Link></>}</div>
       <button className={styles.menuButton} onClick={() => setMenuOpen(true)} aria-haspopup="dialog" aria-expanded={menuOpen}><img src="/assets/hamburger.svg" width="20" height="20" alt="" />MENÜ</button>
     </div></header>
     <main id="main" className={styles.main} tabIndex={-1} ref={mainRef}>
       <Routes>
-        <Route path="/" element={<StartPage />} />
         <Route path="/kesfet" element={<DiscoverPage />} />
         <Route path="/oyun/:slug" element={<GameDetailPage key={auth.user?.id ?? 'guest'} requireLogin={requireLogin} />} />
         <Route path="/profil" element={<ProtectedPage section="profile" />} />

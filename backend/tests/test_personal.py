@@ -1,3 +1,4 @@
+from account_helpers import register_and_login
 from fastapi.testclient import TestClient
 import pytest
 from sqlalchemy import func, select
@@ -12,8 +13,8 @@ ORIGIN = {'Origin': 'http://127.0.0.1:5173'}
 def players(catalog):
     first, engine, _ = catalog
     def signup(client, name):
-        response = client.post('/api/auth/register', json={'username': name, 'email': f'{name.lower()}@example.com', 'password': 'A long personal test passphrase!'}, headers=ORIGIN)
-        assert response.status_code == 201
+        response = register_and_login(client, json={'username': name, 'email': f'{name.lower()}@example.com', 'password': 'A long personal test passphrase!'}, headers=ORIGIN)
+        assert response.status_code == 200
         return {**ORIGIN, 'X-CSRF-Token': response.json()['csrfToken']}
     first_headers = signup(first, 'PersonalA')
     with TestClient(first.app) as second:

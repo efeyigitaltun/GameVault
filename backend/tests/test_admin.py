@@ -1,3 +1,4 @@
+from account_helpers import register_and_login
 from fastapi.testclient import TestClient
 import pytest
 from sqlalchemy import select
@@ -21,16 +22,16 @@ def payload(**updates):
 @pytest.fixture
 def managers(catalog):
     client, engine, _ = catalog
-    result = client.post('/api/auth/register', json={'username': 'AdminPlayer',
+    result = register_and_login(client, json={'username': 'AdminPlayer',
         'email': 'admin@example.com', 'password': 'A long admin testing passphrase!'}, headers=ORIGIN)
-    assert result.status_code == 201 and result.json()['user']['role'] == 'user'
+    assert result.status_code == 200 and result.json()['user']['role'] == 'user'
     headers = {**ORIGIN, 'X-CSRF-Token': result.json()['csrfToken']}
     with Session(engine) as db:
         change_role(db, 'AdminPlayer', 'admin', apply=True)
     with TestClient(client.app) as player, TestClient(client.app) as guest:
-        result = player.post('/api/auth/register', json={'username': 'OrdinaryPlayer',
+        result = register_and_login(player, json={'username': 'OrdinaryPlayer',
             'email': 'ordinary@example.com', 'password': 'A long player testing passphrase!'}, headers=ORIGIN)
-        assert result.status_code == 201
+        assert result.status_code == 200
         player_headers = {**ORIGIN, 'X-CSRF-Token': result.json()['csrfToken']}
         yield client, headers, player, player_headers, guest, engine
 

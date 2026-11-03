@@ -13,6 +13,12 @@ test(`${name}: Gemini setup, JSON preview, generation, saved result, stale data 
   await page.getByLabel('E-posta', { exact: true }).fill(`${username}@example.com`);
   await page.getByLabel('Şifre', { exact: true }).fill('Gemini browser testing passphrase 2026!');
   await page.getByRole('button', { name: registered ? 'GİRİŞ YAP' : 'HESAP OLUŞTUR', exact: true }).click();
+  if (!registered) {
+    await expect(page.getByRole('status')).toContainText('HESABIN OLUŞTURULDU');
+    await page.getByLabel('E-posta', { exact: true }).fill(`${username}@example.com`);
+    await page.getByLabel('Şifre', { exact: true }).fill('Gemini browser testing passphrase 2026!');
+    await page.getByRole('button', { name: 'GİRİŞ YAP', exact: true }).click();
+  }
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('OYUNCU KARAKTERİM');
   registered = true;
   await expect(page.getByText(/Gemini yorumu henüz kullanıma açılmadı/)).toBeVisible();

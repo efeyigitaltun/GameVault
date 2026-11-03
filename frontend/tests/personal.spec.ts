@@ -18,6 +18,12 @@ for (const [name, width, height] of [['desktop', 1440, 1080], ['tablet', 768, 10
     await page.getByLabel('E-posta', { exact: true }).fill(`${username}@example.com`);
     await page.getByLabel('Şifre', { exact: true }).fill('Personal browser test passphrase 2026!');
     await page.getByRole('button', { name: registered ? 'GİRİŞ YAP' : 'HESAP OLUŞTUR', exact: true }).click();
+    if (!registered) {
+      await expect(page.getByRole('status')).toContainText('HESABIN OLUŞTURULDU');
+      await page.getByLabel('E-posta', { exact: true }).fill(`${username}@example.com`);
+      await page.getByLabel('Şifre', { exact: true }).fill('Personal browser test passphrase 2026!');
+      await page.getByRole('button', { name: 'GİRİŞ YAP', exact: true }).click();
+    }
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('ECHOES OF EDEN');
     registered = true;
     await page.getByRole('combobox', { name: 'Oyun durumu', exact: true }).selectOption('playing');

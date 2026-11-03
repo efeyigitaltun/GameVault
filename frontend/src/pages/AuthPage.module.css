@@ -66,3 +66,6 @@
   .forgotMobile { display: block; min-height: 44px; padding: 0; border: 0; background: none; text-align: left; color: var(--color-cyan); font-size: 13px; font-weight: 700; }
   .guest { min-height: 48px; background: var(--color-white); color: var(--color-deep); border-color: var(--color-border); border-bottom: 4px solid var(--color-red); text-transform: uppercase; box-shadow: var(--shadow-button); }
 }
+.success { padding: 16px; border-bottom: 4px solid var(--color-warning-accent); border-radius: 4px; background: var(--color-white); color: var(--color-deep); line-height: 1.5; }
+.success strong { font-size: 13px; }
+.success p { margin-top: 6px; font-size: 14px; }

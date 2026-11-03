@@ -17,6 +17,13 @@ test('register, restore session, reject duplicate and wrong password, logout and
   await page.getByLabel('E-posta', { exact: true }).fill(email);
   await page.getByLabel('Şifre', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'HESAP OLUŞTUR', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('GİRİŞ YAP');
+  await expect(page.getByRole('status')).toContainText('HESABIN OLUŞTURULDU');
+  expect((await context.cookies()).some((item) => item.name === 'gamevault_session')).toBe(false);
+  expect((await page.request.get('/api/account')).status()).toBe(401);
+  await page.getByLabel('E-posta', { exact: true }).fill(email);
+  await page.getByLabel('Şifre', { exact: true }).fill(password);
+  await page.getByRole('button', { name: 'GİRİŞ YAP', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('PROFİL');
   await expect(page.getByText(email, { exact: true })).toBeVisible();
   const cookie = (await context.cookies()).find((item) => item.name === 'gamevault_session');
@@ -40,6 +47,8 @@ test('register, restore session, reject duplicate and wrong password, logout and
   await page.getByRole('button', { name: 'EVET, ÇIKIŞ YAP', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('GİRİŞ YAP');
   expect((await page.request.get('/api/account')).status()).toBe(401);
+  // A fresh login without an explicit return target opens the game menu.
+  await page.goto('/giris');
   await page.getByRole('link', { name: 'Hesabın yok mu? Kayıt ol', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('KAYIT OL');
   await page.getByLabel('Kullanıcı adı', { exact: true }).fill(username);
@@ -55,6 +64,9 @@ test('register, restore session, reject duplicate and wrong password, logout and
   await expect(page.getByRole('alert')).toHaveText('E-posta veya şifre hatalı.');
   await page.getByLabel('Şifre', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'GİRİŞ YAP', exact: true }).click();
+  await expect(page).toHaveURL('http://127.0.0.1:5174/');
+  await expect(page.getByRole('navigation', { name: 'Oyun menüsü', exact: true }).getByRole('link', { name: 'Profil', exact: true })).toBeVisible();
+  await page.getByRole('navigation', { name: 'Oyun menüsü', exact: true }).getByRole('link', { name: 'Profil', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('PROFİL');
   await expect(page.getByText(email, { exact: true })).toBeVisible();
   await expect(nav.getByRole('link', { name: 'Profil', exact: true })).toBeVisible();
@@ -131,6 +143,15 @@ test('register, restore session, reject duplicate and wrong password, logout and
   expect((await (await page.request.get('/api/account')).json()).displayName).toBe(visibleName);
   await exerciseAvatar(page, testInfo.project.name);
   await exercisePrivacy(page, testInfo.project.name);
+  await page.goto('/');
+  await expect(page.getByText(username, { exact: true })).toBeVisible();
+  const homeMenu = page.getByRole('navigation', { name: 'Oyun menüsü', exact: true });
+  for (const [title, route] of [['Keşfet', '/kesfet'], ['Kütüphanem', '/kutuphanem'], ['Oyuncu Karakterim', '/karakterim'], ['Profil', '/profil']]) {
+    await expect(homeMenu.getByRole('link', { name: title, exact: true })).toHaveAttribute('href', route);
+  }
+  await expect(homeMenu.getByRole('button')).toHaveCount(0);
+  await page.reload();
+  await expect(homeMenu.getByRole('link', { name: 'Kütüphanem', exact: true })).toBeVisible();
   await page.goto('/yonetim');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('YÖNETİCİ YETKİSİ GEREKLİ');
   expect((await page.request.get('/api/admin/games')).status()).toBe(403);

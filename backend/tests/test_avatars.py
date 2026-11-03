@@ -1,3 +1,4 @@
+from account_helpers import register_and_login
 from io import BytesIO
 
 from fastapi.testclient import TestClient
@@ -15,9 +16,9 @@ ORIGIN = {'Origin': 'http://127.0.0.1:5173'}
 @pytest.fixture
 def player(catalog):
     client, engine, _ = catalog
-    response = client.post('/api/auth/register', json={'username': 'AvatarPlayer', 'email': 'avatar@example.com',
+    response = register_and_login(client, json={'username': 'AvatarPlayer', 'email': 'avatar@example.com',
         'password': 'A long avatar testing passphrase!'}, headers=ORIGIN)
-    assert response.status_code == 201
+    assert response.status_code == 200
     return client, {**ORIGIN, 'X-CSRF-Token': response.json()['csrfToken']}, engine
 
 
@@ -95,7 +96,7 @@ def test_auth_csrf_and_other_accounts_cannot_read_or_change_photos(player):
         assert guest.get(avatar['url']).status_code == 401
         assert upload(guest, headers).status_code == 401
         assert guest.put('/api/account/avatar', json={'key': 'robot'}, headers=headers).status_code == 401
-        response = guest.post('/api/auth/register', json={'username': 'OtherAvatar', 'email': 'other@example.com',
+        response = register_and_login(guest, json={'username': 'OtherAvatar', 'email': 'other@example.com',
             'password': 'Another long avatar passphrase!'}, headers=ORIGIN)
         other_headers = {**ORIGIN, 'X-CSRF-Token': response.json()['csrfToken']}
         assert guest.get(avatar['url']).status_code == 404

@@ -82,6 +82,10 @@ class AuthResult(ApiModel):
     csrf_token: str | None
 
 
+class RegistrationResult(ApiModel):
+    message: str
+
+
 def account(user: User) -> dict:
     return {"id": user.id, "email": user.email, "username": user.profile.username,
             "display_name": user.profile.display_name, "bio": user.profile.bio, "avatar": avatar_info(user.profile),
@@ -153,7 +157,7 @@ def start_session(db: Session, user: User, request: Request, response: Response)
     return {"user": account(user), "csrf_token": csrf}
 
 
-@router.post("/auth/register", response_model=AuthResult, status_code=201, dependencies=[Depends(same_origin)])
+@router.post("/auth/register", response_model=RegistrationResult, status_code=201, dependencies=[Depends(same_origin)])
 def register(data: RegisterInput, request: Request, response: Response, db: Database):
     throttle(db, f"register-ip:{request.client.host}", 10)
     email = str(data.email).lower()
@@ -163,11 +167,12 @@ def register(data: RegisterInput, request: Request, response: Response, db: Data
     user.profile = Profile(username=data.username, username_key=data.username.lower(), display_name=data.username)
     db.add(user)
     try:
-        db.flush()
-        return start_session(db, user, request, response)
+        db.commit()
     except IntegrityError:
         db.rollback()
         raise HTTPException(409, "Bu e-posta veya kullanıcı adı zaten kullanılıyor.") from None
+    response.headers['Cache-Control'] = 'no-store'
+    return {'message': 'Hesabın oluşturuldu. Devam etmek için giriş yap.'}
 
 
 @router.post("/auth/login", response_model=AuthResult, dependencies=[Depends(same_origin)])

@@ -2,12 +2,14 @@
 
 1 Kasım 2026
 
-Bu adımda e-posta/şifreyle kayıt, giriş, oturumu yeniden yükleme ve sunucudan çıkış tamamlandı. Giriş/kayıt ekranları Figma'dan masaüstü ve mobil arayüze aktarıldı. Yerel başlangıç: `http://127.0.0.1:5173/giris`.
+Bu adımda e-posta/şifreyle kayıt, giriş, oturumu yeniden yükleme ve sunucudan çıkış tamamlandı. Giriş/kayıt ekranları Figma'dan masaüstü ve mobil arayüze aktarıldı. Yerel başlangıç: `http://127.0.0.1:5173/` oyun menüsü.
 
 ## Kullanıcı akışı
 
 - Kayıtta 3–24 karakterlik kullanıcı adı (A–Z, a–z, rakam, alt çizgi), e-posta ve 15–128 karakterlik şifre alınır.
-- Kayıt kullanıcı/profil oluşturur ve yeni oturum açar. Aynı e-posta veya kullanıcı adı farklı harf büyüklüğüyle tekrar kaydedilemez.
+- Kayıt kullanıcı/profil oluşturur; oturum açmaz veya oturum çerezi göndermez. “Hesabın oluşturuldu. Devam etmek için giriş yap.” bildirimiyle giriş ekranı açılır. Kullanıcı e-posta/şifresiyle ayrıca giriş yapar. Aynı e-posta veya kullanıcı adı farklı harf büyüklüğüyle tekrar kaydedilemez.
+- `/` adresinde oyun menüsü açılır. Kayıtlı oturumu olan kullanıcı adını/avatarını ve tüm bölüm bağlantılarını görür; yöneticiye Yönetim de açılır. Konuk kullanıcı Keşfet veya Giriş yap üzerinden giriş ekranına geçer, oradaki Konuk olarak devam et bağlantısıyla kayıt olmadan `/kesfet` alanına ulaşır. Kişisel menüler kilitlidir; seçilince giriş uyarısı ve ilgili bölüme dönüşü koruyan giriş bağlantısı gösterilir.
+- Girişte açık bir `sonraki` adresi varsa güvenli yerel hedef korunur; yoksa oyun menüsüne dönülür. Ana logo da oyun menüsüne gider. Menü fare/dokunma, Tab, yukarı/aşağı ok ve Enter ile kullanılabilir.
 - Giriş hatasında hesabın varlığına göre farklı mesaj verilmez. Formdaki boş/geçersiz alanlar kendi altında açıklanır.
 - Yenileme ve tarayıcıyı yeniden açmada oturum en fazla 7 gün korunur. Girişte eski tarayıcı oturumu değiştirilir.
 - Çıkış onayı iptal edilebilir. Çıkış isteği başarısız olursa kullanıcıya başarı gösterilmez; yeniden deneme sunulur. Başarılı çıkış sunucudaki oturum kaydını siler.
@@ -28,7 +30,7 @@ npm --prefix frontend ci
 
 | Uç | Görevi |
 |---|---|
-| `POST /api/auth/register` | Kullanıcı ve profil oluştur, oturum aç |
+| `POST /api/auth/register` | Kullanıcı/profil oluştur; başarı mesajı döndür, oturum açma |
 | `POST /api/auth/login` | Bilgileri doğrula, yeni oturum aç |
 | `GET /api/auth/me` | Mevcut kullanıcı/CSRF belirteci; konukta null |
 | `POST /api/auth/logout` | Oturumu sunucudan sil, çerezi temizle |

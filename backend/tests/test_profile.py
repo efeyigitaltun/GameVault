@@ -1,3 +1,4 @@
+from account_helpers import register_and_login
 from fastapi.testclient import TestClient
 import pytest
 
@@ -8,9 +9,9 @@ PASSWORD = 'A long profile testing passphrase!'
 @pytest.fixture
 def profile_player(catalog):
     client, _, _ = catalog
-    response = client.post('/api/auth/register', json={'username': 'ProfilePlayer',
+    response = register_and_login(client, json={'username': 'ProfilePlayer',
         'email': 'profile@example.com', 'password': PASSWORD}, headers=ORIGIN)
-    assert response.status_code == 201
+    assert response.status_code == 200
     return client, {**ORIGIN, 'X-CSRF-Token': response.json()['csrfToken']}
 
 
@@ -44,7 +45,7 @@ def test_profile_requires_owner_session_origin_and_csrf(profile_player):
     assert client.put('/api/account/profile', json=payload).status_code == 403
     with TestClient(client.app) as other:
         assert other.put('/api/account/profile', json=payload, headers=headers).status_code == 401
-        response = other.post('/api/auth/register', json={'username': 'OtherProfile',
+        response = register_and_login(other, json={'username': 'OtherProfile',
             'email': 'other@example.com', 'password': PASSWORD}, headers=ORIGIN)
         other_headers = {**ORIGIN, 'X-CSRF-Token': response.json()['csrfToken']}
         assert other.put('/api/account/profile', json=payload, headers=other_headers).status_code == 200
