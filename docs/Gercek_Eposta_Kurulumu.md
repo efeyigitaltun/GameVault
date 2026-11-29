@@ -2,11 +2,11 @@
 
 29 Kasım 2026
 
-Mevcut durum: kullanıcı alan adı + Resend yolunu seçti. Ücretsiz alan adı için GitHub Education onayı beklenirken [Resend’in kendi adresine test gönderimi](Resend_Deneme_Kurulumu.md) etkinleştirildi. Gerçek SMTP bağlantısı/girişi doğrulandı ve tek deneme mesajı sağlayıcı tarafından kabul edildi. Gelen kutusuna ulaşması kullanıcı onayını bekliyor. Uygulama mevcut SMTP altyapısıyla Resend kullanır; otomatik testler yalnızca localhost Mailpit/taklit bağlantılar kullanır.
+Mevcut durum: kullanıcı alan adı + Resend yolunu seçti. Ücretsiz alan adı için GitHub Education onayı beklenirken [Resend’in kendi adresine test gönderimi](Resend_Deneme_Kurulumu.md) etkinleştirildi. Gerçek SMTP bağlantısı/girişi doğrulandı, tek deneme mesajı sağlayıcı tarafından kabul edildi ve kullanıcı mesajın geldiğini onayladı. Uygulama mevcut SMTP altyapısıyla Resend kullanır; otomatik testler yalnızca localhost Mailpit/taklit bağlantılar kullanır.
 
 ## Kullanıcıdan gereken bilgi
 
-Gönderen hesabını seç: GameVault için ayrı bir Gmail hesabı veya kendi alan adına bağlı SMTP hizmeti. Şifre/anahtar sohbete yazılmaz; yerel `.env` dosyasına eklenir. Hesap seçilmeden çalışan Mailpit ayarları değiştirilmez.
+Gönderim sağlayıcısı Resend olarak seçildi ve etkinleştirildi. Şifre/anahtar sohbete yazılmaz; yerel özel ayarlarda tutulur. Aşağıdaki Gmail bölümü alternatif kurulum içindir; güncel Resend adımları için ilgili belge kullanılır.
 
 ## Bağlantıyı e-posta göndermeden kontrol et
 
