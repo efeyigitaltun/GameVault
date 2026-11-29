@@ -19,6 +19,7 @@ Arayüz: React + TypeScript + Vite, React Router ve CSS Modules. Sunucu: FastAPI
 - [Resend deneme hesabı ve yerel bağlantı dosyası](docs/Resend_Deneme_Kurulumu.md)
 - [Docker yayın paketi ve yedekleme](docs/Yayin_Hazirligi.md)
 - [Ücretsiz deneme yayını: Render + Neon](docs/Render_Neon_Kurulumu.md)
+- [Neon bağlantısı ve tamamlanan veri aktarımı](docs/Neon_Veri_Aktarimi.md)
 - [E-posta doğrulama](docs/Eposta_Dogrulama.md)
 - [Google ile giriş ve hesap bağlama kurulumu](docs/Google_Giris.md)
 - [Kütüphane ve incelemeler](docs/Kutuphane_ve_Incelemeler.md)

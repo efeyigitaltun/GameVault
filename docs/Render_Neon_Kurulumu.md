@@ -1,6 +1,6 @@
 # İlk deneme yayını: Render + Neon
 
-29 Kasım 2026. Ücretsiz ilk deneme için önerilen kurgu: arayüz ve API tek Render web servisinde, PostgreSQL veritabanı Neon'da. FastAPI, React ve mevcut hesap/kütüphane yapısı korunur. Render ve Neon'a bu adımda giriş yapılmadı, hizmet oluşturulmadı ve veri gönderilmedi.
+29 Kasım 2026. Ücretsiz ilk deneme için önerilen kurgu: arayüz ve API tek Render web servisinde, PostgreSQL veritabanı Neon'da. FastAPI, React ve mevcut hesap/kütüphane yapısı korunur. Kullanıcı Neon projesini oluşturdu ve özel bağlantıyı kaydetti. Sertifika/alan adı doğrulamalı bağlantı geçti; kullanıcının açık seçimiyle mevcut veriler Neon'a taşındı. Render servisi ve canlı web yayını henüz oluşturulmadı. [Aktarım kaydı](Neon_Veri_Aktarimi.md).
 
 ## Neden bu seçenek?
 
@@ -35,7 +35,7 @@ Neon bağlantısını nasıl aldığın: [Resmî bağlantı rehberi](https://neo
 
 `DATABASE_URL` için Neon bağlantısı, `RESEND_API_KEY` için mevcut Resend anahtarı kullanılabilir. Anahtarlar build argümanı veya frontend ayarı yapılmaz. Mevcut `onboarding@resend.dev` göndericisiyle yalnızca kendi deneme adresine gönderim sürer. Herkese posta göndermeden önce gerçek gönderici alan adı doğrulanır ve `MAIL_TEST_RECIPIENT` kısıtı açıkça kaldırılır.
 
-İlk yayından önce mevcut yerel oyunların/hesapların taşınması mı yoksa boş veritabanıyla başlanması mı istendiği netleştirilecek. Yedekler oturum ve kişisel bilgiler içerdiğinden otomatik dışarı aktarılmaz. Mevcut Compose yedek aracı yerel/kendi sunucumuzdaki `db` hizmeti içindir; Neon için bağlantıyı açığa çıkarmayan ayrı yedekleme/geri yükleme adımı hazırlanacak. Neon Free'nin kısa geri dönüş penceresi bağımsız yedeğin yerini tutmaz.
+Kullanıcı mevcut oyunları, hesapları ve kayıtları taşımayı seçti; aktarım tamamlandı. 19 tablo ve tüm sayaçlar yerel hazırlık kopyasıyla karşılaştırıldı. Eski oturumlar, tek kullanımlık bağlantılar ve istek sayacı kayıtları taşınmadı. Veriler artık iki ayrı kopyadır; yerelde sonraki değişiklikler otomatik Neon'a gitmez. `scripts/migrate_to_neon.py` dolu hedefe tekrar aktarımı reddeder. Mevcut Compose yedek aracı yerel/kendi sunucumuzdaki `db` hizmeti içindir; Neon'un düzenli bağımsız yedeği ayrıca hazırlanacak. Neon Free'nin kısa geri dönüş penceresi bağımsız yedeğin yerini tutmaz.
 
 Google Cloud'a gerçek hizmet adresinin `/api/auth/google/callback` dönüşü eklenecek. Google/Gemini anahtarları yalnızca sunucuya kaydedilecek. Google istemcisi yayın moduna geçirilmediyse kendi test kullanıcıları sınırı ayrıca kontrol edilecek. Özel alan adı daha sonra eklenebilir; adres değişince origin, e-posta bağlantıları ve Google dönüş adresi birlikte güncellenir.
 
@@ -47,6 +47,6 @@ backend/.venv/Scripts/python.exe -X utf8 scripts/check_release.py --hosted
 backend/.venv/Scripts/python.exe -m pytest backend/tests -q --tb=short
 ```
 
-İzole deneme, sahte verilerle tek servisli imajı çalıştırır ve iş bitince kendi Docker kaynaklarını kaldırır. Hem eski yerel bağlantı alanlarıyla hem de `DATABASE_URL` yoluyla deneme yapıldı. Tüm sunucu testleri bu adımda 193 senaryoyla geçti; ardından eklenen proxy yapılandırma kontrolü de ilgili test dosyasıyla doğrulandı. Gerçek Neon TLS bağlantısı, Render HTTPS/Secure oturumu, proxy/IP sınırları, platform günlükleri ve canlı Resend API teslimi henüz doğrulanmadı; gerçek hesaplar hazırken bu kontroller yapılacak. Otomatik testler gerçek Google/Gemini/Resend çağrısı yapmaz.
+İzole deneme, sahte verilerle tek servisli imajı çalıştırır ve iş bitince kendi Docker kaynaklarını kaldırır. Hem eski yerel bağlantı alanlarıyla hem de `DATABASE_URL` yoluyla deneme yapıldı. Tüm sunucu testleri bu adımda 193 senaryoyla geçti; ardından eklenen proxy yapılandırma kontrolü de ilgili test dosyasıyla doğrulandı. Gerçek Neon TLS bağlantısı ve veri aktarımı daha sonra doğrulandı. Render HTTPS/Secure oturumu, proxy/IP sınırları, platform günlükleri ve canlı Resend API teslimi henüz doğrulanmadı; Render hesabında kurulum yapılırken kontrol edilecek. Otomatik testler gerçek Google/Gemini/Resend çağrısı yapmaz.
 
 Başvurular: [Render Blueprint alanları](https://render.com/docs/blueprint-spec), [Resend HTTPS gönderimi](https://resend.com/docs/api-reference/emails/send-email).
