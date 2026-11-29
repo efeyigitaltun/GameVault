@@ -22,7 +22,7 @@ Salt okunur kontrol sonuçları ve görüntüler özel `work/` klasöründedir. 
 ## Henüz tamamlanmayanlar
 
 1. Kullanıcıdan mevcut hesabıyla canlı giriş ve profil doğrulaması bekleniyor. Yerel parola ve hesaplar Neon'a taşındı; eski yerel oturumlar aktarılmadı.
-2. `/api/auth/google` şu anda `enabled=false` bildiriyor. Canlı Google istemci ayarları henüz Render'a aktarılmadı.
+2. Google giriş ayarları canlıda etkinleştirildi; gerçek Google hesabıyla giriş ve dönüşün kullanıcı tarafından doğrulanması bekleniyor.
 3. Resend HTTPS ayarları yayına aktarıldı; gerçek canlı e-posta teslimi ve canlı bağlantıyla şifre yenileme ayrıca kullanıcı tarafından denenmeli. Gönderim yalnızca özel deneme adresine açık.
 4. Güvenilir proxy ağları, gerçek istemci IP'si ve sahte forwarded başlıklarına karşı sınırların canlı doğrulaması çok kullanıcılı yayından önce yapılmalı. Varsayılan durumda istek sınırları proxy adresini ortak sayabilir.
 5. Neon için düzenli, bağımsız yedekleme; gerçek alan adı ve gönderici DNS doğrulaması sonraki işlerdir. Bu yayında `onrender.com` adresi kullanılıyor.
@@ -36,9 +36,11 @@ Google Cloud'da mevcut GameVault **Web application** OAuth istemcisi kullanılac
 | Authorized JavaScript origins | `https://gamevault-ef.onrender.com` |
 | Authorized redirect URIs | `https://gamevault-ef.onrender.com/api/auth/google/callback` |
 
-Ardından Render servisi → Environment bölümüne, özel `.env.render-google` dosyasındaki iki alan içe aktarılıp **Save and deploy** ile uygulanacak. Dosya mevcut yerel istemcinin `GOOGLE_CLIENT_ID` ve `GOOGLE_CLIENT_SECRET` değerlerini içerir; yeni anahtar oluşturulmadı. Dosya Git dışında, özel `.env.hosting` de gerçek yayın origin'iyle güncellendi. Google Cloud ve Render'daki bu değişiklikler henüz yapılmadı; yalnızca özel hazırlık tamamlandı.
+Kullanıcı Google Cloud'a canlı adresleri ekleyip kaydettiğini bildirdi. Ardından Render servisi → Environment bölümüne, özel `.env.render-google` dosyasındaki iki alanı içe aktarıp **Save and deploy** seçti. `/api/auth/google` artık `enabled=true` dönüyor ve API sağlık kontrolü 200. Dosya mevcut yerel istemcinin `GOOGLE_CLIENT_ID` ve `GOOGLE_CLIENT_SECRET` değerlerini içerir; yeni anahtar oluşturulmadı. Dosya Git dışında, özel `.env.hosting` de gerçek yayın origin'iyle güncellendi.
 
-Sonrasında `enabled=true` ve Google giriş/Profil'den bağlama akışı kullanıcıyla doğrulanır. Google uygulamasının testing/test users veya yayın durumu ayrıca kontrol edilir. Yeni site adresi değişirse Google callback ve açıkça ayarlanmış origin değerleri birlikte güncellenir. [Google OAuth web istemcisi rehberi](https://developers.google.com/identity/protocols/oauth2/web-server#creatingcred).
+Canlı giriş başlangıcı bir kez oturumsuz çağrılarak doğrulandı: istemci kimliği özel dosyayla eşleşiyor, callback tam olarak canlı HTTPS adresini kullanıyor, yetkilendirme kodu + PKCE S256 + state/nonce mevcut. Geçici akış çerezi Secure, HttpOnly ve SameSite=Lax; yanıt `no-store`. Tam Google yönlendirme URL'si, state/nonce, çerez değeri ve anahtarlar yazdırılmadı. Bu kontrol yalnızca süresi dolacak anonim bir başlangıç kaydı oluşturdu; Google hesabına giriş yapılmadı ve kullanıcı hesabı oluşturulmadı. Sağlayıcının izin ekranından dönerek gerçek hesapla giriş testi henüz tamamlanmadı.
+
+Sıradaki kullanıcı adımı canlı siteyi yenileyip giriş ekranındaki Google düğmesiyle kendi hesabını seçmek ve profilinin açıldığını doğrulamaktır. Aktif uygulama oturumu varsa Google ile ayrı giriş denemesinden önce çıkış yapılır; mevcut hesaba Google bağlama akışı Profil üzerinden ayrıca denenebilir. Google uygulamasının testing/test users veya yayın durumu henüz panelden doğrulanmadı. Yeni site adresi değişirse Google callback ve açıkça ayarlanmış origin değerleri birlikte güncellenir. [Google OAuth web istemcisi rehberi](https://developers.google.com/identity/protocols/oauth2/web-server#creatingcred).
 
 ## Çalışma düzeni
 
