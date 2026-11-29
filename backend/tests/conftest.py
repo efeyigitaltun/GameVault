@@ -14,6 +14,12 @@ from app.main import create_app
 from app.seed import seed_demo
 
 
+@pytest.fixture(autouse=True)
+def prevent_external_verification_mail(monkeypatch):
+    # Registration may request an email, but tests must never use real SMTP settings.
+    monkeypatch.setattr('app.email_verification.send_mail', lambda *_: None)
+
+
 @pytest.fixture
 def catalog():
     # Every test owns a fresh PostgreSQL schema, never the user's public tables.

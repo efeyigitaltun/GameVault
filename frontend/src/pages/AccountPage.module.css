@@ -42,5 +42,9 @@
 .privacySettings h3, .privacySummary h3 { font-size: 13px; color: var(--color-cyan); }
 .privacySettings p, .privacySummary p, .privacyHint { font-size: 12px; line-height: 1.6; color: var(--color-muted); }
 .privacySummary a { justify-self: start; }
+.verification { display: grid; gap: 14px; width: 100%; padding: 20px 0; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+.verification h3 { font-size: 14px; color: var(--color-cyan); }
+.verification > p { font-size: 13px; line-height: 1.6; }
+.verification > button { justify-self: start; max-width: 100%; }
 @media (max-width: 599px) { .formActions { flex-direction: column-reverse; } .formActions > *, .profileActions > * { width: 100%; } .profileActions { width: 100%; } }
 @media (max-width: 599px) { .panel { padding: 20px; } }

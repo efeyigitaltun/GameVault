@@ -61,6 +61,10 @@ def main():
                                  password_hash=password_hasher.hash('Disposable recovery old passphrase!'))
             recovery_user.profile = Profile(username='RecoveryDemo', username_key='recoverydemo', display_name='Şifre Yenileme Testi')
             session.add(recovery_user)
+            verification_user = User(email=f'verify-{schema[-12:]}@example.com',
+                                     password_hash=password_hasher.hash('Disposable verification passphrase!'))
+            verification_user.profile = Profile(username='VerifyDemo', username_key='verifydemo', display_name='E-posta Doğrulama Testi')
+            session.add(verification_user)
         app = create_app()
 
         def test_session():

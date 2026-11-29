@@ -4,7 +4,7 @@ import hmac
 import secrets
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 from pwdlib import PasswordHash
 from sqlalchemy import case, delete, select
@@ -158,7 +158,7 @@ def start_session(db: Session, user: User, request: Request, response: Response)
 
 
 @router.post("/auth/register", response_model=RegistrationResult, status_code=201, dependencies=[Depends(same_origin)])
-def register(data: RegisterInput, request: Request, response: Response, db: Database):
+def register(data: RegisterInput, request: Request, response: Response, db: Database, tasks: BackgroundTasks):
     throttle(db, f"register-ip:{request.client.host}", 10)
     email = str(data.email).lower()
     if db.scalar(select(User.id).where(User.email == email)) or db.scalar(select(Profile.user_id).where(Profile.username_key == data.username.lower())):
@@ -172,6 +172,10 @@ def register(data: RegisterInput, request: Request, response: Response, db: Data
         db.rollback()
         raise HTTPException(409, "Bu e-posta veya kullanıcı adı zaten kullanılıyor.") from None
     response.headers['Cache-Control'] = 'no-store'
+    if get_settings().mail_host:
+        # Deferred import avoids a cycle between authentication and its recovery routes.
+        from app.email_verification import deliver_verification
+        tasks.add_task(deliver_verification, user.id, db.get_bind())
     return {'message': 'Hesabın oluşturuldu. Devam etmek için giriş yap.'}
 
 

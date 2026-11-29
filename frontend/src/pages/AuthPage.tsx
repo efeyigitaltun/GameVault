@@ -62,7 +62,7 @@ export function AuthPage({ register = false }: { register?: boolean }) {
       <section className={styles.formArea} aria-labelledby="auth-title">
         <header className={styles.formHeading}><p>{register ? 'OYUN ZEVKİNİ KEŞFET' : 'TEKRAR HOŞ GELDİN'}</p><h1 id="auth-title">{register ? 'KAYIT OL' : 'GİRİŞ YAP'}</h1>{register ? <span>Koleksiyonunu oluştur, oyun zevkini keşfet.</span> : <span className={styles.mobileDescription}>Koleksiyonuna ve oyun evrenine dön.</span>}</header>
         <form className={styles.formBody} onSubmit={submit} noValidate aria-busy={busy}>
-          {registered && !register && <div className={styles.success} role="status" aria-live="polite"><strong>HESABIN OLUŞTURULDU</strong><p>Kaydın tamamlandı. Devam etmek için giriş yap.</p></div>}
+          {registered && !register && <div className={styles.success} role="status" aria-live="polite"><strong>HESABIN OLUŞTURULDU</strong><p>Kaydın tamamlandı. Devam etmek için giriş yap.</p><p>E-postanı giriş yaptıktan sonra Profil’den doğrulayabilirsin.</p></div>}
           {location.state?.passwordReset === true && !register && <div className={styles.success} role="status"><strong>ŞİFREN YENİLENDİ</strong><p>Yeni şifrenle giriş yapabilirsin. Eski oturumların kapatıldı.</p></div>}
           <div className={styles.googleSection}><button className={styles.google} type="button" disabled title="Google ile giriş henüz kullanıma açık değil."><img src="/assets/google.svg" width="24" height="24" alt="" />Google ile devam et</button><p className={styles.separator}>veya e-posta ile {register ? 'kayıt ol' : 'giriş yap'}</p></div>
           {message && <div className={styles.error} role="alert" tabIndex={-1} ref={alertRef}>{message}</div>}

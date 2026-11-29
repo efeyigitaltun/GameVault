@@ -51,8 +51,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     void refresh();
     const onFocus = () => { void refresh(); };
+    const onVisibility = () => { if (!document.hidden) void refresh(); };
     window.addEventListener('focus', onFocus);
-    return () => { version.current++; window.removeEventListener('focus', onFocus); };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => { version.current++; window.removeEventListener('focus', onFocus); document.removeEventListener('visibilitychange', onVisibility); };
   }, [refresh]);
 
   async function authenticate(mode: 'login' | 'register', values: { email: string; password: string; username?: string }) {

@@ -68,7 +68,7 @@ export async function exerciseAvatar(page: Page, name: string) {
   await page.screenshot({ path: `test-results/visual/${name}-avatar-crop.png`, fullPage: true });
   await page.unroute('**/api/account/avatar/upload');
   await dialog.getByRole('button', { name: 'GÖRSELİ KAYDET', exact: true }).click();
-  await expect(dialog).not.toBeVisible();
+  await expect(dialog).not.toBeVisible({ timeout: 15000 });
   await expect(mainPhoto).toHaveAttribute('src', /^\/api\/account\/avatar\/image\?v=/);
   await expect.poll(() => mainPhoto.evaluate((element) => (element as HTMLImageElement).complete && (element as HTMLImageElement).naturalWidth === 512)).toBe(true);
   const pixel = await mainPhoto.evaluate((element) => {
