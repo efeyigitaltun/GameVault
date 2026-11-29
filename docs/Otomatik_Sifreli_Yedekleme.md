@@ -1,6 +1,6 @@
 # Otomatik şifreli Neon yedeği
 
-29 Kasım 2026. GitHub Actions görevi hazırlandı; gerçek Neon verisiyle yerelde yedek alma, ayrı PostgreSQL'de geri açma, şifreleme ve yerel anahtarla tekrar kurtarma başarılı. **GitHub'daki iki ayarın eklenmesi ve ilk bulut çalışmasının doğrulanması bekleniyor.** Otomatik yedek henüz etkin kabul edilmez.
+29 Kasım 2026. GitHub Actions görevi etkin; kullanıcı iki repository secret ekledi ve ilk bulut işini başlattı. **İlk GitHub çalışması ve indirilen yedeğin yerel kurtarma kontrolü başarılı.** Gerçek Neon yedeği, ayrı PostgreSQL'de geri açma, şifreleme ve artifact yükleme adımları geçti. Kullanıcının indirdiği ZIP'in bütünlüğü, yalnız şifreli dosyalar içermesi, gerçek yerel anahtarla açılması ve ayrı yerel test veritabanına geri yüklenmesi ayrıca doğrulandı. İlk zamanlanmış gece çalışması henüz gözlenmedi; ilk başarılı iş elle başlatıldı.
 
 ## Çalışma düzeni
 
@@ -25,9 +25,20 @@ GitHub zamanlaması yoğunlukta gecikebilir veya atlanabilir; herkese açık dep
 
 İlki özel salt okunur bağlantıdır. İkincisi yalnız **şifreleme için açık alıcı anahtarıdır**; kurulum kolaylığı için aynı Secrets ekranında tutulur. **Açma anahtarı `.key` dosyası bu alanların hiçbirine eklenmez.** [GitHub secret ekleme adımları](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets).
 
-2. Kurtarma anahtarının ikinci kopyasını parola yöneticisindeki güvenli notta sakla. Kullanıcı bu yöntemi seçti; kopyanın kaydedildiği henüz doğrulanmadı.
+2. Kurtarma anahtarının ikinci kopyasını parola yöneticisindeki güvenli notta sakla. Kullanıcı ikinci kopyayı kaydettiğini bildirdi; içeriği veya saklandığı yer asistana aktarılmadı.
 3. **Actions → Encrypted Neon backup → Run workflow → main** ile ilk işi başlat.
-4. İşin yeşil bittiğini ve yalnız iki şifreli çıktı bulunduğunu doğrula. İlk GitHub artifact'ini indirip yerel açma/ayrı test veritabanına geri yükleme kontrolünü tamamla. Ancak bundan sonra bu belgedeki etkinlik durumunu güncelle.
+4. İlk GitHub işi yeşil bitti; yükleme adımı geçti. Kullanıcı artifact ZIP'ini indirdi; dosya listesi, bütünlük, gerçek yerel anahtarla açma ve ayrı test veritabanına geri yükleme kontrolü tamamlandı. Sonraki zamanlanmış işlerin sonucunu Actions sayfasından düzenli kontrol et.
+
+### İlk başarılı GitHub işi
+
+- [Çalışma 46287805650](https://github.com/efeyigitaltun/GameVault/actions/runs/46287805650), `workflow_dispatch`, kaynak commit `2359824`.
+- 29 Kasım 2026, Türkiye saatiyle 20:07'de başladı; artifact 20:08'de oluşturuldu. İş ve tüm adımları `success` olarak salt okunur GitHub API'sinden doğrulandı.
+- Artifact: `encrypted-neon-46287805650-1`, ID `15320667541`, ZIP boyutu 210195 bayt, sona erme 29 Aralık 2026 20:08 Türkiye saati.
+- GitHub artifact SHA-256: `cc306c1d882be51bfc9fe46cee02c238aa94bd333e2c77e8162853f4c75073b0`.
+- Kimliksiz API ile indirme 401 döndü. Kullanıcı mevcut GitHub oturumundan ZIP'i indirdi; API anahtarı veya tarayıcı oturum çerezi çıkarılmadı.
+- İndirilen ZIP'in SHA-256 değeri GitHub artifact kaydıyla aynı. İçinde yalnız bir `.portable.dump.age` ve eşleşen `.age.json` vardı. Şifreli dosyanın boyutu ve SHA-256 değeri manifest ile eşleşti. Gerçek yerel kurtarma anahtarıyla açıldı; yeni rastgele adlı yerel PostgreSQL veritabanına geri yükleme ve Alembic migration kaydı kontrolü geçti. Her kaynak satır ayrıca karşılaştırılmadı.
+- Kontrol kendi açık arşivini, çıkarılan geçici dosyaları ve yeni test veritabanını kaldırdı. İndirilen şifreli ZIP korunuyor; canlı Neon'a ve mevcut GameVault veritabanına yazılmadı. Kurtarma anahtarının kullanıcı tarafından saklanan ikinci kopyası asistana verilmedi; test yerel asıl anahtarla yapıldı.
+- İşte `upload-artifact` action'ının sabitlenen sürümünün eski Node hedefi hakkında uyarı görüldü; GitHub bu action'ı Node 24 ile çalıştırdı ve yükleme başarılı oldu. Sabit action sürümü sonraki bağımlılık bakımında güncellenmeli.
 
 ## Kurtarma anahtarı
 

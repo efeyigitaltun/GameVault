@@ -1,6 +1,6 @@
 # Canlı Neon veritabanını yedekleme
 
-29 Kasım 2026. Canlı veritabanından özel bir yerel yedek alındı; standart PostgreSQL 18 üzerinde yeni geçici veritabanında geri açılması ve migration kaydının okunması doğrulandı. Bu sayfadaki araç **elle çalışır**. Ayrıca [günlük şifreli GitHub yedeği](Otomatik_Sifreli_Yedekleme.md) hazırlandı ve gerçek veriyle yerelde doğrulandı; GitHub ayarları ve ilk bulut çalışması bekleniyor.
+29 Kasım 2026. Canlı veritabanından özel bir yerel yedek alındı; standart PostgreSQL 18 üzerinde yeni geçici veritabanında geri açılması ve migration kaydının okunması doğrulandı. Bu sayfadaki araç **elle çalışır**. Ayrıca [günlük şifreli GitHub yedeği](Otomatik_Sifreli_Yedekleme.md) etkinleştirildi; ilk bulut işi ve indirilen GitHub artifact'inin gerçek yerel anahtarla açılıp ayrı PostgreSQL'e geri yüklenmesi başarılı oldu.
 
 ## Kullanım
 
@@ -42,4 +42,4 @@ Yedekler hesaplar, parola özetleri, fotoğraflar, incelemeler ve oturum veriler
 
 ## Sonraki aşama
 
-GitHub Actions ile günlük 03:17 Türkiye saati, 30 günlük saklama ve age şifrelemesi seçildi. Ayrı salt okunur Neon hesabı oluşturuldu. Gerçek yedek şifrelendi, yerel anahtarla açıldı ve ayrı PostgreSQL'e geri yüklendi. GitHub Secrets ayarları, anahtarın parola yöneticisindeki ikinci kopyası ve ilk GitHub işi/indirilen artifact kurtarma kontrolü tamamlanmalı. [Kurulum ve kurtarma notları](Otomatik_Sifreli_Yedekleme.md). Yerel araç bir felaket anında mevcut veritabanının üzerine otomatik geri yükleme yapmaz; kurtarma yeni bir hedefte denenip ayrıca kararlaştırılır.
+GitHub Actions ile günlük 03:17 Türkiye saati, 30 günlük saklama ve age şifrelemesi etkinleştirildi. Ayrı salt okunur Neon hesabı oluşturuldu. Kullanıcı anahtar kopyasını sakladı ve GitHub Secrets ayarlarını ekledi. İlk GitHub işi başarılı oldu; kullanıcının indirdiği şifreli ZIP'in bütünlüğü, yerel anahtarla açılması ve ayrı yerel PostgreSQL'e geri yüklenmesi doğrulandı. İlk gece zamanlaması henüz gözlenmedi; sonraki işler düzenli izlenmeli. [Kurulum ve kurtarma notları](Otomatik_Sifreli_Yedekleme.md). Yerel araç bir felaket anında mevcut veritabanının üzerine otomatik geri yükleme yapmaz; kurtarma yeni bir hedefte denenip ayrıca kararlaştırılır.
