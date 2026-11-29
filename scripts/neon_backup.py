@@ -85,13 +85,14 @@ def make_portable(base, archive):
     return destination
 
 
-def backup_neon(*, verify_restore=False, env_file=None, directory=None):
+def backup_neon(*, verify_restore=False, env_file=None, directory=None,
+                tools_compose=None, tools_env=None, tools_project=None):
     env_file = Path(env_file) if env_file else ROOT / '.env.hosting'
     values = dotenv_values(env_file, interpolate=False)
     token = uuid.uuid4().hex
     certificate = f'/tmp/gamevault-neon-backup-{token}.crt'
     environment = connection_environment((values.get('DATABASE_URL') or '').strip(), certificate)
-    base = compose_command(ROOT / 'compose.yaml', ROOT / '.env')
+    base = compose_command(tools_compose or ROOT / 'compose.yaml', tools_env or ROOT / '.env', tools_project)
     directory = Path(directory) if directory else ROOT / 'work/backups'
     directory.mkdir(parents=True, exist_ok=True)
     destination = directory / f'neon-{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}-{token[:8]}.dump'

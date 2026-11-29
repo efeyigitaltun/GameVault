@@ -1,0 +1,63 @@
+# Otomatik şifreli Neon yedeği
+
+29 Kasım 2026. GitHub Actions görevi hazırlandı; gerçek Neon verisiyle yerelde yedek alma, ayrı PostgreSQL'de geri açma, şifreleme ve yerel anahtarla tekrar kurtarma başarılı. **GitHub'daki iki ayarın eklenmesi ve ilk bulut çalışmasının doğrulanması bekleniyor.** Otomatik yedek henüz etkin kabul edilmez.
+
+## Çalışma düzeni
+
+- Görev: `.github/workflows/neon-backup.yml`, **Encrypted Neon backup**.
+- Hedef saat: her gün Türkiye saatiyle **03:17**. Ayrıca Actions sayfasından elle başlatılabilir. Bilgisayarın açık olması gerekmez.
+- Kaynak: canlı Neon'un `public` şeması. Ayrı `gamevault_backup_reader` hesabı sadece okur; uygulama hesabının parolası GitHub'a verilmez. Gelecekte uygulama sahibinin oluşturduğu public tablolar için de SELECT izni ayarlandı. Başka sahip/şema veya RLS eklenirse izin ve yedek kapsamı yeniden değerlendirilir.
+- Her çalışmada ayrı geçici PostgreSQL açılır; taşınabilir arşiv oluşturulur ve yeni veritabanında geri açılıp migration kaydı denetlenir. Canlı veya mevcut yerel veritabanının üzerine geri yüklenmez.
+- Arşiv standart **age/X25519** ile şifrelenir. İş tamamlanınca yalnız `.dump.age` ve şifreli dosyanın boyut/SHA-256 bilgisini içeren `.age.json` GitHub artifact'ine yüklenir. Açık arşiv, geçici bağlantı dosyaları ve o işe ait Docker birimleri temizlenir; hata/temizlik sorunu varsa yükleme adımı çalışmaz.
+- Saklama süresi **30 gün**. Her şifreli arşiv için **10 MiB** sınırı var; aşılırsa yükleme yapılmadan iş başarısız olur. Mevcut doğrulanan örnek 209606 bayt. Elle tekrarlanan işler de yer kaplar.
+- İş yalnız bu deponun `main` dalında, zamanlama veya elle başlatma ile çalışır. PR/push üzerinden tetiklenmez. Kullanılan Actions sürümleri commit'e, Python bağımlılıkları sürüm ve dosya hash'lerine sabitlendi.
+
+GitHub zamanlaması yoğunlukta gecikebilir veya atlanabilir; herkese açık depoda 60 gün etkinlik olmazsa zamanlama kapatılabilir. Actions sonuçları düzenli kontrol edilmeli. Bu günlük düzen, son başarılı yedekten sonraki değişiklikleri korumaz. [GitHub zamanlama kuralları](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+
+## Bir defalık etkinleştirme
+
+1. [Depo Actions secrets sayfasını](https://github.com/efeyigitaltun/GameVault/settings/secrets/actions) aç. **New repository secret** ile aşağıdaki iki kaydı ekle. Secret alanına dosyanın içindeki tek satırı yapıştır; dosya adını veya `AD=...` biçimini yazma.
+
+| Name | Bu bilgisayardaki değer dosyası |
+| --- | --- |
+| `NEON_BACKUP_DATABASE_URL` | `work/backup-setup/NEON_BACKUP_DATABASE_URL.txt` |
+| `BACKUP_AGE_RECIPIENT` | `work/backup-setup/BACKUP_AGE_RECIPIENT.txt` |
+
+İlki özel salt okunur bağlantıdır. İkincisi yalnız **şifreleme için açık alıcı anahtarıdır**; kurulum kolaylığı için aynı Secrets ekranında tutulur. **Açma anahtarı `.key` dosyası bu alanların hiçbirine eklenmez.** [GitHub secret ekleme adımları](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets).
+
+2. Kurtarma anahtarının ikinci kopyasını parola yöneticisindeki güvenli notta sakla. Kullanıcı bu yöntemi seçti; kopyanın kaydedildiği henüz doğrulanmadı.
+3. **Actions → Encrypted Neon backup → Run workflow → main** ile ilk işi başlat.
+4. İşin yeşil bittiğini ve yalnız iki şifreli çıktı bulunduğunu doğrula. İlk GitHub artifact'ini indirip yerel açma/ayrı test veritabanına geri yükleme kontrolünü tamamla. Ancak bundan sonra bu belgedeki etkinlik durumunu güncelle.
+
+## Kurtarma anahtarı
+
+Bu bilgisayarda OneDrive ve proje dışında:
+
+```text
+C:\Users\efeyi\AppData\Local\GameVault\BackupRecovery\gamevault-backup-identity.key
+```
+
+Dosyanın içeriği parola yöneticisinde **GameVault — Yedek kurtarma anahtarı** adlı güvenli nota, değiştirilmeden saklanmalı. Bunu kullanıcı yapar; sohbet, GitHub Secrets veya depoya aktarılmaz. Anahtar ve ikinci kopya kaybolursa eski şifreli yedekler açılamaz. Eşleşen açık alıcı anahtarı aynı klasördeki `gamevault-backup-recipient.txt` dosyasında bulunur. Araç mevcut anahtarı yeniden kullanır; anahtar kaybında sessizce yeni anahtar üretmez.
+
+## Bir yedeği açma
+
+GitHub iş sayfasındaki artifact ZIP'ini özel yerel klasöre indir ve çıkar. `.age.json` içindeki SHA-256 değerini indirilen şifreli dosyayla karşılaştır. Proje klasöründe, mevcut anahtarı kullanarak:
+
+```powershell
+backend/.venv/Scripts/python.exe -X utf8 scripts/backup_encryption.py decrypt "work/kurtarma/indirilen.dump.age" "work/kurtarma/acilan.dump"
+```
+
+Bağımlılık yeni ortamda eksikse `scripts/requirements-encryption.lock` dosyasını `pip install --require-hashes --only-binary=:all: -r ...` ile kur. Başka bilgisayarda anahtarı güvenli yerel dosyaya kaydedip `--identity "ANAHTAR_DOSYASI"` kullan. Komuta anahtarın içeriğini yazma. Var olan hedef dosyasının üzerine yazılmaz. Çıkan `.dump` özel veridir; araç bunu canlı veritabanına kendiliğinden yüklemez. Önce yeni test hedefinde açılması kontrol edilir; canlı kurtarma ayrıca planlanır.
+
+## Doğrulananlar ve sınırlar
+
+- `scripts/tests`: **24 test geçti**; gerçek şifreleme/açma, yanlış anahtar ve bozulmuş veri, hedefin üzerine yazmama, anahtarı koruma, geçici dosya temizliği ve boyut sınırı kapsanıyor.
+- Sabit bağımlılıklar Windows ve gerçek Linux/Python 3.11 konteynerinde kuruldu; Linux'ta örnek şifreleme/açma geçti.
+- Canlı Neon'dan özel salt okunur hesapla alınan gerçek yedek, taşınabilir geri açma kontrolünden geçti ve şifrelendi. Şifreli örnek gerçek yerel anahtarla açıldı, ayrı yerel PostgreSQL'de geri yüklendi. Her kaynak satır ayrıca karşılaştırılmadı.
+- Yerel test işi kendi geçici konteynerini, birimini ve açık arşivlerini kaldırdı. Mevcut GameVault hizmetlerine dokunulmadı. Eski elle alınan `work/backups` arşivleri özel ve şifresiz kalır.
+- Depo herkese açık olduğundan artifact'in gizli olduğu varsayılmaz; gizlilik dosya şifrelemesi ve açma anahtarının ayrı saklanmasıyla sağlanır. GitHub hesabı/depo erişiminin kaybına karşı önemli yedekler ayrıca indirilebilir.
+- Veritabanı arşivi uygulamanın `.env` dosyaları ve sağlayıcı anahtarlarını kapsamaz. Bunların kurtarılması ayrı tutulur. Yedek okuma rolü veya anahtar çifti değişirse GitHub ayarları da güncellenir; eski yedekler için eski açma anahtarı korunur.
+
+Standart public GitHub çalıştırıcısı ücretsizdir; artifact alanı sınırlıdır ve GitHub Packages ile paylaşılır (Free için 500 MB, Pro için 1 GB). Güncel örnek küçüktür; 10 MiB sınırı hesabın diğer depolarının kullanımını denetlemez. Ücretli paket veya ödeme yöntemi eklenmedi; sınırsız ücretsiz depolama varsayılmaz. [GitHub kullanım ve alan sınırları](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
+
+Kod: `scripts/automatic_backup.py`, `scripts/backup_encryption.py`, `scripts/setup_backup_automation.py`. Şifreleme biçimi: [age](https://github.com/FiloSottile/age), Python bağlayıcısı: [pyrage](https://github.com/woodruffw/pyrage).

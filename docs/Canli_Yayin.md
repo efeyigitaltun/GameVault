@@ -25,7 +25,7 @@ Otomatik salt okunur kontrol sonuçları ve görüntüler özel `work/` klasör�
 ## Henüz tamamlanmayanlar
 
 1. Render adres çözümlemesi ve sahte başlık koruması canlıda doğrulandı. İki ayrı gerçek internet ağından fiziksel deneme ayrıca yapılabilir; farklı istemcilerin ayrı sayılması yerel testlerde geçti. Başka altyapı/CDN veya doğrudan özel ağ çağrısı eklenirse güven sınırı yeniden değerlendirilir.
-2. Canlı Neon'dan elle yedek alan ve standart PostgreSQL'de geri açılmasını denetleyen araç tamamlandı; ilk güncel yedek doğrulandı. Bilgisayardan bağımsız zamanlanmış düzen, şifreleme ve saklama yeri hâlâ hazırlanmalı. [Neon yedekleme](Neon_Yedekleme.md).
+2. Canlı Neon yedeği ve geri açma aracı tamamlandı. Günlük GitHub Actions, 30 günlük şifreli saklama ve ayrı salt okunur hesap hazırlandı; gerçek veriyle yerel şifreleme/açma/geri yükleme geçti. GitHub Secrets, anahtarın güvenli notta ikinci kopyası ve ilk GitHub işi/indirilen artifact doğrulaması bekliyor. [Otomatik şifreli yedek](Otomatik_Sifreli_Yedekleme.md).
 3. Gerçek alan adı ve Resend gönderici DNS doğrulaması bekliyor. Canlı e-posta denemesi tamamlandı fakat gönderim hâlâ yalnızca özel deneme adresine açık; bütün kullanıcılara gönderim açılmadı.
 4. Google uygulamasının testing/test users veya yayın durumu panelden ayrıca doğrulanmalı. Mevcut başka bir hesaba Profil'den açık Google bağlama ve yeni hesap e-posta doğrulama akışları canlıda ayrıca denenmedi; temel Google ve e-posta/şifre girişleri tamamlandı.
 

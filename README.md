@@ -24,6 +24,7 @@ Arayüz: React + TypeScript + Vite, React Router ve CSS Modules. Sunucu: FastAPI
 - [Neon bağlantısı ve tamamlanan veri aktarımı](docs/Neon_Veri_Aktarimi.md)
 - [Render'da kullanıcı adresi ve istek sınırları](docs/Istek_Sinirlari.md)
 - [Canlı Neon yedeği ve geri açma kontrolü](docs/Neon_Yedekleme.md)
+- [Otomatik şifreli yedek ve GitHub etkinleştirmesi](docs/Otomatik_Sifreli_Yedekleme.md)
 - [E-posta doğrulama](docs/Eposta_Dogrulama.md)
 - [Google ile giriş ve hesap bağlama kurulumu](docs/Google_Giris.md)
 - [Kütüphane ve incelemeler](docs/Kutuphane_ve_Incelemeler.md)

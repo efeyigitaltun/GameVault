@@ -1,0 +1,4 @@
+# age/rage bindings; supported Python 3.10+ wheels for Windows amd64 / Linux x86_64.
+pyrage==1.4.0 \
+    --hash=sha256:7f4eb0cbc2b4aee5deac9862c47b3895866df5554153951af822e9c581e68558 \
+    --hash=sha256:c4a5dcd24a14b5e0d4cccff13649a2b8f1609ad45d6438bb85f35d84b0c8155e
