@@ -17,8 +17,33 @@ export function AdminGameEditor({ game, onClose, onSaved }: { game?: AdminGame; 
   const [names, setNames] = useState(() => ({ genres: (game?.genres ?? []).join(', '), platforms: (game?.platforms ?? empty.platforms).join(', '), tags: (game?.tags ?? []).join(', '), languages: (game?.languages ?? empty.languages).join(', ') }));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [coverFile, setCoverFile] = useState<File | null>(null);
+  const [preview, setPreview] = useState('');
+  const fileRef = useRef<HTMLInputElement>(null);
   const errorRef = useRef<HTMLParagraphElement>(null);
   useEffect(() => { if (error) errorRef.current?.focus(); }, [error]);
+  useEffect(() => {
+    if (preview) return () => URL.revokeObjectURL(preview);
+  }, [preview]);
+  function chooseCover(file: File | undefined) {
+    if (!file) return;
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) { setError('JPG, PNG veya WebP dosyası seç.'); return; }
+    if (file.size > 5 * 1024 * 1024) { setError('Kapak görseli en fazla 5 MB olabilir.'); return; }
+    setCoverFile(file); setPreview(URL.createObjectURL(file)); setDraft({ ...draft, cover: 'upload' }); setError('');
+  }
+
+  async function saveWithCover(payload: AdminGameInput) {
+    const form = new FormData();
+    form.append('game', JSON.stringify(payload));
+    form.append('cover', coverFile!);
+    const response = await fetch(game ? `/api/admin/games/${game.slug}/with-cover` : '/api/admin/games-with-cover', {
+      method: game ? 'PUT' : 'POST', credentials: 'same-origin', headers: { 'X-CSRF-Token': auth.csrfToken ?? '' },
+      body: form, signal: AbortSignal.timeout(30000),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new ApiError(response.status, typeof result.detail === 'string' ? result.detail : 'Oyun ve görsel kaydedilemedi. Bilgileri kontrol et.');
+    return result as AdminGame;
+  }
   const textField = (key: 'title' | 'slug' | 'description' | 'about' | 'featureText', label: string, max: number, multiline = false, required = true) => <label className={styles.field}>{label}{multiline
     ? <textarea value={draft[key] ?? ''} onChange={(event) => setDraft({ ...draft, [key]: event.target.value })} maxLength={max} required={required} rows={key === 'about' ? 5 : 3} />
     : <input value={draft[key] ?? ''} onChange={(event) => setDraft({ ...draft, [key]: event.target.value })} maxLength={max} required={required} readOnly={key === 'slug' && Boolean(game)} pattern={key === 'slug' ? '[a-z0-9]+(-[a-z0-9]+)*' : undefined} />}</label>;
@@ -42,7 +67,8 @@ export function AdminGameEditor({ game, onClose, onSaved }: { game?: AdminGame; 
     const payload: AdminGameInput = { slug: draft.slug.trim(), title: draft.title.trim(), theme: draft.theme.trim(), description: draft.description.trim(), about: draft.about.trim(), mode: draft.mode.trim(), cover: draft.cover, popularity: draft.popularity, isFeatured: draft.isFeatured, featureText: draft.featureText?.trim() || null, ...grouped };
     setBusy(true); setError('');
     try {
-      const result = await mutateJson<AdminGame>(game ? `/api/admin/games/${game.slug}` : '/api/admin/games', game ? 'PUT' : 'POST', payload, auth.csrfToken);
+      const result = coverFile && draft.cover === 'upload' ? await saveWithCover(payload)
+        : await mutateJson<AdminGame>(game ? `/api/admin/games/${game.slug}` : '/api/admin/games', game ? 'PUT' : 'POST', payload, auth.csrfToken);
       onSaved(result);
     } catch (failure) { setError(failure instanceof ApiError ? failure.message : 'Oyun kaydedilemedi. Bağlantını kontrol edip tekrar dene.'); }
     finally { setBusy(false); }
@@ -59,8 +85,14 @@ export function AdminGameEditor({ game, onClose, onSaved }: { game?: AdminGame; 
         {textField('about', 'Oyun hakkında', 10000, true)}
         <div className={styles.columns}>{Object.entries({ genres: 'Ana tür', platforms: 'Platformlar', languages: 'Diller', tags: 'Etiketler · İsteğe bağlı' }).map(([key, label]) => <label className={styles.field} key={key}>{label}<input value={names[key as keyof typeof names]} onChange={(event) => setNames({ ...names, [key]: event.target.value })} maxLength={key === 'genres' ? 64 : 778} required={key !== 'tags'} /></label>)}</div>
         <p className={styles.hint}>Tek bir ana tür yaz. Birden fazla platform, dil ve etiketi virgülle ayır.</p>
-        <div className={styles.coverPicker}><img src={`/assets/${draft.cover}-card.svg`} width="152" height="100" alt="Seçilen kapak önizlemesi" /><label className={styles.field}>Görsel şablonu<select value={draft.cover} onChange={(event) => setDraft({ ...draft, cover: event.target.value as AdminGameInput['cover'] })}>{Object.entries(coverLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label></div>
-        <p className={styles.hint}>Yeni oyunlar için genel kapak hazır. Diğer görseller örnek oyunlara ait; özel kapak yükleme henüz eklenmedi.</p>
+        <div className={styles.coverSettings}>
+          <h3>OYUN KAPAĞI</h3>
+          <div className={styles.coverPicker}><img src={draft.cover === 'upload' ? (coverFile ? preview : game?.coverUrl) : `/assets/${draft.cover}-card.svg`} width="152" height="100" alt="Seçilen kapak önizlemesi" /><label className={styles.field}>Görsel şablonu<select value={draft.cover} onChange={(event) => setDraft({ ...draft, cover: event.target.value as AdminGameInput['cover'] })}>{Object.entries(coverLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}{(coverFile || game?.cover === 'upload') && <option value="upload">Yüklenen kapak</option>}</select></label></div>
+          <label className={styles.field}>Kapak görseli yükle<input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="cover-file-hint" onChange={(event) => { chooseCover(event.target.files?.[0]); }} /></label>
+          <p id="cover-file-hint" className={styles.hint}>JPG, PNG veya WebP · En fazla 5 MB · En az 320 × 180 piksel. Yatay bir görsel önerilir. Görsel, oyunu kaydettiğinde uygulanır.</p>
+          {coverFile && <div className={styles.coverDraft}><p>{coverFile.name}</p><button type="button" className={styles.secondary} onClick={() => { setCoverFile(null); setPreview(''); if (fileRef.current) fileRef.current.value = ''; setDraft({ ...draft, cover: game?.cover ?? 'vault' }); }}>GÖRSEL SEÇİMİNDEN VAZGEÇ</button></div>}
+          {game?.cover === 'upload' && <p className={styles.hint}>Hazır bir şablon seçip kaydedersen yüklediğin kapak kaldırılır.</p>}
+        </div>
         <label className={styles.field}>Sıralama önceliği<input type="number" min="0" max="1000000" step="1" required value={draft.popularity} onChange={(event) => setDraft({ ...draft, popularity: Number(event.target.value) })} /></label>
         <p className={styles.hint}>Keşfet'teki popülerlik sırasını belirler; oyuncu puanını değiştirmez.</p>
         <label className={styles.checkbox}><input type="checkbox" checked={draft.isFeatured} disabled={game?.isArchived} onChange={(event) => setDraft({ ...draft, isFeatured: event.target.checked })} />Haftanın keşfi olarak göster</label>

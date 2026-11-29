@@ -2,6 +2,7 @@ from sqlalchemy import case, func, select
 from app.models import Game
 from app.auth_models import Profile
 from app.personal_models import Review
+from app.game_covers import artwork_for
 
 
 rating_totals = select(
@@ -21,7 +22,7 @@ def game_data(game: Game, db, *, detailed=False, metrics=None) -> dict:
     average, count, review_count = metrics if metrics is not None else rating_stats(db, [game.id]).get(game.id, (0, 0, 0))
     result = {
         "slug": game.slug, "title": game.title, "genre": game.genres[0].name if game.genres else "",
-        "theme": game.theme, "platforms": [item.name for item in game.platforms], "artwork": game.artwork,
+        "theme": game.theme, "platforms": [item.name for item in game.platforms], "artwork": artwork_for(game),
         "rating": round(average, 1) if count else game.rating, "rating_count": count,
         "is_demo_rating": count == 0 and game.is_demo, "is_archived": game.is_archived,
     }

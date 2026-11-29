@@ -53,7 +53,7 @@ function AdminCatalog() {
     {catalog.loading ? <RequestState title="KATALOG YÜKLENİYOR…" /> : catalog.error ? (catalog.error.status === 403 ? <p role="alert" className={styles.feedback}>Yönetici yetkin bulunmuyor. Sayfayı yenile.</p> : <RequestState error retry={catalog.retry} />) : catalog.data && <>
       <p className={styles.count}>{catalog.data.total} oyun · {catalog.data.items.length ? `${offset + 1}–${offset + catalog.data.items.length} gösteriliyor` : 'Eşleşen oyun yok'}</p>
       <div className={styles.catalog}>{catalog.data.items.map((game) => <article className={styles.card} key={game.slug} aria-label={game.title}>
-        <img src={`/assets/${game.cover}-card.svg`} width="152" height="100" alt="" />
+        <img src={game.coverUrl} width="152" height="100" alt="" />
         <div className={styles.info}><div className={styles.badges}><span>{game.isArchived ? 'ARŞİVDE' : 'YAYINDA'}</span>{game.isFeatured && <span>HAFTANIN KEŞFİ</span>}{game.isDemo && <span>ÖRNEK OYUN</span>}</div><h2>{game.title}</h2><p>{game.genres.join(' · ')} / {game.platforms.join(' · ')}</p></div>
         <div className={styles.cardActions}><button className={styles.secondary} onClick={() => { setNotice(''); setEditing(game); }}>DÜZENLE</button><button className={styles.secondary} onClick={() => { setError(''); setArchiving(game); }}>{game.isArchived ? 'YAYINA GERİ AL' : 'ARŞİVLE'}</button>{!game.isArchived && <ActionLink to={`/oyun/${game.slug}`}>GÖRÜNTÜLE</ActionLink>}</div>
       </article>)}</div>

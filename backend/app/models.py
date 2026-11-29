@@ -1,4 +1,4 @@
-from sqlalchemy import Boolean, CheckConstraint, Column, Float, ForeignKey, Index, Integer, String, Table, Text, false
+from sqlalchemy import Boolean, CheckConstraint, Column, Float, ForeignKey, Index, Integer, LargeBinary, String, Table, Text, false
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship, validates
 
@@ -58,6 +58,8 @@ class Game(Base):
     rating: Mapped[float] = mapped_column(Float)
     popularity: Mapped[int] = mapped_column(Integer)
     artwork: Mapped[dict] = mapped_column(JSONB)
+    cover_version: Mapped[str | None] = mapped_column(String(64))
+    cover_image: Mapped[bytes | None] = mapped_column(LargeBinary, deferred=True)
     languages: Mapped[list[str]] = mapped_column(JSONB)
     mode: Mapped[str] = mapped_column(String(64))
     # Only demo previews until authenticated reviews are implemented.

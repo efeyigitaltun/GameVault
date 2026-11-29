@@ -92,7 +92,7 @@ def test_featured_handoff_archive_restore_and_player_history(managers):
     assert player.put('/api/me/library/neon-rush', json={'status': 'completed'}, headers=personal).status_code == 200
     assert player.put('/api/me/reviews/neon-rush', json={'rating': 5, 'text': 'Saved review'}, headers=personal).status_code == 200
     neon = next(item for item in admin.get('/api/admin/games').json()['items'] if item['slug'] == 'neon-rush')
-    editable = {key: value for key, value in neon.items() if key not in ('isDemo', 'isArchived')}
+    editable = {key: value for key, value in neon.items() if key not in ('isDemo', 'isArchived', 'coverUrl')}
     editable['isFeatured'] = True
     assert admin.put('/api/admin/games/neon-rush', json=editable, headers=headers).status_code == 200
     assert guest.get('/api/games/featured').json()['slug'] == 'neon-rush'

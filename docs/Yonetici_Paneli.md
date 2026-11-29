@@ -8,7 +8,7 @@ Adres: `/yonetim`. Yalnızca etkin `admin` hesabı erişir. Masaüstünde üstte
 
 - Oyun ekleme ve düzenleme: ad, kalıcı bağlantı adı, ana tür, tema, platform, dil, etiket, açıklamalar ve oynanış modu.
 - Tema ve oynanış modu açılır listelerden seçilir. Tema için hikâye, rekabet, aksiyon, keşif, strateji, gizem, hayatta kalma, iş birliği, rahatlatıcı ve yaratıcılık seçenekleri vardır. Mod için tek oyunculu, çevrimiçi/yerel çok oyunculu, kooperatif ve tek/çok oyunculu seçenekleri sunulur. Eski bir oyunun farklı değeri varsa düzenleme sırasında mevcut seçim olarak korunur.
-- Hazır kapak seçimi. Yeni oyun için genel GameVault kapağı var; özel kapak yükleme bu sürümde yok.
+- Hazır kapak seçimi veya bilgisayardan JPG/PNG/WebP yükleme ve önizleme. Kapak ve oyun birlikte kaydedilir; ayrıntılar [oyun kapağı yükleme](Oyun_Kapagi_Yukleme.md) belgesinde.
 - Keşfet'in popülerlik sırası için sıralama önceliği belirleme. Bu değer puanı veya oyuncu sayısını değiştirmez.
 - Haftanın keşfini değiştirme. Aynı anda yalnızca bir oyun seçilebilir; önceki seçim aynı işlemde kaldırılır.
 - Oyun adıyla arama, yayın durumuna göre filtreleme ve sayfalama.
@@ -22,7 +22,7 @@ Arşivleme oyunu herkese açık katalogdan ve paylaşılan kütüphanelerden kal
 
 Menü bağlantısını gizlemek tek başına koruma değildir. Bütün `/api/admin/*` istekleri oturumdaki hesabın güncel rolünü ve etkinliğini kontrol eder. Kayıt ve profil düzenleme istekleriyle `admin` olunamaz. Yazma işlemlerinde izinli Origin ve CSRF belirteci de zorunludur. Hesap rolü düşürülünce mevcut oturumun yönetici erişimi bir sonraki istekte kesilir.
 
-Katalog yazmaları PostgreSQL transaction advisory lock ile sıraya alınır. Haftanın keşfi için mevcut benzersiz indeks korunur. Kapak alanı dosya yolu veya dış URL kabul etmez; yalnızca uygulamada paketlenmiş şablonlar seçilir.
+Katalog yazmaları PostgreSQL transaction advisory lock ile sıraya alınır. Haftanın keşfi için mevcut benzersiz indeks korunur. Kapak alanı dosya yolu veya dış URL kabul etmez; paketli şablon veya sunucunun doğrulayıp yeniden ürettiği yükleme kullanılır. 29 Kasım güncellemesiyle özel kapak desteği eklendi; güncel şema başlığı `0010_game_covers`.
 
 ## İlk yönetici hesabı
 

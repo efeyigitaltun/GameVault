@@ -1,7 +1,10 @@
 import { expect, test } from '@playwright/test';
+import { fileURLToPath } from 'node:url';
+
+const coverFile = fileURLToPath(new URL('./fixtures/avatar-crop.png', import.meta.url));
 
 test('admin can create, edit, feature, archive and restore games on desktop and mobile', async ({ page, browser }, testInfo) => {
-  test.setTimeout(90000);
+  test.setTimeout(150000);
   await page.goto('/yonetim');
   await expect(page).toHaveURL(/\/giris\?sonraki=/);
   await page.getByLabel('E-posta', { exact: true }).fill('catalog-admin@example.com');
@@ -30,11 +33,26 @@ test('admin can create, edit, feature, archive and restore games on desktop and 
       await dialog.getByLabel('Ana tür', { exact: true }).fill('Macera');
       await dialog.getByLabel('Etiketler · İsteğe bağlı', { exact: true }).fill('Keşif, Yolculuk');
       await dialog.getByLabel('Haftanın keşfi olarak göster', { exact: true }).check();
-      await page.route('**/api/admin/games', (route) => route.request().method() === 'POST' ? route.abort() : route.continue());
+      const uploaded = width === 1440 || width === 390;
+      if (uploaded) {
+        const picker = dialog.getByLabel('Kapak görseli yükle', { exact: true });
+        await picker.setInputFiles({ name: 'invalid.svg', mimeType: 'image/svg+xml', buffer: Buffer.from('<svg/>') });
+        await expect(dialog.getByRole('alert')).toContainText('JPG, PNG veya WebP');
+        await picker.setInputFiles(coverFile);
+        await expect(dialog.getByRole('combobox', { name: 'Görsel şablonu', exact: true })).toHaveValue('upload');
+        await expect(dialog.getByRole('img', { name: 'Seçilen kapak önizlemesi' })).toHaveAttribute('src', /^blob:/);
+        await dialog.getByRole('button', { name: 'GÖRSEL SEÇİMİNDEN VAZGEÇ', exact: true }).click();
+        await expect(dialog.getByRole('combobox', { name: 'Görsel şablonu', exact: true })).toHaveValue('vault');
+        await picker.setInputFiles(coverFile);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+        await page.screenshot({ path: testInfo.outputPath(`cover-preview-${width}.png`), fullPage: true });
+      }
+      const savePath = uploaded ? '**/api/admin/games-with-cover' : '**/api/admin/games';
+      await page.route(savePath, (route) => route.request().method() === 'POST' ? route.abort() : route.continue());
       await dialog.getByRole('button', { name: 'OYUNU KAYDET', exact: true }).click();
       await expect(dialog.getByRole('alert')).toBeVisible();
       await expect(dialog.getByLabel('Oyun adı', { exact: true })).toHaveValue(name);
-      await page.unroute('**/api/admin/games');
+      await page.unroute(savePath);
       await dialog.getByRole('button', { name: 'OYUNU KAYDET', exact: true }).click();
       await expect(dialog).not.toBeVisible();
       await page.getByLabel('Oyun ara', { exact: true }).fill(name);
@@ -47,16 +65,48 @@ test('admin can create, edit, feature, archive and restore games on desktop and 
       expect((await detail.json()).theme).toBe('Keşif');
       expect((await detail.json()).mode).toBe('Kooperatif');
       expect((await (await guest.request.get('/api/games/featured')).json()).slug).toBe(slug);
+      const coverUrl = (await detail.json()).artwork.card;
+      if (uploaded) {
+        expect(coverUrl).toMatch(/^\/api\/games\/.*\/cover\/[a-f0-9]{64}\.webp$/);
+        const image = await guest.request.get(coverUrl);
+        expect(image.status()).toBe(200);
+        expect(image.headers()['content-type']).toBe('image/webp');
+        await expect(card.locator('img')).toHaveJSProperty('complete', true);
+        expect(await card.locator('img').evaluate(element => (element as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      }
       await card.getByRole('button', { name: 'DÜZENLE', exact: true }).click();
       await expect(dialog.getByLabel('Bağlantı adı', { exact: true })).toHaveAttribute('readonly', '');
       await expect(dialog.getByRole('combobox', { name: 'Tema', exact: true })).toHaveValue('Keşif');
       await expect(dialog.getByRole('combobox', { name: 'Oynanış modu', exact: true })).toHaveValue('Kooperatif');
+      if (uploaded) {
+        await expect(dialog.getByRole('combobox', { name: 'Görsel şablonu', exact: true })).toHaveValue('upload');
+        await expect(dialog.getByRole('img', { name: 'Seçilen kapak önizlemesi' })).toHaveAttribute('src', /^\/api\/admin\/games\//);
+      }
       await dialog.getByRole('combobox', { name: 'Tema', exact: true }).selectOption('Strateji');
       await dialog.getByRole('combobox', { name: 'Oynanış modu', exact: true }).selectOption('Tek ve çok oyunculu');
       await dialog.getByRole('button', { name: 'OYUNU KAYDET', exact: true }).click();
       await expect(dialog).not.toBeVisible();
       expect((await (await guest.request.get(`/api/games/${slug}`)).json()).theme).toBe('Strateji');
       expect((await (await guest.request.get(`/api/games/${slug}`)).json()).mode).toBe('Tek ve çok oyunculu');
+      expect((await (await guest.request.get(`/api/games/${slug}`)).json()).artwork.card).toBe(coverUrl);
+      if (uploaded) {
+        await card.getByRole('button', { name: 'DÜZENLE', exact: true }).click();
+        await dialog.getByLabel('Kapak görseli yükle', { exact: true }).setInputFiles(coverFile);
+        const replaced = page.waitForResponse(response => response.url().endsWith(`/api/admin/games/${slug}/with-cover`) && response.request().method() === 'PUT');
+        await dialog.getByRole('button', { name: 'OYUNU KAYDET', exact: true }).click();
+        expect((await replaced).status()).toBe(200);
+        await expect(dialog).not.toBeVisible();
+        await card.getByRole('button', { name: 'DÜZENLE', exact: true }).click();
+        await dialog.getByRole('combobox', { name: 'Görsel şablonu', exact: true }).selectOption('neon');
+        await dialog.getByRole('button', { name: 'VAZGEÇ', exact: true }).click();
+        expect((await (await guest.request.get(`/api/games/${slug}`)).json()).artwork.card).toBe(coverUrl);
+        await card.getByRole('button', { name: 'DÜZENLE', exact: true }).click();
+        await dialog.getByRole('combobox', { name: 'Görsel şablonu', exact: true }).selectOption('neon');
+        await dialog.getByRole('button', { name: 'OYUNU KAYDET', exact: true }).click();
+        await expect(dialog).not.toBeVisible();
+        expect((await guest.request.get(coverUrl)).status()).toBe(404);
+        expect((await (await guest.request.get(`/api/games/${slug}`)).json()).artwork.card).toBe('/assets/neon-card.svg');
+      }
       await card.getByRole('button', { name: 'ARŞİVLE', exact: true }).click();
       await dialog.getByRole('button', { name: 'VAZGEÇ', exact: true }).click();
       await expect(card.getByRole('button', { name: 'ARŞİVLE', exact: true })).toBeFocused();

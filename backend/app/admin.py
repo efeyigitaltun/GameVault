@@ -1,8 +1,9 @@
 """Catalog management. Authorization is checked on every server request."""
 from typing import Annotated, Literal
+from hashlib import sha256
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Response
-from pydantic import ConfigDict, Field, StrictBool, field_validator
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
+from pydantic import ConfigDict, Field, StrictBool, ValidationError, field_validator
 from sqlalchemy import func, select, text, update
 from sqlalchemy.exc import IntegrityError
 
@@ -12,10 +13,13 @@ from app.models import Game, Genre, Platform, Tag
 from app.schemas import ApiModel
 from app.search import search_key
 from app.seed import reference
+from app.game_covers import MAX_UPLOAD_BYTES, cover_response, cover_url, normalize_cover
+from starlette.concurrency import run_in_threadpool
+from starlette.datastructures import UploadFile
 
 router = APIRouter(prefix='/api/admin', tags=['Administration'])
 
-# Only bundled assets may be chosen. Admin input never becomes a remote URL or file path.
+# Bundled templates remain an alternative; remote URLs and filesystem paths are never accepted.
 ARTWORK = {}
 for key in ('vault', 'echoes', 'neon', 'ashen', 'signal'):
     card = f'/assets/{key}-card.svg'
@@ -26,7 +30,7 @@ for key in ('vault', 'echoes', 'neon', 'ashen', 'signal'):
         'feature': '/assets/echoes-feature.svg' if key == 'echoes' else card,
         'feature_mobile': '/assets/echoes-mobile-feature.svg' if key == 'echoes' else card,
     }
-Cover = Literal['vault', 'echoes', 'neon', 'ashen', 'signal']
+Cover = Literal['vault', 'echoes', 'neon', 'ashen', 'signal', 'upload']
 
 
 def require_admin(session: Annotated[AuthSession, Depends(require_account)]):
@@ -91,6 +95,7 @@ class GameInput(ApiModel):
 
 
 class AdminGame(GameInput):
+    cover_url: str
     is_archived: bool
     is_demo: bool
 
@@ -111,7 +116,8 @@ def admin_data(game):
     return {**{name: getattr(game, name) for name in (
         'slug', 'title', 'theme', 'description', 'about', 'languages', 'mode', 'popularity',
         'is_featured', 'feature_text', 'is_archived', 'is_demo')},
-        'cover': next((key for key, art in ARTWORK.items() if art['card'] == game.artwork['card']), 'echoes'),
+        'cover': 'upload' if game.cover_version else next((key for key, art in ARTWORK.items() if art['card'] == game.artwork['card']), 'vault'),
+        'cover_url': cover_url(game, admin=True),
         'genres': [item.name for item in game.genres], 'platforms': [item.name for item in game.platforms],
         'tags': [item.name for item in game.tags]}
 
@@ -128,7 +134,9 @@ def find_game(db, slug):
     return game
 
 
-def apply_game(db, game, data):
+def apply_game(db, game, data, photo=None):
+    if data.cover == 'upload' and photo is None and not game.cover_version:
+        raise HTTPException(422, 'Bir kapak görseli yükle veya hazır şablon seç.')
     if data.is_featured and game.is_archived:
         raise HTTPException(409, 'Arşivdeki oyunu önce yayına geri al.')
     if data.is_featured:
@@ -138,7 +146,14 @@ def apply_game(db, game, data):
     for name in ('title', 'theme', 'description', 'about', 'languages', 'mode', 'popularity', 'is_featured'):
         setattr(game, name, getattr(data, name))
     game.feature_text = data.feature_text or None
-    game.artwork = ARTWORK[data.cover].copy()
+    if data.cover == 'upload':
+        if photo is not None:
+            game.cover_image = photo
+            game.cover_version = sha256(photo).hexdigest()
+        game.artwork = ARTWORK['vault'].copy()
+    else:
+        game.artwork = ARTWORK[data.cover].copy()
+        game.cover_image = game.cover_version = None
     game.genres = [reference(db, Genre, name) for name in data.genres]
     game.platforms = [reference(db, Platform, name) for name in data.platforms]
     game.tags = [reference(db, Tag, name) for name in data.tags]
@@ -164,11 +179,15 @@ def list_games(db: Database, _admin: Admin, response: Response,
 @router.post('/games', response_model=AdminGame, status_code=201)
 def create_game(data: GameInput, db: Database, _admin: Writer, response: Response):
     response.headers['Cache-Control'] = 'no-store'
+    return save_new_game(data, db)
+
+
+def save_new_game(data, db, photo=None):
     catalog_lock(db)
     if db.scalar(select(Game.id).where(Game.slug == data.slug)):
         raise HTTPException(409, 'Bu bağlantı adı zaten kullanılıyor.')
     game = Game(slug=data.slug, rating=0, review_previews=[], is_demo=False, is_archived=False)
-    apply_game(db, game, data)
+    apply_game(db, game, data, photo)
     db.add(game)
     try:
         db.commit()
@@ -181,13 +200,68 @@ def create_game(data: GameInput, db: Database, _admin: Writer, response: Respons
 @router.put('/games/{slug}', response_model=AdminGame)
 def edit_game(slug: str, data: GameInput, db: Database, _admin: Writer, response: Response):
     response.headers['Cache-Control'] = 'no-store'
+    return save_edited_game(slug, data, db)
+
+
+def save_edited_game(slug, data, db, photo=None):
     if data.slug != slug:
         raise HTTPException(422, 'Oyunun bağlantı adı sonradan değiştirilemez.')
     catalog_lock(db)
     game = find_game(db, slug)
-    apply_game(db, game, data)
+    apply_game(db, game, data, photo)
     db.commit()
     return admin_data(game)
+
+
+async def uploaded_input(request: Request):
+    # Bound the entire stream before invoking the multipart parser or creating temporary files.
+    if request.headers.get('content-type', '').split(';')[0].lower() != 'multipart/form-data':
+        raise HTTPException(415, 'Görseli oyun formundan dosya olarak yükle.')
+    raw = bytearray()
+    async for chunk in request.stream():
+        if len(raw) + len(chunk) > MAX_UPLOAD_BYTES + 69632:
+            raise HTTPException(413, 'Görsel ve oyun bilgileri çok büyük. Görsel en fazla 5 MB olabilir.')
+        raw.extend(chunk)
+
+    async def receive():
+        return {'type': 'http.request', 'body': bytes(raw), 'more_body': False}
+
+    bounded = Request(request.scope, receive)
+    async with bounded.form(max_files=1, max_fields=1, max_part_size=65536) as form:
+        if len(form.multi_items()) != 2 or set(form) != {'game', 'cover'}:
+            raise HTTPException(422, 'Bir oyun bilgisi ve bir kapak görseli gönder.')
+        metadata, file = form['game'], form['cover']
+        if not isinstance(metadata, str) or not isinstance(file, UploadFile) or len(metadata.encode('utf-8')) > 65536:
+            raise HTTPException(422, 'Oyun bilgilerini ve kapak dosyasını kontrol et.')
+        if file.content_type not in ('image/jpeg', 'image/png', 'image/webp'):
+            raise HTTPException(415, 'JPG, PNG veya WebP dosyası seç.')
+        try:
+            data = GameInput.model_validate_json(metadata)
+        except ValidationError:
+            raise HTTPException(422, 'Oyun bilgilerini kontrol et. Zorunlu alanları ve uzunluk sınırlarını gözden geçir.') from None
+        if data.cover != 'upload':
+            raise HTTPException(422, 'Yüklediğin görsel için özel kapak seçili olmalı.')
+        photo = await file.read(MAX_UPLOAD_BYTES + 1)
+        return data, await run_in_threadpool(normalize_cover, photo)
+
+
+@router.post('/games-with-cover', response_model=AdminGame, status_code=201)
+async def create_with_cover(request: Request, db: Database, _admin: Writer, response: Response):
+    response.headers['Cache-Control'] = 'no-store'
+    data, photo = await uploaded_input(request)
+    return await run_in_threadpool(save_new_game, data, db, photo)
+
+
+@router.put('/games/{slug}/with-cover', response_model=AdminGame)
+async def edit_with_cover(slug: str, request: Request, db: Database, _admin: Writer, response: Response):
+    response.headers['Cache-Control'] = 'no-store'
+    data, photo = await uploaded_input(request)
+    return await run_in_threadpool(save_edited_game, slug, data, db, photo)
+
+
+@router.get('/games/{slug}/cover/{version}.webp')
+def admin_cover(slug: str, version: str, db: Database, _admin: Admin):
+    return cover_response(find_game(db, slug), version)
 
 
 @router.put('/games/{slug}/archive', response_model=AdminGame)
