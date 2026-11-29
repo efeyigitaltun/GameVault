@@ -46,7 +46,7 @@ Aktifleştirme sonrası kullanıcı kendi adresiyle uygulamadaki şifre yenileme
 ## Mevcut durum ve sonraki adım
 
 - Kullanıcı Resend hesabını/anahtarını hazırlayıp iki alanlı yerel dosyayı kaydetti. SMTP STARTTLS + giriş + NOOP kontrolü gerçek sağlayıcıyla geçti; sadece posta alanları aktifleştirildi ve API yeniden başlatıldı.
-- Uygulamanın aktif gönderimi Resend’dir; yalnızca yapılandırılan kendi adresine izin verilir. Bir adet `GameVault - E-posta bağlantı denemesi` mesajı gerçek SMTP ile gönderildi, Resend tarafından kabul edildi ve kullanıcı **geldi** diyerek alındığını doğruladı. Otomatik yeniden gönderim yapılmadı. Bu deneme gerçek SMTP teslimini doğrular; gerçek sağlayıcıyla şifre yenileme/doğrulama bağlantısının kullanılmasına dair ayrı kullanıcı testi henüz tamamlanmadı.
+- Uygulamanın aktif gönderimi Resend’dir; yalnızca yapılandırılan kendi adresine izin verilir. Bir adet `GameVault - E-posta bağlantı denemesi` mesajı gerçek SMTP ile gönderildi, Resend tarafından kabul edildi ve kullanıcı **geldi** diyerek alındığını doğruladı. Ardından kullanıcı gerçek e-postadaki şifre yenileme bağlantısıyla işlemi tamamladığını bildirdi. Gerçek sağlayıcıyla e-posta doğrulama bağlantısı ayrıca denenmedi; önceki doğrulama testi yerel Mailpit ileydi. Otomatik yeniden gönderim yapılmadı.
 - E-posta bağlantıları hâlâ `http://127.0.0.1:5173` adresine gider. Gelen mesajdaki bağlantıyı projenin çalıştığı bilgisayarda aç.
 - Alan adı alınınca Resend’de DNS doğrulaması yapılacak. Doğrulanmış göndericiye geçerken deneme alıcısı sınırı açıkça kaldırılacak; yayın adresi/Google callback ayrıca düzenlenecek.
 - Kalıcı posta kuyruğu, otomatik tekrar ve yayın ortamı bu adımın kapsamında değildir.

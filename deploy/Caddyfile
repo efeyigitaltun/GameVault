@@ -1,0 +1,47 @@
+{
+    admin off
+    log default {
+        format filter {
+            wrap json
+            fields {
+                request>uri delete
+                request>headers>Cookie delete
+                request>headers>Authorization delete
+            }
+        }
+    }
+}
+
+{$SITE_ADDRESS} {
+    root * /srv
+    encode zstd gzip
+    request_body {
+        max_size 6MB
+    }
+    header {
+        -Server
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        ?Referrer-Policy same-origin
+        ?Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+    }
+    @api path /api /api/*
+    handle @api {
+        reverse_proxy api:8000 {
+            header_up X-Forwarded-For {remote_host}
+            transport http {
+                dial_timeout 3s
+                response_header_timeout 90s
+            }
+        }
+    }
+    handle /assets/* {
+        header Cache-Control "public, max-age=3600"
+        file_server
+    }
+    handle {
+        try_files {path} /index.html
+        header Cache-Control no-cache
+        file_server
+    }
+}

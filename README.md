@@ -17,6 +17,7 @@ Arayüz: React + TypeScript + Vite, React Router ve CSS Modules. Sunucu: FastAPI
 - [Şifre yenileme ve yerel test posta kutusu](docs/Sifre_Yenileme.md)
 - [Gerçek e-posta kurulumu ve bağlantı kontrolü](docs/Gercek_Eposta_Kurulumu.md)
 - [Resend deneme hesabı ve yerel bağlantı dosyası](docs/Resend_Deneme_Kurulumu.md)
+- [Docker yayın paketi ve yedekleme](docs/Yayin_Hazirligi.md)
 - [E-posta doğrulama](docs/Eposta_Dogrulama.md)
 - [Google ile giriş ve hesap bağlama kurulumu](docs/Google_Giris.md)
 - [Kütüphane ve incelemeler](docs/Kutuphane_ve_Incelemeler.md)
@@ -38,7 +39,7 @@ backend/.venv/Scripts/python.exe -m alembic -c backend/alembic.ini upgrade head
 backend/.venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8765 --reload
 ```
 
-Yerel e-posta ayarları için ilk seferde `backend/.venv/Scripts/python.exe scripts/prepare_mail_env.py` çalıştır. Test posta kutusu `http://127.0.0.1:8025` adresindedir; gerçek e-posta hesabına teslim yapılmaz.
+Yeni kurulumda yerel test posta kutusu için `backend/.venv/Scripts/python.exe scripts/prepare_mail_env.py` kullanılabilir. Test kutusu `http://127.0.0.1:8025` adresindedir. Bu bilgisayarda Resend aktiftir; gerçek mesaj teslimi ve şifre yenileme kullanıcı tarafından doğrulandı. Mevcut Resend ayarlarının üzerine yerel posta ayarı yazma. Gönderim şimdilik yapılandırılan kendi deneme adresiyle sınırlıdır.
 
 İkinci terminalde:
 

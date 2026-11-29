@@ -1,0 +1,15 @@
+**
+!frontend/
+!frontend/**
+!deploy/
+!deploy/Dockerfile.web
+!deploy/Caddyfile
+frontend/node_modules
+frontend/dist
+frontend/tests
+frontend/test-results
+frontend/playwright-report
+frontend/.env*
+frontend/*.tsbuildinfo
+**/__pycache__
+**/.git

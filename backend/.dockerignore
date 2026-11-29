@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!requirements.lock
+!alembic.ini
+!app/
+!app/**
+!migrations/
+!migrations/**
+**/__pycache__
+**/*.pyc
+app/e2e_server.py
+**/.env*
