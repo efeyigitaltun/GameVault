@@ -19,6 +19,7 @@ Arayüz: React + TypeScript + Vite, React Router ve CSS Modules. Sunucu: FastAPI
 - [Şifre yenileme ve yerel test posta kutusu](docs/Sifre_Yenileme.md)
 - [Gerçek e-posta kurulumu ve bağlantı kontrolü](docs/Gercek_Eposta_Kurulumu.md)
 - [Resend deneme hesabı ve yerel bağlantı dosyası](docs/Resend_Deneme_Kurulumu.md)
+- [Alan adı ve doğrulanmış e-posta göndericisine geçiş](docs/Alan_Adi_ve_Eposta.md)
 - [Docker yayın paketi ve yedekleme](docs/Yayin_Hazirligi.md)
 - [Ücretsiz deneme yayını: Render + Neon](docs/Render_Neon_Kurulumu.md)
 - [Neon bağlantısı ve tamamlanan veri aktarımı](docs/Neon_Veri_Aktarimi.md)

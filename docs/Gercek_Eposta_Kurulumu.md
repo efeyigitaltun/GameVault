@@ -2,7 +2,7 @@
 
 29 Kasım 2026
 
-Mevcut durum: kullanıcı alan adı + Resend yolunu seçti. Ücretsiz alan adı için GitHub Education onayı beklenirken [Resend’in kendi adresine test gönderimi](Resend_Deneme_Kurulumu.md) etkinleştirildi. Gerçek SMTP bağlantısı/girişi doğrulandı, tek deneme mesajı sağlayıcı tarafından kabul edildi ve kullanıcı mesajın geldiğini onayladı. Uygulama mevcut SMTP altyapısıyla Resend kullanır; otomatik testler yalnızca localhost Mailpit/taklit bağlantılar kullanır.
+Mevcut durum: kullanıcı alan adı + Resend yolunu seçti. Ücretsiz alan adı için GitHub Education onayı beklenirken [Resend’in kendi adresine test gönderimi](Resend_Deneme_Kurulumu.md) etkinleştirildi. Yerelde SMTP, canlı Render'da Resend HTTPS API kullanılır. Kullanıcı canlı siteden gelen şifre yenileme mesajıyla yeni şifre oluşturup giriş yaptığını doğruladı. Alıcı kısıtı devam ediyor. Sıradaki adım [alan adı ve doğrulanmış göndericiye geçiş](Alan_Adi_ve_Eposta.md). Otomatik testler gerçek sağlayıcıya posta göndermez.
 
 ## Kullanıcıdan gereken bilgi
 
@@ -49,9 +49,9 @@ Sağlayıcının onayladığı gönderen adresi, SMTP sunucusu, portu, güvenli 
 
 ## Yerel test ile yayın arasındaki fark
 
-Şu an e-postalardaki bağlantılar `PUBLIC_APP_URL=http://127.0.0.1:5173` adresini açar. Gerçek e-posta kutusuna mesaj gitse bile bu bağlantı yalnızca GameVault’un çalıştığı bilgisayarda kullanılabilir; telefonda veya başka bilgisayarda yerel sunucuya ulaştırmaz.
+Yerel geliştirme e-postaları `PUBLIC_APP_URL=http://127.0.0.1:5173` adresini açar; bu bağlantı yalnızca uygulamanın çalıştığı bilgisayarda kullanılabilir. Canlı yayın ayarları ise `https://gamevault-ef.onrender.com` adresini kullanır; kullanıcı canlı mesaj bağlantısını ve yeni şifreyle girişi doğruladı. İki ortamın bağlantıları karıştırılmaz.
 
-Yayında `PUBLIC_APP_URL` gerçek HTTPS adresi, `AUTH_COOKIE_SECURE=true` ve Origin listesi doğru HTTPS adresleri olmalıdır. Google OAuth callback kaydı da yayın adresine göre ayrıca güncellenir. Uygulama içindeki posta görevleri hâlâ süreç içi arka plan görevleridir; kalıcı kuyruk/yeniden deneme, teslim takibi ve yayın ortamı seçimi ayrı işlerdir. Bu hazırlık uygulamanın internete yayınlandığı anlamına gelmez.
+Yayında `PUBLIC_APP_URL` gerçek HTTPS adresi, `AUTH_COOKIE_SECURE=true` ve Origin listesi doğru HTTPS adresleridir. Google OAuth callback kaydı da canlı Render adresiyle çalışıyor. Özel alan adına geçişte bu ayarlar birlikte güncellenir. Uygulama içindeki posta görevleri hâlâ süreç içi arka plan görevleridir; kalıcı kuyruk/yeniden deneme ve teslim takibi ayrı işlerdir.
 
 ## Yapılan kontroller
 
