@@ -68,6 +68,6 @@ Yedekler kullanıcı verisi ve oturum bilgileri içerir; paylaşılmaz ve Git'e 
 - Kullanıcı gerçek Resend mesajını aldı ve şifre yenileme bağlantısıyla işlemi tamamladığını doğruladı. Gönderim hâlâ yalnızca kendi deneme adresiyle sınırlı.
 - İki Docker imajı başarıyla hazırlandı. Yukarıdaki izole yayın akışı geçti; deneme konteynerleri ve birimleri kaldırıldı. Yedek aracının hata/temizlik davranışları için 5 test geçti. Mevcut gerçek veritabanı ayrıca yedeklendi ve yeni geçici veritabanına geri açılarak migration kaydı doğrulandı. Son özel yedek: `work/backups/gamevault-20261129T103713Z-5b916dc5.dump`. Uygulama kodu değişmediği için eski bütün sunucu/tarayıcı test paketi bu adımda yeniden çalıştırılmadı.
 - Alan adı alınmadı; GitHub Education onayı bekleniyor. `gamevault-ef.me` yalnızca aday isim.
-- Sıradaki karar sunucu seçimidir. FastAPI + PostgreSQL ve kalıcı veri gereksinimine göre ücretsiz/öğrenci seçenekleri güncel koşullarıyla değerlendirilecek; ardından gerçek yayın yapılacak.
+- Ücretsiz ilk deneme yayını için Render + Neon önerildi ve tek servisli paket hazırlandı. Kullanıcının Render hesabı olabilir, Neon hesabı henüz yok. [Güncel kurulum adımları](Render_Neon_Kurulumu.md). Buradaki Caddy + Compose paketi kendi Docker sunucumuz için alternatif olarak korunur; Render'a Compose dosyası yüklenmez.
 
 Kurgu için başvurular: [Docker başlatma sırası](https://docs.docker.com/compose/how-tos/startup-order/), [Caddy SPA ve API yönlendirmesi](https://caddyserver.com/docs/caddyfile/patterns).

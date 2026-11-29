@@ -172,7 +172,7 @@ def register(data: RegisterInput, request: Request, response: Response, db: Data
         db.rollback()
         raise HTTPException(409, "Bu e-posta veya kullanıcı adı zaten kullanılıyor.") from None
     response.headers['Cache-Control'] = 'no-store'
-    if get_settings().mail_host:
+    if get_settings().mail_enabled:
         # Deferred import avoids a cycle between authentication and its recovery routes.
         from app.email_verification import deliver_verification
         tasks.add_task(deliver_verification, user.id, db.get_bind())

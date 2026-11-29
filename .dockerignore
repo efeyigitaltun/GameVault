@@ -4,6 +4,14 @@
 !deploy/
 !deploy/Dockerfile.web
 !deploy/Caddyfile
+!deploy/Dockerfile.hosted
+!backend/
+!backend/requirements.lock
+!backend/alembic.ini
+!backend/app/
+!backend/app/**
+!backend/migrations/
+!backend/migrations/**
 frontend/node_modules
 frontend/dist
 frontend/tests
@@ -13,3 +21,6 @@ frontend/.env*
 frontend/*.tsbuildinfo
 **/__pycache__
 **/.git
+**/*.pyc
+**/.env*
+backend/app/e2e_server.py

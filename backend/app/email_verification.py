@@ -65,7 +65,7 @@ def request_verification(request: Request, response: Response, db: Database, tas
         return {'message': 'E-posta adresin zaten doğrulanmış.', 'is_email_verified': True}
     throttle(db, f'verification-request-ip:{request.client.host}', 20)
     throttle(db, f'verification-request-user:{owner.user_id}', 3)
-    if not get_settings().mail_host:
+    if not get_settings().mail_enabled:
         raise HTTPException(503, 'E-posta hizmeti henüz hazır değil. Biraz sonra tekrar dene.', headers={'Cache-Control': 'no-store'})
     tasks.add_task(deliver_verification, owner.user_id, db.get_bind())
     return {'message': 'Bağlantı isteğin alındı. Gelen kutunu kontrol et. Bağlantı 24 saat geçerlidir.',

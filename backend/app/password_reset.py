@@ -78,7 +78,7 @@ def forgot_password(data: ResetRequest, request: Request, response: Response, db
     response.headers['Cache-Control'] = 'no-store'
     throttle(db, f'reset-request-ip:{request.client.host}', 20)
     throttle(db, f'reset-request-email:{str(data.email).lower()}', 3)
-    if not get_settings().mail_host:
+    if not get_settings().mail_enabled:
         raise HTTPException(503, 'E-posta hizmeti henüz hazır değil. Biraz sonra tekrar dene.', headers={'Cache-Control': 'no-store'})
     tasks.add_task(deliver_reset, str(data.email).lower(), db.get_bind())
     return {'message': REQUEST_MESSAGE}

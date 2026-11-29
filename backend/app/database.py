@@ -15,7 +15,7 @@ def get_engine():
     return create_engine(
         get_settings().database_url,
         pool_pre_ping=True,
-        connect_args={"connect_timeout": 3},
+        connect_args={"connect_timeout": 10 if get_settings().external_database_url.get_secret_value() else 3},
     )
 
 

@@ -1,4 +1,5 @@
 """Smoke-test the built release images with isolated data and no external service keys."""
+import argparse
 import json
 import os
 from pathlib import Path
@@ -23,6 +24,9 @@ def free_port():
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--hosted', action='store_true', help='Test the single-service managed-host image.')
+    args = parser.parse_args()
     project = 'gamevault-releasecheck-' + uuid.uuid4().hex[:12]
     http_port, https_port = free_port(), free_port()
     while https_port == http_port:
@@ -32,12 +36,49 @@ def main():
               'APP_ENV': 'development', 'AUTH_COOKIE_SECURE': 'false', 'PUBLIC_APP_URL': origin,
               'SITE_ADDRESS': ':80', 'BIND_ADDRESS': '127.0.0.1', 'HTTP_PORT': str(http_port), 'HTTPS_PORT': str(https_port),
               'GOOGLE_CLIENT_ID': '', 'GOOGLE_CLIENT_SECRET': '', 'GEMINI_API_KEY': '',
-              'MAIL_HOST': '', 'MAIL_USERNAME': '', 'MAIL_PASSWORD': '', 'MAIL_TEST_RECIPIENT': ''}
+              'MAIL_HOST': '', 'MAIL_USERNAME': '', 'MAIL_PASSWORD': '', 'MAIL_TEST_RECIPIENT': '',
+              'MAIL_TRANSPORT': 'smtp', 'RESEND_API_KEY': '', 'DATABASE_URL': '',
+              'AUTH_ALLOWED_ORIGINS': origin, 'POSTGRES_HOST': 'db', 'POSTGRES_PORT': '5432'}
+    if args.hosted:
+        values['DATABASE_URL'] = f"postgresql://gamevault:{values['POSTGRES_PASSWORD']}@db:5432/gamevault?sslmode=disable"
     environment = {**os.environ, **values}
     env_file = ROOT / 'work' / f'.env.{project}'
     env_file.parent.mkdir(exist_ok=True)
     env_file.write_text('\n'.join(f'{key}={value}' for key, value in values.items()) + '\n', encoding='utf-8')
-    compose = ['docker', 'compose', '--env-file', str(env_file), '-f', str(ROOT / 'compose.production.yaml'), '-p', project]
+    compose_file = ROOT / 'compose.production.yaml'
+    if args.hosted:
+        compose_file = ROOT / 'work' / f'compose.{project}.yaml'
+        quoted_env = env_file.as_posix().replace("'", "''")
+        compose_file.write_text(f'''services:
+  db:
+    image: postgres:18.6
+    env_file: ['{quoted_env}']
+    volumes: [postgres_data:/var/lib/postgresql]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U gamevault -d gamevault']
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  api:
+    image: gamevault-hosted:local
+    env_file: ['{quoted_env}']
+    environment:
+      PORT: '8000'
+    read_only: true
+    tmpfs: [/tmp]
+    ports: ['127.0.0.1:{http_port}:8000']
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3).read()"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+volumes:
+  postgres_data:
+''', encoding='utf-8')
+    compose = ['docker', 'compose', '--env-file', str(env_file), '-f', str(compose_file), '-p', project]
 
     def run(*args, capture=False):
         return subprocess.run([*compose, *args], cwd=ROOT, env=environment, check=True,
@@ -96,17 +137,25 @@ def main():
             assert client.get('/api/games/release-probe').json()['rating'] == 5
             assert client.get('/api/me/library').json()['items'][0]['status'] == 'completed'
             assert client.get(public['artwork']['card']).content == cover.content
-            run('stop', 'api')
-            try:
+            if args.hosted:
                 result = client.get('/api/auth/google/callback?code=release-log-probe&state=release-state-probe')
-                assert result.status_code >= 500
-                logs = run('logs', '--no-color', 'web', capture=True).stdout
+                assert result.status_code == 303
+                logs = run('logs', '--no-color', 'api', capture=True).stdout
                 assert b'release-log-probe' not in logs and b'release-state-probe' not in logs
-            finally:
-                run('start', 'api')
+                # Starting again must accept the already-current migration state.
+                run('restart', 'api')
+            else:
+                run('stop', 'api')
+                try:
+                    result = client.get('/api/auth/google/callback?code=release-log-probe&state=release-state-probe')
+                    assert result.status_code >= 500
+                    logs = run('logs', '--no-color', 'web', capture=True).stdout
+                    assert b'release-log-probe' not in logs and b'release-state-probe' not in logs
+                finally:
+                    run('start', 'api')
             ready(client)
         # The backup subprocess uses only this test project's private settings file.
-        archive = backup(ROOT / 'compose.production.yaml', env_file, project, verify_restore=True)
+        archive = backup(compose_file, env_file, project, verify_restore=True)
         print(f'Release check passed. Synthetic backup verified: {archive.name}', flush=True)
     finally:
         if not re.fullmatch(r'gamevault-releasecheck-[a-f0-9]{12}', project):
@@ -114,6 +163,8 @@ def main():
         # Volumes and containers belong to the random project created by this invocation.
         run('down', '--volumes', '--remove-orphans')
         env_file.unlink(missing_ok=True)
+        if args.hosted:
+            compose_file.unlink(missing_ok=True)
 
 
 if __name__ == '__main__':
