@@ -54,6 +54,8 @@ class Settings(BaseSettings):
                 raise ValueError('SMTP requires TLS outside development.')
         if self.mail_username and self.mail_security == 'none':
             raise ValueError('SMTP credentials require TLS.')
+        if bool(self.mail_username) != bool(self.mail_password.get_secret_value()):
+            raise ValueError('SMTP username and password must be configured together.')
         if self.google_enabled and self.public_app_url not in {origin.strip() for origin in self.auth_allowed_origins.split(',')}:
             raise ValueError('Google login requires PUBLIC_APP_URL in AUTH_ALLOWED_ORIGINS.')
         return self

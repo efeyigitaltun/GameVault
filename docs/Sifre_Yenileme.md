@@ -2,7 +2,7 @@
 
 29 Kasım 2026
 
-Giriş ekranındaki **Şifremi unuttum** bağlantısı artık çalışır. Kullanıcı hesabındaki e-postayı yazar, e-postadaki bağlantıyı açar ve yeni şifresini iki kez girer. Başarıda giriş ekranına döner. Otomatik oturum açılmaz ve tüm eski oturumları iptal edilir. Puan, profil, avatar ve kütüphane bilgileri değişmez. E-posta doğrulama ve Google girişi ayrı sonraki işlerdir.
+Giriş ekranındaki **Şifremi unuttum** bağlantısı artık çalışır. Kullanıcı hesabındaki e-postayı yazar, e-postadaki bağlantıyı açar ve yeni şifresini iki kez girer. Başarıda giriş ekranına döner. Otomatik oturum açılmaz ve tüm eski oturumları iptal edilir. Puan, profil, avatar ve kütüphane bilgileri değişmez. Sonraki adımlarda [e-posta doğrulama](Eposta_Dogrulama.md) ve [Google girişi](Google_Giris.md) de tamamlandı.
 
 ## Bu aşamada e-postalar nerede?
 
@@ -79,6 +79,8 @@ API ayarlar değişince yeniden başlatılmalıdır. Mailpit Compose'da isteğe 
 | `POST /api/auth/reset-password` | `{ "token": "…", "password": "…" }` | 200 başarı; geçersiz/eski token 400, politika 422, limit 429 |
 
 ## Gerçek e-posta ve yayın için sonraki hazırlık
+
+Güncel bağlantı kontrolü ve sağlayıcı kurulum adımları: [Gerçek e-posta kurulumu](Gercek_Eposta_Kurulumu.md). SMTP bağlantısı, `python -m app.mail_check` ile mesaj gönderilmeden kontrol edilebilir. Gönderen hesabı henüz seçilmedi; Mailpit çalışmaya devam eder.
 
 Gerçek gönderim için kullanıcı SMTP sağlayıcısı/alan adı seçmeli. `MAIL_HOST`, `MAIL_PORT`, `MAIL_FROM`, `MAIL_USERNAME`, `MAIL_PASSWORD` o sağlayıcının ayarlarıyla değiştirilir. Şifre yalnızca yerel/güvenli sunucu ayarına girilir. `MAIL_SECURITY=starttls` veya `ssl` kullanılır. Kimlik bilgilerini TLS olmadan göndermeye izin verilmez.
 

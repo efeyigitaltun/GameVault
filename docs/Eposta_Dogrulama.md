@@ -21,7 +21,7 @@ Postalar bu aşamada kullanıcının seçtiği yerel Mailpit test kutusuna gelir
 - Profilde önceden ad/biyografi kaydedilmiş olsa bile başka sekmede doğrulamadan sonra pencere odağı/görünürlüğü yenilenince doğrulama etiketi güncellenir.
 - Kayıt sırasında SMTP hatası hesabın oluşmasını engellemez veya hesabı doğrulanmış yapmaz. Profilde yeniden bağlantı istenebilir. Gönderim 202 kabul yanıtıdır, teslim garantisi değildir.
 - Üretim öncesi kalıcı posta kuyruğu/yeniden deneme ve gerçek sağlayıcı ayarları hâlâ gereklidir. Mevcut görevler uygulama belleğindedir.
-- Bu aşamada doğrulanmamış mevcut hesapların giriş/kütüphane gibi çalışan özellikleri kısıtlanmadı. Doğrulanmamış hesaplara hangi işlemlerin kapatılacağı ayrı bir ürün kararıdır. E-posta değiştirme ve Google ile giriş henüz yapılmadı.
+- Bu aşamada doğrulanmamış mevcut hesapların giriş/kütüphane gibi çalışan özellikleri kısıtlanmadı. Doğrulanmamış hesaplara hangi işlemlerin kapatılacağı ayrı bir ürün kararıdır. E-posta değiştirme henüz yapılmadı; [Google girişi](Google_Giris.md) sonraki adımda tamamlandı. Gerçek gönderime geçiş için [SMTP kurulum notları](Gercek_Eposta_Kurulumu.md) kullanılabilir.
 
 ## API ve veritabanı
 
