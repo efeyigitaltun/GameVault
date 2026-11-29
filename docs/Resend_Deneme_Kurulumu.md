@@ -53,6 +53,8 @@ Aktifleştirme sonrası kullanıcı kendi adresiyle uygulamadaki şifre yenileme
 
 ## Kontroller
 
+Canlı Render yayını sonrasında kullanıcı `https://gamevault-ef.onrender.com/sifremi-unuttum` üzerinden de e-posta isteme, gelen bağlantıyla şifre yenileme ve yeni şifreyle giriş işlemini tamamlayıp sorunsuz olduğunu doğruladı. Böylece Resend **HTTPS API** teslimi de gerçek kullanıcı denemesiyle doğrulandı. Kendi deneme alıcısı sınırı sürüyor; diğer kullanıcılara gönderim açılmadı. Ayrıntılar: [canlı yayın kaydı](Canli_Yayin.md).
+
 Resend hazırlığı/posta için 23 ve şifre yenileme/doğrulama için 26 olmak üzere **49 sunucu testi** geçti. İki Mailpit tarayıcı akışı yeniden geçti. Gerçek Resend çağrısı otomatik testlerde yapılmaz. Testler aktif gizli ayarları değiştirmez; geçici dizin/şema kullanır.
 
 Yeni kontroller ayarları koruyan birleştirme, eksik dosya, geçersiz adres, beklenmeyen anahtar alanı, SMTP hatası, başarısız NOOP, eşzamanlı dosya değişikliği, dosya değişim hatası ve başka alıcıya gönderim engelini kapsar. Playwright, gerçek yerel Resend sınırının testlere taşınmaması için `MAIL_TEST_RECIPIENT` değerini zorunlu boşaltır. Tüm eski test paketi yeniden çalıştırılmadı.

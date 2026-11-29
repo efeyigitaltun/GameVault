@@ -42,6 +42,6 @@ Yedekleme/aktarım korumaları için `scripts/tests` altındaki **9 test** geçt
 
 Yerel uygulama hâlâ eski `.env` ve bilgisayardaki veritabanını kullanır. Neon bağımsız kopyadır; bu andan sonra yerelde yapılan değişiklikler otomatik taşınmaz. Canlı kullanıma geçmeden önce son değişikliklerin olup olmadığı yeniden değerlendirilecek; dolu hedefe otomatik tekrar import yapılmayacak.
 
-Sonraki adım Render hesabına giriş, güncel GitHub kodunun hazırlanması ve servisin kurulmasıdır. Gerçek HTTPS adresi belli olunca `PUBLIC_APP_URL`, `AUTH_ALLOWED_ORIGINS`, Google callback ve ilgili gizli sunucu ayarları tamamlanacak. Render HTTPS/Secure oturum, güvenilir proxy/gerçek istemci IP kontrolü ve Resend HTTPS gerçek teslim testi hâlâ bekliyor. Neon için düzenli bağımsız yedekleme de ayrı iş olarak duruyor.
+Aktarımdan sonra Render kurulumu tamamlandı; site `https://gamevault-ef.onrender.com` adresinde açıldı. HTTPS ve oturumsuz tarayıcı akışları kontrol edildi; kullanıcı Google ile girişi, Resend e-postasıyla şifre yenilemeyi ve yeni şifreyle normal girişi doğruladı. Güncel kapsam ve kalan işler [canlı yayın kaydında](Canli_Yayin.md). Güvenilir proxy/gerçek istemci IP kontrolü ve düzenli bağımsız Neon yedekleme ayrı işler olarak duruyor.
 
 TLS bağlantı dayanağı: [PostgreSQL bağlantı ayarları](https://www.postgresql.org/docs/18/libpq-connect.html), [Neon güvenli bağlantı rehberi](https://neon.com/docs/connect/connect-securely).

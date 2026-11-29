@@ -17,16 +17,16 @@ Kullanıcı Render'da GameVault projesini ve Docker web servisini oluşturdu, ö
 - `nosniff` ve içerik güvenlik başlıkları mevcut. Oturum kontrolü yanıtı `no-store` kullanıyor.
 - 1365 × 768 ve 390 × 844 ayrı oturumsuz Chromium denemeleri geçti: kilitli profil uyarısı, Keşfet'ten giriş ekranına geçiş, konuk olarak devam, beş oyun kartı, oyun detayı ve profil koruması. JavaScript sayfa hatası görülmedi. Masaüstü ana menü ve mobil keşfet görüntüleri ayrıca incelendi.
 - Kullanıcı canlı sitede Google hesabıyla giriş yaptı ve **“giriş oldu”** diyerek gerçek Google girişinin başarılı olduğunu doğruladı. Google Cloud ve Render ayarlarının ardından sağlayıcıdan uygulamaya dönüş böylece kullanıcı tarafından da denendi.
+- Kullanıcı canlı siteden şifre yenileme bağlantısı istedi, gelen e-postayla şifresini yenileyip yeni şifresiyle giriş yapma adımlarını tamamladı ve **“yaptım sorun yok”** diyerek sonucu doğruladı. Resend HTTPS teslimi, canlı bağlantıyla yenileme ve e-posta/şifreyle giriş birlikte kullanıcı tarafından test edildi.
 
-Salt okunur kontrol sonuçları ve görüntüler özel `work/` klasöründedir. Canlı test yeni hesap oluşturmadı, parola denemesi yapmadı, e-posta göndermedi veya kullanıcı verilerini değiştirmedi. Gerçek oturumun Secure/HttpOnly çerezleri otomatik canlı kontrolde incelenmedi; normal hesap girişi kullanıcı tarafından ayrıca doğrulanacak.
+Otomatik salt okunur kontrol sonuçları ve görüntüler özel `work/` klasöründedir. Bu otomatik tarayıcı/GET kontrolleri yeni hesap oluşturmadı, parola denemesi yapmadı, e-posta göndermedi veya kullanıcı verilerini değiştirmedi. Kullanıcı gerçek Google girişini ve e-postayla şifre yenileme sonrası normal girişi ayrıca doğruladı. Gerçek kullanıcı oturumunun Secure/HttpOnly çerezleri otomatik canlı kontrolde incelenmedi; anonim Google başlangıç çerezinin bu özellikleri doğrulandı.
 
 ## Henüz tamamlanmayanlar
 
-1. E-posta/şifreyle canlı giriş akışı ayrıca doğrulanacak; Google ile gerçek giriş kullanıcı tarafından doğrulandı. Yerel parola ve hesaplar Neon'a taşındı; eski yerel oturumlar aktarılmadı.
-2. Mevcut başka bir hesaba Profil'den açık Google bağlama akışı canlıda ayrıca denenmedi. Google ile normal giriş tamamlandı.
-3. Resend HTTPS ayarları yayına aktarıldı; gerçek canlı e-posta teslimi ve canlı bağlantıyla şifre yenileme ayrıca kullanıcı tarafından denenmeli. Gönderim yalnızca özel deneme adresine açık.
-4. Güvenilir proxy ağları, gerçek istemci IP'si ve sahte forwarded başlıklarına karşı sınırların canlı doğrulaması çok kullanıcılı yayından önce yapılmalı. Varsayılan durumda istek sınırları proxy adresini ortak sayabilir.
-5. Neon için düzenli, bağımsız yedekleme; gerçek alan adı ve gönderici DNS doğrulaması sonraki işlerdir. Bu yayında `onrender.com` adresi kullanılıyor.
+1. Güvenilir proxy ağları, gerçek istemci IP'si ve sahte forwarded başlıklarına karşı sınırların canlı doğrulaması çok kullanıcılı yayından önce yapılmalı. Varsayılan durumda istek sınırları proxy adresini ortak sayabilir.
+2. Neon için düzenli, bağımsız yedekleme ve geri yükleme düzeni hazırlanmalı. İlk aktarım öncesi yerel yedekler vardır; sonraki canlı kayıtlar için düzenli Neon yedeği henüz yok.
+3. Gerçek alan adı ve Resend gönderici DNS doğrulaması bekliyor. Canlı e-posta denemesi tamamlandı fakat gönderim hâlâ yalnızca özel deneme adresine açık; bütün kullanıcılara gönderim açılmadı.
+4. Google uygulamasının testing/test users veya yayın durumu panelden ayrıca doğrulanmalı. Mevcut başka bir hesaba Profil'den açık Google bağlama ve yeni hesap e-posta doğrulama akışları canlıda ayrıca denenmedi; temel Google ve e-posta/şifre girişleri tamamlandı.
 
 ## Google'ı canlıda açma sırası
 
@@ -43,9 +43,9 @@ Canlı giriş başlangıcı bir kez oturumsuz çağrılarak doğrulandı: istemc
 
 Kullanıcı gerçek Google hesabını seçerek canlı girişin başarılı olduğunu doğruladı. Mevcut başka bir hesaba Google bağlama akışı Profil üzerinden ayrıca denenebilir. Google uygulamasının testing/test users veya yayın durumu henüz panelden doğrulanmadı. Yeni site adresi değişirse Google callback ve açıkça ayarlanmış origin değerleri birlikte güncellenir. [Google OAuth web istemcisi rehberi](https://developers.google.com/identity/protocols/oauth2/web-server#creatingcred).
 
-## Sıradaki kullanıcı denemesi: canlı e-posta
+## Tamamlanan kullanıcı denemesi: canlı e-posta
 
-`/sifremi-unuttum` canlı sayfası 200 dönüyor. Özel deneme alıcısına ait hesabın Neon'da aktif olduğu ve yerel parolası bulunduğu salt okunur sorguyla doğrulandı; e-posta adresi/parola özeti yazdırılmadı, test mesajı gönderilmedi. Kullanıcı bu sayfada Resend deneme adresini kullanıp tek bir şifre yenileme bağlantısı isteyecek. Mesajın gelmesi, bağlantının canlı `gamevault-ef.onrender.com` adresine gitmesi ve yeni şifreyle giriş ayrıca kullanıcı tarafından doğrulanacak. Bağlantı/token veya yeni şifre sohbete aktarılmaz. Başarılı sıfırlama, mevcut Google dahil uygulama oturumlarını kapatır; yeniden giriş normaldir. Yerel bilgisayardaki ayrı veritabanının parolası bu işlemden etkilenmez.
+`/sifremi-unuttum` canlı sayfası 200 dönüyor. Özel deneme alıcısına ait hesabın Neon'da aktif olduğu ve yerel parolası bulunduğu salt okunur sorguyla doğrulandı; e-posta adresi/parola özeti yazdırılmadı. Kullanıcı bu sayfada Resend deneme adresiyle bağlantı isteme, e-postayı alma, canlı bağlantıyla şifre yenileme ve yeni şifreyle giriş adımlarını tamamladığını doğruladı. Asistan ayrıca test mesajı göndermedi; yeni şifre veya bağlantı/token sohbete aktarılmadı. Başarılı sıfırlama, mevcut Google dahil uygulama oturumlarını kapatır. Yerel bilgisayardaki ayrı veritabanının parolası bu işlemden etkilenmez.
 
 ## Çalışma düzeni
 
