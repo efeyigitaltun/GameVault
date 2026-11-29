@@ -45,8 +45,8 @@ Aktifleştirme sonrası kullanıcı kendi adresiyle uygulamadaki şifre yenileme
 
 ## Mevcut durum ve sonraki adım
 
-- Kod ve iki alanlı yerel dosya hazır; gerçek Resend anahtarı/hesabı kullanıcı tarafından hazırlanıyor.
-- Aktif posta ayarları henüz değiştirilmedi; Mailpit çalışmaya devam eder. Gerçek dış teslim henüz doğrulanmadı.
+- Kullanıcı Resend hesabını/anahtarını hazırlayıp iki alanlı yerel dosyayı kaydetti. SMTP STARTTLS + giriş + NOOP kontrolü gerçek sağlayıcıyla geçti; sadece posta alanları aktifleştirildi ve API yeniden başlatıldı.
+- Uygulamanın aktif gönderimi Resend’dir; yalnızca yapılandırılan kendi adresine izin verilir. Bir adet `GameVault - E-posta bağlantı denemesi` mesajı gerçek SMTP ile gönderildi ve Resend tarafından kabul edildi. Gelen kutusunda görülmesi için kullanıcı onayı bekleniyor; SMTP kabulü son teslim garantisi olarak sunulmadı. Otomatik yeniden gönderim yapılmadı.
 - E-posta bağlantıları hâlâ `http://127.0.0.1:5173` adresine gider. Gelen mesajdaki bağlantıyı projenin çalıştığı bilgisayarda aç.
 - Alan adı alınınca Resend’de DNS doğrulaması yapılacak. Doğrulanmış göndericiye geçerken deneme alıcısı sınırı açıkça kaldırılacak; yayın adresi/Google callback ayrıca düzenlenecek.
 - Kalıcı posta kuyruğu, otomatik tekrar ve yayın ortamı bu adımın kapsamında değildir.

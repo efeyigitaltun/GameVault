@@ -2,7 +2,7 @@
 
 29 Kasım 2026
 
-Mevcut durum: kullanıcı alan adı + Resend yolunu seçti. Ücretsiz alan adı için GitHub Education onayı beklenirken [Resend’in kendi adresine test gönderimi](Resend_Deneme_Kurulumu.md) hazırlanıyor. Resend hesabı/anahtarı henüz aktifleştirilmedi; uygulama Mailpit’e bağlıdır ve dış teslim doğrulanmadı. Mevcut SMTP altyapısı kullanılacak.
+Mevcut durum: kullanıcı alan adı + Resend yolunu seçti. Ücretsiz alan adı için GitHub Education onayı beklenirken [Resend’in kendi adresine test gönderimi](Resend_Deneme_Kurulumu.md) etkinleştirildi. Gerçek SMTP bağlantısı/girişi doğrulandı ve tek deneme mesajı sağlayıcı tarafından kabul edildi. Gelen kutusuna ulaşması kullanıcı onayını bekliyor. Uygulama mevcut SMTP altyapısıyla Resend kullanır; otomatik testler yalnızca localhost Mailpit/taklit bağlantılar kullanır.
 
 ## Kullanıcıdan gereken bilgi
 
