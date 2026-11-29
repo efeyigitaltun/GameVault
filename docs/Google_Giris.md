@@ -2,7 +2,7 @@
 
 29 Kasım 2026
 
-Uygulama ve testler hazır. Bu bilgisayarda gerçek Google istemci bilgileri henüz eklenmedi; canlı Google girişi bu yüzden kapalıdır. Google Cloud kurulumu ve gerçek hesapla son deneme kaldı. Mevcut e-posta/şifre girişi çalışmaya devam eder.
+Uygulama ve testler hazır. Kullanıcı Google Cloud istemcisini oluşturdu ve bilgileri yerel `.env` dosyasına kaydetti. API yeniden başlatıldı; yerel yapılandırmada Google girişi etkin. Gerçek Google hesabıyla giriş/bağlama için son kullanıcı denemesi bekleniyor. Mevcut e-posta/şifre girişi çalışmaya devam eder.
 
 ## Kullanıcı açısından
 
@@ -73,7 +73,7 @@ Başlatma 20/IP, callback 50/IP / 15 dakika ile sınırlıdır. Google ağ istek
 - Tarayıcı testi gerçek Google’a gitmez. Yalnızca geçici test şemalı `app.e2e_server` içinde sahte sağlayıcı kullanılır; üretim uygulamasında sağlayıcıyı atlayan uç/ayar yoktur. İmza, yanlış audience/issuer ve süresi geçmiş imzalı token testleri gerçek `google-auth` doğrulayıcısından geçer.
 - Testte görülen uzun kullanıcı adının 320 px profil alanında taşması düzeltildi.
 - Normal kayıt/giriş, profil düzenleme, avatar/gizlilik, e-posta doğrulama ve Google akışlarını içeren son **8 tarayıcı testi** birlikte geçti. Derleme başarılı; lint hatası yok, önceki 5 uyarı sürüyor. Tüm eski tarayıcı paketi bu adımda yeniden çalıştırılmadı.
-- Gerçek Google Cloud istemcisi ve gerçek hesapla uçtan uca deneme **bekliyor**. Sadece test sağlayıcısının geçmesi canlı Google bağlantısının tamamlandığı anlamına gelmez.
+- Gerçek Google Cloud istemcisi yerel ayarlara eklendi; gerçek hesapla uçtan uca kullanıcı denemesi **bekliyor**. Ayarların etkin görünmesi veya test sağlayıcısının geçmesi canlı Google girişinin doğrulandığı anlamına gelmez.
 - Google bağlantısını kaldırma/değiştirme ve Google hesabına sonradan yerel şifre koyma henüz eklenmedi. Şifre yenileme yalnızca önceden yerel şifresi olan hesaplara uygulanır.
 - Yayında HTTPS, doğru public origin/callback kaydı ve Google uygulama bilgilerinin yayın ortamına göre tamamlanması gerekir. Google sertifikaları şimdilik her girişte yeniden alınır; daha yoğun kullanım için süreye uyan sertifika önbelleği eklenebilir.
 
