@@ -24,7 +24,7 @@ Otomatik salt okunur kontrol sonuçları ve görüntüler özel `work/` klasör�
 ## Henüz tamamlanmayanlar
 
 1. Güvenilir proxy ağları, gerçek istemci IP'si ve sahte forwarded başlıklarına karşı sınırların canlı doğrulaması çok kullanıcılı yayından önce yapılmalı. Varsayılan durumda istek sınırları proxy adresini ortak sayabilir.
-2. Neon için düzenli, bağımsız yedekleme ve geri yükleme düzeni hazırlanmalı. İlk aktarım öncesi yerel yedekler vardır; sonraki canlı kayıtlar için düzenli Neon yedeği henüz yok.
+2. Canlı Neon'dan elle yedek alan ve standart PostgreSQL'de geri açılmasını denetleyen araç tamamlandı; ilk güncel yedek doğrulandı. Bilgisayardan bağımsız zamanlanmış düzen, şifreleme ve saklama yeri hâlâ hazırlanmalı. [Neon yedekleme](Neon_Yedekleme.md).
 3. Gerçek alan adı ve Resend gönderici DNS doğrulaması bekliyor. Canlı e-posta denemesi tamamlandı fakat gönderim hâlâ yalnızca özel deneme adresine açık; bütün kullanıcılara gönderim açılmadı.
 4. Google uygulamasının testing/test users veya yayın durumu panelden ayrıca doğrulanmalı. Mevcut başka bir hesaba Profil'den açık Google bağlama ve yeni hesap e-posta doğrulama akışları canlıda ayrıca denenmedi; temel Google ve e-posta/şifre girişleri tamamlandı.
 
