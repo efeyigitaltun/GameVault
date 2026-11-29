@@ -1,0 +1,47 @@
+# Canlı deneme yayını
+
+**Adres:** https://gamevault-ef.onrender.com
+
+**Kontrol tarihi:** 29 Kasım 2026
+
+**Kod:** `268f802` (ilk canlı kontrolün esas aldığı son gönderilen sürüm)
+
+Kullanıcı Render'da GameVault projesini ve Docker web servisini oluşturdu, özel ortam ayarlarını içe aktardı ve dağıtımın başarılı olduğunu bildirdi. Canlı adres bağımsız HTTP ve oturumsuz tarayıcı kontrolleriyle doğrulandı. React ve FastAPI aynı HTTPS adresini, veriler ise Neon PostgreSQL 18'i kullanıyor.
+
+## Geçen canlı kontroller
+
+- Ana sayfa, giriş, keşfet ve doğrudan profil sayfası isteği HTML döndürüyor. JavaScript/CSS dosyaları erişilebilir. Gerçek tarayıcıda korumalı profil adresi giriş ekranına yönleniyor.
+- `/api/health` veritabanı bağlantısını sağlıklı bildiriyor; katalog 5 oyunu gösteriyor.
+- Konuk oturumu kişisel bilgi döndürmüyor. Hesap ve yönetici API'leri oturumsuz isteği 401 ile reddediyor.
+- Özel `.env` adresi, olmayan API ve eksik görsel dosyası 404 döndürüyor. API isteği yanlışlıkla React ekranına düşmüyor.
+- `nosniff` ve içerik güvenlik başlıkları mevcut. Oturum kontrolü yanıtı `no-store` kullanıyor.
+- 1365 × 768 ve 390 × 844 ayrı oturumsuz Chromium denemeleri geçti: kilitli profil uyarısı, Keşfet'ten giriş ekranına geçiş, konuk olarak devam, beş oyun kartı, oyun detayı ve profil koruması. JavaScript sayfa hatası görülmedi. Masaüstü ana menü ve mobil keşfet görüntüleri ayrıca incelendi.
+
+Salt okunur kontrol sonuçları ve görüntüler özel `work/` klasöründedir. Canlı test yeni hesap oluşturmadı, parola denemesi yapmadı, e-posta göndermedi veya kullanıcı verilerini değiştirmedi. Gerçek oturumun Secure/HttpOnly çerezleri otomatik canlı kontrolde incelenmedi; normal hesap girişi kullanıcı tarafından ayrıca doğrulanacak.
+
+## Henüz tamamlanmayanlar
+
+1. Kullanıcıdan mevcut hesabıyla canlı giriş ve profil doğrulaması bekleniyor. Yerel parola ve hesaplar Neon'a taşındı; eski yerel oturumlar aktarılmadı.
+2. `/api/auth/google` şu anda `enabled=false` bildiriyor. Canlı Google istemci ayarları henüz Render'a aktarılmadı.
+3. Resend HTTPS ayarları yayına aktarıldı; gerçek canlı e-posta teslimi ve canlı bağlantıyla şifre yenileme ayrıca kullanıcı tarafından denenmeli. Gönderim yalnızca özel deneme adresine açık.
+4. Güvenilir proxy ağları, gerçek istemci IP'si ve sahte forwarded başlıklarına karşı sınırların canlı doğrulaması çok kullanıcılı yayından önce yapılmalı. Varsayılan durumda istek sınırları proxy adresini ortak sayabilir.
+5. Neon için düzenli, bağımsız yedekleme; gerçek alan adı ve gönderici DNS doğrulaması sonraki işlerdir. Bu yayında `onrender.com` adresi kullanılıyor.
+
+## Google'ı canlıda açma sırası
+
+Google Cloud'da mevcut GameVault **Web application** OAuth istemcisi kullanılacak. Mevcut yerel adresler korunarak aşağıdakiler eklenecek:
+
+| Alan | Eklenecek değer |
+| --- | --- |
+| Authorized JavaScript origins | `https://gamevault-ef.onrender.com` |
+| Authorized redirect URIs | `https://gamevault-ef.onrender.com/api/auth/google/callback` |
+
+Ardından Render servisi → Environment bölümüne, özel `.env.render-google` dosyasındaki iki alan içe aktarılıp **Save and deploy** ile uygulanacak. Dosya mevcut yerel istemcinin `GOOGLE_CLIENT_ID` ve `GOOGLE_CLIENT_SECRET` değerlerini içerir; yeni anahtar oluşturulmadı. Dosya Git dışında, özel `.env.hosting` de gerçek yayın origin'iyle güncellendi. Google Cloud ve Render'daki bu değişiklikler henüz yapılmadı; yalnızca özel hazırlık tamamlandı.
+
+Sonrasında `enabled=true` ve Google giriş/Profil'den bağlama akışı kullanıcıyla doğrulanır. Google uygulamasının testing/test users veya yayın durumu ayrıca kontrol edilir. Yeni site adresi değişirse Google callback ve açıkça ayarlanmış origin değerleri birlikte güncellenir. [Google OAuth web istemcisi rehberi](https://developers.google.com/identity/protocols/oauth2/web-server#creatingcred).
+
+## Çalışma düzeni
+
+Yerel uygulama ayrı yerel veritabanını kullanmaya devam eder; Neon ile otomatik eşitlenmez. Dolu Neon'a ilk aktarım aracı tekrar çalıştırılmaz. Kaynak kod değişiklikleri GitHub üzerinden yayımlanır. `render.yaml` otomatik dağıtımı kapalı tanımlar; bu servis elle oluşturulduğundan paneldeki gerçek Auto-Deploy tercihi henüz doğrulanmadı. Sonraki push öncesi otomatik dağıtım durumu dikkate alınmalı.
+
+Bu belge ilk canlı kontrol anını gösterir; başarılı HTTP yanıtı bütün oturum ve harici sağlayıcı akışlarının tamamlandığı anlamına gelmez.

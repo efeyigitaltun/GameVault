@@ -1,6 +1,6 @@
 # İlk deneme yayını: Render + Neon
 
-29 Kasım 2026. Ücretsiz ilk deneme için önerilen kurgu: arayüz ve API tek Render web servisinde, PostgreSQL veritabanı Neon'da. FastAPI, React ve mevcut hesap/kütüphane yapısı korunur. Kullanıcı Neon projesini oluşturdu ve özel bağlantıyı kaydetti. Sertifika/alan adı doğrulamalı bağlantı geçti; kullanıcının açık seçimiyle mevcut veriler Neon'a taşındı. Render servisi ve canlı web yayını henüz oluşturulmadı. [Aktarım kaydı](Neon_Veri_Aktarimi.md).
+29 Kasım 2026. Arayüz ve API tek Render web servisinde, PostgreSQL veritabanı Neon'da. FastAPI, React ve mevcut hesap/kütüphane yapısı korunur. Kullanıcı Neon projesini oluşturdu ve özel bağlantıyı kaydetti. Sertifika/alan adı doğrulamalı bağlantı geçti; kullanıcının açık seçimiyle mevcut veriler Neon'a taşındı. İlk deneme yayını artık **https://gamevault-ef.onrender.com** adresinde açık. [Aktarım kaydı](Neon_Veri_Aktarimi.md), [güncel canlı kontroller](Canli_Yayin.md).
 
 ## Neden bu seçenek?
 
