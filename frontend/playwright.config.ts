@@ -40,7 +40,7 @@ export default defineConfig({
     url: 'http://127.0.0.1:8766/api/health',
     env: { GAMEVAULT_E2E_SCHEMA: process.env.GAMEVAULT_E2E_SCHEMA, AUTH_ALLOWED_ORIGINS: 'http://127.0.0.1:5174', GEMINI_API_KEY: '',
       PUBLIC_APP_URL: 'http://127.0.0.1:5174', MAIL_HOST: '127.0.0.1', MAIL_PORT: '1025', MAIL_SECURITY: 'none',
-      MAIL_USERNAME: '', MAIL_PASSWORD: '', MAIL_FROM: 'noreply@gamevault.example.com',
+      MAIL_USERNAME: '', MAIL_PASSWORD: '', MAIL_FROM: 'noreply@gamevault.example.com', MAIL_TEST_RECIPIENT: '',
       GOOGLE_CLIENT_ID: 'gamevault-e2e.apps.googleusercontent.com', GOOGLE_CLIENT_SECRET: 'disposable-e2e-secret' },
     reuseExistingServer: false,
   }, {

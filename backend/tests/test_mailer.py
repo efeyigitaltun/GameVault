@@ -14,7 +14,7 @@ from app import mail_check
 @pytest.mark.parametrize('security', ['none', 'starttls', 'ssl'])
 def test_smtp_delivers_message_and_uses_expected_transport(monkeypatch, security):
     settings = get_settings().model_copy(update={'mail_host': '127.0.0.1', 'mail_port': 1025,
-        'mail_security': security, 'mail_username': ''})
+        'mail_security': security, 'mail_username': '', 'mail_test_recipient': None})
     monkeypatch.setattr('app.mailer.get_settings', lambda: settings)
     events = []
     class SMTP:
@@ -102,3 +102,19 @@ def test_smtp_credentials_must_be_complete(username, password):
     with pytest.raises(ValidationError):
         Settings(_env_file=None, postgres_password='disposable-db-password', mail_security='starttls',
                  mail_username=username, mail_password=password)
+
+
+def test_recipient_restriction_blocks_other_addresses_before_connecting(monkeypatch):
+    settings = get_settings().model_copy(update={'mail_test_recipient': 'owner@example.com'})
+    monkeypatch.setattr('app.mailer.get_settings', lambda: settings)
+    def unexpected(*_, **__):
+        pytest.fail('No SMTP connection may be opened for other recipients')
+    monkeypatch.setattr('app.mailer.smtplib.SMTP', unexpected)
+    monkeypatch.setattr('app.mailer.smtplib.SMTP_SSL', unexpected)
+    with pytest.raises(ValueError):
+        send_mail('other@example.com', 'Test', 'No delivery')
+
+
+def test_empty_recipient_setting_keeps_local_mail_unrestricted():
+    settings = Settings(_env_file=None, postgres_password='disposable-db-password', mail_test_recipient='')
+    assert settings.mail_test_recipient is None

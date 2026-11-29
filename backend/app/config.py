@@ -31,7 +31,13 @@ class Settings(BaseSettings):
     mail_username: str = ''
     mail_password: SecretStr = SecretStr('')
     mail_security: Literal['none', 'starttls', 'ssl'] = 'none'
+    mail_test_recipient: EmailStr | None = None
     auth_allowed_origins: str = "http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:8765,http://localhost:8765"
+
+    @field_validator('mail_test_recipient', mode='before')
+    @classmethod
+    def optional_test_recipient(cls, value):
+        return None if value == '' else value
 
     @field_validator('public_app_url')
     @classmethod

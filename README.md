@@ -16,6 +16,7 @@ Arayüz: React + TypeScript + Vite, React Router ve CSS Modules. Sunucu: FastAPI
 - [Hesap ve oturum aşaması](docs/Hesap_ve_Oturum.md)
 - [Şifre yenileme ve yerel test posta kutusu](docs/Sifre_Yenileme.md)
 - [Gerçek e-posta kurulumu ve bağlantı kontrolü](docs/Gercek_Eposta_Kurulumu.md)
+- [Resend deneme hesabı ve yerel bağlantı dosyası](docs/Resend_Deneme_Kurulumu.md)
 - [E-posta doğrulama](docs/Eposta_Dogrulama.md)
 - [Google ile giriş ve hesap bağlama kurulumu](docs/Google_Giris.md)
 - [Kütüphane ve incelemeler](docs/Kutuphane_ve_Incelemeler.md)

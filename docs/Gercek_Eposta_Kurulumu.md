@@ -2,7 +2,7 @@
 
 29 Kasım 2026
 
-Mevcut durum: uygulama Mailpit’e bağlıdır; doğrulama ve şifre yenileme iletileri bilgisayardaki test kutusuna gelir. Gerçek gönderen hesabı henüz seçilmedi, dışarıya test e-postası gönderilmedi. Gerçek SMTP bağlantısı için mevcut posta altyapısı kullanılacak; ayrı bir e-posta sağlayıcısı entegrasyonu zorunlu değildir.
+Mevcut durum: kullanıcı alan adı + Resend yolunu seçti. Ücretsiz alan adı için GitHub Education onayı beklenirken [Resend’in kendi adresine test gönderimi](Resend_Deneme_Kurulumu.md) hazırlanıyor. Resend hesabı/anahtarı henüz aktifleştirilmedi; uygulama Mailpit’e bağlıdır ve dış teslim doğrulanmadı. Mevcut SMTP altyapısı kullanılacak.
 
 ## Kullanıcıdan gereken bilgi
 

@@ -29,6 +29,8 @@ def smtp_connection(settings=None):
 
 def send_mail(recipient: str, subject: str, body: str):
     settings = get_settings()
+    if settings.mail_test_recipient and recipient.strip().casefold() != str(settings.mail_test_recipient).casefold():
+        raise ValueError('Recipient is outside the configured local test address.')
     message = EmailMessage()
     message['From'] = f'GameVault <{settings.mail_from}>'
     message['To'] = recipient
