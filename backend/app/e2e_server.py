@@ -57,6 +57,10 @@ def main():
                            password_hash=password_hasher.hash('Disposable admin test passphrase!'))
             manager.profile = Profile(username='CatalogAdmin', username_key='catalogadmin', display_name='Katalog Yöneticisi')
             session.add(manager)
+            recovery_user = User(email=f'recovery-{schema[-12:]}@example.com',
+                                 password_hash=password_hasher.hash('Disposable recovery old passphrase!'))
+            recovery_user.profile = Profile(username='RecoveryDemo', username_key='recoverydemo', display_name='Şifre Yenileme Testi')
+            session.add(recovery_user)
         app = create_app()
 
         def test_session():

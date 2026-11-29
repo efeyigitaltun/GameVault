@@ -11,6 +11,7 @@ import { UserAvatar } from './components/UserAvatar';
 import { PublicPlayerPage } from './pages/PublicPlayerPage';
 import { AdminPage } from './pages/AdminPage';
 import { HomePage } from './pages/HomePage';
+import { PasswordRecoveryPage } from './pages/PasswordRecoveryPage';
 import styles from './App.module.css';
 
 const sections = [
@@ -45,6 +46,7 @@ export default function App() {
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => setNotice(''), 10000);
   };
+  if (location.pathname === '/sifremi-unuttum' || location.pathname === '/sifre-yenile') return <PasswordRecoveryPage key={location.pathname} reset={location.pathname === '/sifre-yenile'} />;
   if (location.pathname === '/giris' || location.pathname === '/kayit') return <AuthPage key={location.pathname} register={location.pathname === '/kayit'} />;
   if (location.pathname === '/') return <HomePage />;
 

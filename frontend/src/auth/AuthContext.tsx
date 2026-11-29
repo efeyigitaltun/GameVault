@@ -20,6 +20,7 @@ interface AuthContextValue extends AuthState {
   refresh: () => Promise<void>;
   authenticate: (mode: 'login' | 'register', values: { email: string; password: string; username?: string }) => Promise<void>;
   logout: () => Promise<void>;
+  clearSession: () => void;
 }
 const AuthContext = createContext<AuthContextValue | null>(null);
 
@@ -68,7 +69,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     version.current++;
     setState({ user: null, csrfToken: null, loading: false, error: false });
   }
-  return <AuthContext.Provider value={{ ...state, refresh, authenticate, logout }}>{children}</AuthContext.Provider>;
+  function clearSession() {
+    // Used only after the server confirms password reset and revokes its sessions.
+    version.current++;
+    setState({ user: null, csrfToken: null, loading: false, error: false });
+  }
+  return <AuthContext.Provider value={{ ...state, refresh, authenticate, logout, clearSession }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

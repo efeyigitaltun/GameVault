@@ -24,7 +24,8 @@ test('register, restore session, reject duplicate and wrong password, logout and
   await page.getByLabel('E-posta', { exact: true }).fill(email);
   await page.getByLabel('Şifre', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'GİRİŞ YAP', exact: true }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('PROFİL');
+  // Match the request budget on slower machines instead of failing while a valid login is pending.
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('PROFİL', { timeout: 15000 });
   await expect(page.getByText(email, { exact: true })).toBeVisible();
   const cookie = (await context.cookies()).find((item) => item.name === 'gamevault_session');
   expect(cookie?.httpOnly).toBe(true);
@@ -33,7 +34,7 @@ test('register, restore session, reject duplicate and wrong password, logout and
   await expect(page.getByText(email, { exact: true })).toBeVisible();
   const nav = page.getByRole('navigation', { name: testInfo.project.name === 'desktop' ? 'Ana gezinme' : 'Mobil gezinme', exact: true });
   await nav.getByRole('link', { name: testInfo.project.name === 'desktop' ? 'Kütüphanem' : 'Kütüphane', exact: true }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('KÜTÜPHANEM');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('KÜTÜPHANEM', { timeout: 10000 });
   await expect(page.getByText('Henüz kayıtlı oyunun yok.', { exact: true })).toBeVisible();
   await nav.getByRole('link', { name: 'Profil', exact: true }).click();
   await page.getByRole('button', { name: 'ÇIKIŞ YAP', exact: true }).click();

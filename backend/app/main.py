@@ -19,6 +19,7 @@ from app.character_ai import router as character_ai_router
 from app.avatars import router as avatars_router
 from app.players import router as players_router
 from app.admin import router as admin_router
+from app.password_reset import router as password_reset_router
 from app.personal_models import LibraryEntry, Review
 from app.catalog import game_data, rating_stats, rating_totals
 
@@ -35,6 +36,7 @@ def create_app() -> FastAPI:
     application.include_router(avatars_router)
     application.include_router(players_router)
     application.include_router(admin_router)
+    application.include_router(password_reset_router)
 
     @application.exception_handler(RequestValidationError)
     async def invalid_request(_request, error):

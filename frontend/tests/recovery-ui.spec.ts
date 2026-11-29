@@ -1,0 +1,40 @@
+import { expect, test } from '@playwright/test';
+
+test('recovery pages keep the theme, validate inputs and recover from failures', async ({ page }, testInfo) => {
+  await page.goto('/giris');
+  await page.getByRole('link', { name: 'Şifremi unuttum', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('ŞİFREMİ UNUTTUM');
+  await page.getByRole('button', { name: 'YENİLEME BAĞLANTISI GÖNDER', exact: true }).click();
+  await expect(page.getByRole('alert')).toHaveText('Geçerli bir e-posta adresi yaz.');
+  await page.getByLabel('E-posta', { exact: true }).fill(`missing-${testInfo.project.name}@example.com`);
+  await page.route('**/api/auth/forgot-password', route => route.abort());
+  await page.getByRole('button', { name: 'YENİLEME BAĞLANTISI GÖNDER', exact: true }).click();
+  await expect(page.getByRole('alert')).toContainText('Bağlantı kurulamadı');
+  await expect(page.getByLabel('E-posta', { exact: true })).toHaveValue(`missing-${testInfo.project.name}@example.com`);
+  await page.unroute('**/api/auth/forgot-password');
+  await page.getByRole('button', { name: 'YENİLEME BAĞLANTISI GÖNDER', exact: true }).click();
+  await expect(page.getByRole('status')).toContainText('Bu e-posta ile kayıtlı bir hesap varsa');
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: `test-results/visual/${testInfo.project.name}-forgot-password.png`, fullPage: true });
+
+  await page.goto('/sifre-yenile');
+  await expect(page.getByRole('alert')).toContainText('bağlantı geçersiz');
+  await page.getByRole('link', { name: 'YENİ BAĞLANTI İSTE', exact: true }).click();
+  await expect(page).toHaveURL(/\/sifremi-unuttum$/);
+  await page.goto('/sifre-yenile#token=' + 'A'.repeat(43));
+  await expect(page).toHaveURL(/\/sifre-yenile$/);
+  await page.getByLabel('Yeni şifre', { exact: true }).fill('short');
+  await page.getByRole('button', { name: 'YENİ ŞİFREYİ KAYDET', exact: true }).click();
+  await expect(page.getByRole('alert')).toHaveText('Şifren 15–128 karakter olmalı.');
+  await page.getByLabel('Yeni şifre', { exact: true }).fill('Long recovery passphrase 2026!');
+  await page.getByLabel('Yeni şifre tekrar', { exact: true }).fill('Another recovery passphrase!');
+  await page.getByRole('button', { name: 'YENİ ŞİFREYİ KAYDET', exact: true }).click();
+  await expect(page.getByRole('alert')).toHaveText('Yazdığın şifreler aynı olmalı.');
+  await page.getByLabel('Yeni şifre tekrar', { exact: true }).fill('Long recovery passphrase 2026!');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: `test-results/visual/${testInfo.project.name}-reset-password.png`, fullPage: true });
+  await page.getByRole('button', { name: 'YENİ ŞİFREYİ KAYDET', exact: true }).click();
+  await expect(page.getByRole('alert')).toContainText('geçersiz veya süresi dolmuş');
+  await expect(page.getByRole('link', { name: 'YENİ BAĞLANTI İSTE', exact: true })).toBeVisible();
+});

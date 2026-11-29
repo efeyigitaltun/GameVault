@@ -14,6 +14,7 @@ Arayüz: React + TypeScript + Vite, React Router ve CSS Modules. Sunucu: FastAPI
 - [İlk arayüz adımı ve dosya düzeni](docs/Frontend_Ilk_Adim.md)
 - [Sunucu kurulumu, API ve veritabanı](docs/Backend_Ilk_Adim.md)
 - [Hesap ve oturum aşaması](docs/Hesap_ve_Oturum.md)
+- [Şifre yenileme ve yerel test posta kutusu](docs/Sifre_Yenileme.md)
 - [Kütüphane ve incelemeler](docs/Kutuphane_ve_Incelemeler.md)
 - [Oyuncu karakteri ve hesaplama kuralları](docs/Oyuncu_Karakteri.md)
 - [Gemini anahtarı ve yapay zekâ yorumu](docs/Gemini_Kurulumu.md)
@@ -27,10 +28,12 @@ Arayüz: React + TypeScript + Vite, React Router ve CSS Modules. Sunucu: FastAPI
 Node.js 24 ve Python 3.11 ile doğrulandı. Bu bilgisayarda ilk kurulum tamamlandı. Docker Desktop açıkken proje klasöründe bir terminalde:
 
 ```powershell
-docker compose up -d --wait db
+docker compose --profile mail up -d --wait db mailpit
 backend/.venv/Scripts/python.exe -m alembic -c backend/alembic.ini upgrade head
 backend/.venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8765 --reload
 ```
+
+Yerel e-posta ayarları için ilk seferde `backend/.venv/Scripts/python.exe scripts/prepare_mail_env.py` çalıştır. Test posta kutusu `http://127.0.0.1:8025` adresindedir; gerçek e-posta hesabına teslim yapılmaz.
 
 İkinci terminalde:
 
@@ -52,6 +55,6 @@ npm --prefix frontend run test:e2e
 
 Tarayıcı testleri 8766/5174 portlarında ayrı API ve Vite başlatır; rastgele bir PostgreSQL test şeması oluşturup temizler. 320, 390, 768 ve 1440 px genişliklerde katalog, hesaplar, oturum, kütüphane, inceleme, konuk uyarıları, klavye ve bağlantı hatası akışlarını denetler. Puanlama testleri katalog sıralama testlerinden sonra çalışır; kayıt denemesi sınırını değiştirmeden aynı test hesabını farklı ekranlarda yeniden kullanır.
 
-Başlangıç adresi `/`: oyun menüsü, oturumu olan kullanıcıya açık bölümleri ve kullanıcı adını; konuk kullanıcıya kilitli kişisel bölümleri gösterir. Konuk Keşfet'e bastığında giriş ekranına geçer; isterse oradan konuk olarak devam eder. Kayıt sonrası başarı bildirimi gösterilir ve giriş ayrıca yapılır. Şifre politikası 15–128 karakterdir. Profilde hazır avatar veya kırpılabilen fotoğraf kaydedilebilir. Profil/kütüphane paylaşımı varsayılan olarak kapalıdır; kullanıcı ayrı ayrı açabilir. `/oyuncu/{username}` görünümü gizliliği sunucuda uygular; e-posta ve oyuncu karakteri/Gemini yorumu kişisel kalır. `/yonetim` panelinde yönetici oyun ekleyebilir, düzenleyebilir, haftanın keşfini seçebilir ve arşivleyebilir; kullanıcı geçmişi korunur. İlk yönetici ataması açık yerel komutla yapılır. Google girişi, e-posta doğrulama ve şifre yenileme sonraki aşamalardadır. Oyuncu karakteri en az 3 farklı oyun puanından sonra, 4–5 yıldız verilen oyunların tür/tema/etiketleri üzerinden açıklanabilir tercih ipuçları gösterir; puan değişince yeniden hesaplanır. Gerçek oyuncu puanları örnek puanlardan ayrı hesaplanır; örnek incelemeler açıkça etiketlenir. Yayın yapılmadı.
+Başlangıç adresi `/`: oyun menüsü, oturumu olan kullanıcıya açık bölümleri ve kullanıcı adını; konuk kullanıcıya kilitli kişisel bölümleri gösterir. Konuk Keşfet'e bastığında giriş ekranına geçer; isterse oradan konuk olarak devam eder. Kayıt sonrası başarı bildirimi gösterilir ve giriş ayrıca yapılır. Şifre politikası 15–128 karakterdir. Profilde hazır avatar veya kırpılabilen fotoğraf kaydedilebilir. Profil/kütüphane paylaşımı varsayılan olarak kapalıdır; kullanıcı ayrı ayrı açabilir. `/oyuncu/{username}` görünümü gizliliği sunucuda uygular; e-posta ve oyuncu karakteri/Gemini yorumu kişisel kalır. `/yonetim` panelinde yönetici oyun ekleyebilir, düzenleyebilir, haftanın keşfini seçebilir ve arşivleyebilir; kullanıcı geçmişi korunur. İlk yönetici ataması açık yerel komutla yapılır. Şifre yenileme, tek kullanımlık e-posta bağlantısı ve yerel Mailpit kutusuyla çalışır. Google girişi ve e-posta doğrulama sonraki aşamalardadır. Oyuncu karakteri en az 3 farklı oyun puanından sonra, 4–5 yıldız verilen oyunların tür/tema/etiketleri üzerinden açıklanabilir tercih ipuçları gösterir; puan değişince yeniden hesaplanır. Gerçek oyuncu puanları örnek puanlardan ayrı hesaplanır; örnek incelemeler açıkça etiketlenir. Yayın yapılmadı.
 
 Her geliştirme adımını ayrı bir Git kaydıyla takip edeceğiz. Yerel çalışma dosyaları, bağımlılıklar ve `.env` kapsam dışında tutulur. Örnek ayarlar `.env.example` dosyasındadır; gerçek yerel parola `scripts/prepare_env.py` ile oluşturulur.

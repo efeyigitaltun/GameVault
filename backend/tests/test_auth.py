@@ -120,7 +120,7 @@ def test_production_requires_https_and_sets_secure_cookie(catalog, monkeypatch):
     with pytest.raises(ValidationError):
         Settings(postgres_password="test-only", app_env="production", auth_cookie_secure=False)
     settings = Settings(postgres_password="test-only", app_env="production", auth_cookie_secure=True,
-                        auth_allowed_origins="https://app.example")
+                        auth_allowed_origins="https://app.example", public_app_url='https://app.example', mail_host='')
     monkeypatch.setattr("app.auth.get_settings", lambda: settings)
     response = client.post("/api/auth/register", json={"email": "secure@example.com", "username": "SecurePlayer", "password": PASSWORD}, headers={"Origin": "https://app.example"})
     assert response.status_code == 201

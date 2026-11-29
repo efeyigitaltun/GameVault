@@ -1,7 +1,9 @@
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
+from urllib.parse import urlsplit
 
-from pydantic import SecretStr, model_validator
+from pydantic import EmailStr, Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL
 
@@ -20,13 +22,36 @@ class Settings(BaseSettings):
     auth_cookie_secure: bool = False
     gemini_api_key: SecretStr = SecretStr('')
     gemini_model: str = 'gemini-3.5-flash-lite'
+    public_app_url: str = 'http://127.0.0.1:5173'
+    mail_host: str = ''
+    mail_port: int = Field(default=1025, ge=1, le=65535)
+    mail_from: EmailStr = 'noreply@gamevault.example.com'
+    mail_username: str = ''
+    mail_password: SecretStr = SecretStr('')
+    mail_security: Literal['none', 'starttls', 'ssl'] = 'none'
     auth_allowed_origins: str = "http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:8765,http://localhost:8765"
+
+    @field_validator('public_app_url')
+    @classmethod
+    def app_origin(cls, value):
+        value = value.rstrip('/')
+        parsed = urlsplit(value)
+        if (parsed.scheme not in ('http', 'https') or not parsed.hostname or parsed.username or parsed.password
+                or parsed.path or parsed.query or parsed.fragment or any(c.isspace() for c in value)):
+            raise ValueError('PUBLIC_APP_URL must be a fixed HTTP(S) origin without a path or credentials.')
+        return value
 
     @model_validator(mode="after")
     def require_production_https(self):
         if self.app_env != "development":
             if not self.auth_cookie_secure or any(not origin.strip().startswith("https://") for origin in self.auth_allowed_origins.split(",")):
                 raise ValueError("Non-development authentication requires Secure cookies and HTTPS origins.")
+            if not self.public_app_url.startswith('https://'):
+                raise ValueError('Password reset links require HTTPS outside development.')
+            if self.mail_host and self.mail_security == 'none':
+                raise ValueError('SMTP requires TLS outside development.')
+        if self.mail_username and self.mail_security == 'none':
+            raise ValueError('SMTP credentials require TLS.')
         return self
 
     @property
