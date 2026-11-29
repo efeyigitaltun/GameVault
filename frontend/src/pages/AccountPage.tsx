@@ -10,6 +10,7 @@ import { ProfileEditor } from '../components/ProfileEditor';
 import { AvatarEditor } from '../components/AvatarEditor';
 import { UserAvatar } from '../components/UserAvatar';
 import { EmailVerificationRequest } from '../components/EmailVerificationRequest';
+import { GoogleFeedback, GoogleSignIn } from '../components/GoogleSignIn';
 import { LibraryPage } from './LibraryPage';
 import { CharacterPage } from './CharacterPage';
 import type { PersonalStats } from '../types/catalog';
@@ -58,12 +59,14 @@ function AccountPage() {
 
   return <section className={styles.page}>
     <h1>{title}</h1>
+    <GoogleFeedback profile />
     {notice && <p className={styles.feedback} role="status">{notice}</p>}
     <div className={styles.panel}>
       <div className={styles.identity}><button className={styles.avatarTrigger} aria-label="Profil fotoğrafını değiştir" onClick={() => { setNotice(''); setEditingAvatar(true); }}><UserAvatar user={user} /><span className={styles.cameraBadge} aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 7h5l2-3h4l2 3h5v13H3z" /><circle cx="12" cy="13" r="4" /></svg></span></button><div><h2>{user.displayName}</h2><p>@{user.username}</p></div></div>
       <div className={styles.biography}><h3>HAKKIMDA</h3><p>{user.bio || 'Henüz biyografi eklemedin.'}</p></div>
       <dl><div><dt>E-posta</dt><dd>{user.email}</dd></div><div><dt>Doğrulama</dt><dd>{emailVerified ? 'Doğrulandı' : 'E-posta henüz doğrulanmadı'}</dd></div></dl>
       <EmailVerificationRequest verified={emailVerified} />
+      <GoogleSignIn link nextPath="/profil" />
       {stats.data && <dl className={styles.stats}><div><dt>Kütüphanendeki oyun</dt><dd>{stats.data.libraryCount}</dd></div><div><dt>Bitirdiğin oyun</dt><dd>{stats.data.completedCount}</dd></div><div><dt>Puan verdiğin oyun</dt><dd>{stats.data.ratingCount}</dd></div><div><dt>Yazdığın inceleme</dt><dd>{stats.data.reviewCount}</dd></div></dl>}
       {stats.error && <p role="alert">Oyun istatistiklerin yüklenemedi. <button onClick={stats.retry}>Yeniden dene</button></p>}
       <div className={styles.privacySummary}><h3>GİZLİLİK</h3><p>Profil: {user.isPublic ? 'Herkese açık' : 'Yalnızca ben'} · Kütüphane: {user.libraryIsPublic ? 'Herkese açık' : 'Yalnızca ben'}</p>{user.isPublic && <ActionLink to={`/oyuncu/${encodeURIComponent(user.username)}`}>PAYLAŞILAN GÖRÜNÜMÜ AÇ</ActionLink>}</div>

@@ -23,6 +23,8 @@ class Settings(BaseSettings):
     gemini_api_key: SecretStr = SecretStr('')
     gemini_model: str = 'gemini-3.5-flash-lite'
     public_app_url: str = 'http://127.0.0.1:5173'
+    google_client_id: str = ''
+    google_client_secret: SecretStr = SecretStr('')
     mail_host: str = ''
     mail_port: int = Field(default=1025, ge=1, le=65535)
     mail_from: EmailStr = 'noreply@gamevault.example.com'
@@ -52,7 +54,13 @@ class Settings(BaseSettings):
                 raise ValueError('SMTP requires TLS outside development.')
         if self.mail_username and self.mail_security == 'none':
             raise ValueError('SMTP credentials require TLS.')
+        if self.google_enabled and self.public_app_url not in {origin.strip() for origin in self.auth_allowed_origins.split(',')}:
+            raise ValueError('Google login requires PUBLIC_APP_URL in AUTH_ALLOWED_ORIGINS.')
         return self
+
+    @property
+    def google_enabled(self) -> bool:
+        return bool(self.google_client_id.strip() and self.google_client_secret.get_secret_value().strip())
 
     @property
     def database_url(self) -> URL:

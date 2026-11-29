@@ -5,6 +5,7 @@ import { useAuth } from '../auth/AuthContext';
 import { ApiError } from '../api/client';
 import { Action } from '../components/Action';
 import { Modal } from '../components/Modal';
+import { GoogleFeedback, GoogleSignIn } from '../components/GoogleSignIn';
 import styles from './AuthPage.module.css';
 
 export function safeNext(value: string | null) {
@@ -64,7 +65,9 @@ export function AuthPage({ register = false }: { register?: boolean }) {
         <form className={styles.formBody} onSubmit={submit} noValidate aria-busy={busy}>
           {registered && !register && <div className={styles.success} role="status" aria-live="polite"><strong>HESABIN OLUŞTURULDU</strong><p>Kaydın tamamlandı. Devam etmek için giriş yap.</p><p>E-postanı giriş yaptıktan sonra Profil’den doğrulayabilirsin.</p></div>}
           {location.state?.passwordReset === true && !register && <div className={styles.success} role="status"><strong>ŞİFREN YENİLENDİ</strong><p>Yeni şifrenle giriş yapabilirsin. Eski oturumların kapatıldı.</p></div>}
-          <div className={styles.googleSection}><button className={styles.google} type="button" disabled title="Google ile giriş henüz kullanıma açık değil."><img src="/assets/google.svg" width="24" height="24" alt="" />Google ile devam et</button><p className={styles.separator}>veya e-posta ile {register ? 'kayıt ol' : 'giriş yap'}</p></div>
+          <GoogleFeedback />
+          <GoogleSignIn nextPath={next} />
+          <p className={styles.separator}>veya e-posta ile {register ? 'kayıt ol' : 'giriş yap'}</p>
           {message && <div className={styles.error} role="alert" tabIndex={-1} ref={alertRef}>{message}</div>}
           {register && <div className={styles.field}><label htmlFor="auth-username">Kullanıcı adı</label><input id="auth-username" name="username" autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} maxLength={24} disabled={busy} aria-invalid={Boolean(errors.username)} aria-describedby={errors.username ? 'error-username' : undefined} placeholder="Kullanıcı adını seç" />{errors.username && <small id="error-username">{errors.username}</small>}</div>}
           <div className={styles.field}><label htmlFor="auth-email">E-posta</label><input id="auth-email" name="email" type="email" autoComplete={register ? 'email' : 'username'} value={email} onChange={(event) => setEmail(event.target.value)} maxLength={254} disabled={busy} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'error-email' : undefined} placeholder="ornek@eposta.com" />{errors.email && <small id="error-email">{errors.email}</small>}</div>

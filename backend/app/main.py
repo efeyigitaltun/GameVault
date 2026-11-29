@@ -21,6 +21,7 @@ from app.players import router as players_router
 from app.admin import router as admin_router
 from app.password_reset import router as password_reset_router
 from app.email_verification import router as email_verification_router
+from app.google_login import GoogleCallbackPrivacy, router as google_router
 from app.personal_models import LibraryEntry, Review
 from app.catalog import game_data, rating_stats, rating_totals
 
@@ -30,6 +31,7 @@ logger = logging.getLogger(__name__)
 
 def create_app() -> FastAPI:
     application = FastAPI(title="GameVault API", version="0.1.0")
+    application.add_middleware(GoogleCallbackPrivacy)
     application.include_router(auth_router)
     application.include_router(personal_router)
     application.include_router(character_router)
@@ -39,6 +41,7 @@ def create_app() -> FastAPI:
     application.include_router(admin_router)
     application.include_router(password_reset_router)
     application.include_router(email_verification_router)
+    application.include_router(google_router)
 
     @application.exception_handler(RequestValidationError)
     async def invalid_request(_request, error):

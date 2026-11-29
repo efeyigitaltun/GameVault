@@ -1,5 +1,7 @@
 """Run browser tests against a disposable PostgreSQL schema."""
 import os
+import json
+from base64 import urlsafe_b64decode
 from pathlib import Path
 import re
 import sys
@@ -65,7 +67,28 @@ def main():
                                      password_hash=password_hasher.hash('Disposable verification passphrase!'))
             verification_user.profile = Profile(username='VerifyDemo', username_key='verifydemo', display_name='E-posta Doğrulama Testi')
             session.add(verification_user)
+            google_user = User(email=f'google-link-{schema[-12:]}@example.com',
+                               password_hash=password_hasher.hash('Disposable Google link passphrase!'))
+            google_user.profile = Profile(username='GoogleLinkDemo', username_key='googlelinkdemo', display_name='Google Bağlantı Testi')
+            session.add(google_user)
         app = create_app()
+
+        # Only this disposable-schema test server replaces the external provider.
+        # Production create_app() has no mock OAuth endpoint, flag or token bypass.
+        from app import google_login
+        if get_settings().google_client_id != 'gamevault-e2e.apps.googleusercontent.com':
+            raise ValueError('Browser tests require the disposable Google client ID.')
+
+        def google_test_exchange(code, _verifier):
+            data = json.loads(urlsafe_b64decode(code + '=' * (-len(code) % 4)))
+            choice = data['choice']
+            if choice not in ('new', 'link', 'wrong_email') or not re.fullmatch(r'[A-Za-z0-9_-]{43}', data['nonce']):
+                raise ValueError('Invalid test provider response')
+            email = f'google-link-{schema[-12:]}@example.com' if choice == 'link' else f'google-new-{schema[-12:]}@example.com'
+            return {'sub': f'e2e-{choice}-{schema[-12:]}', 'email': email,
+                    'email_verified': True, 'nonce': data['nonce']}
+
+        google_login.exchange_code = google_test_exchange
 
         def test_session():
             with Session(engine) as session:

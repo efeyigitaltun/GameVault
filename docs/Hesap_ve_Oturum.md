@@ -16,7 +16,7 @@ Bu adımda e-posta/şifreyle kayıt, giriş, oturumu yeniden yükleme ve sunucud
 - Konuk menüsündeki beyaz/turuncu uyarıdan Giriş yap'a geçilebilir. Başarılı girişten sonra istenen izinli iç sayfaya dönülür; dış adrese yönlendirme kabul edilmez.
 - Profil, oturum sahibinin gerçek kullanıcı adı/e-posta bilgisini gösterir. Sonraki geliştirmede [kütüphane ve puanlama](Kutuphane_ve_Incelemeler.md) bağlandı; oyuncu karakteri hesaplaması henüz eklenmedi.
 
-29 Kasım güncellemesi: [Şifre yenileme](Sifre_Yenileme.md) ve [e-posta doğrulama](Eposta_Dogrulama.md) yerel test kutusuyla çalışır. Yeni hesap doğrulama bağlantısını onaylayana kadar `false` kalır. Şifre yenilemek e-postayı doğrulanmış yapmaz. Google girişi henüz etkin değildir.
+29 Kasım güncellemesi: [Şifre yenileme](Sifre_Yenileme.md) ve [e-posta doğrulama](Eposta_Dogrulama.md) yerel test kutusuyla çalışır. Yeni normal kayıt bağlantıyı onaylayana kadar `false` kalır. Şifre yenilemek e-postayı doğrulanmış yapmaz. [Google girişi ve açık hesap bağlama](Google_Giris.md) kodu/testleri hazır; gerçek Google Cloud istemcisi ve canlı deneme bekleniyor. Google ile oluşturulan veya açıkça bağlanan hesapta Google’ın doğruladığı aynı e-posta doğrulanmış kabul edilir.
 
 ## Sunucu
 

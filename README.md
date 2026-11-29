@@ -16,6 +16,7 @@ Arayüz: React + TypeScript + Vite, React Router ve CSS Modules. Sunucu: FastAPI
 - [Hesap ve oturum aşaması](docs/Hesap_ve_Oturum.md)
 - [Şifre yenileme ve yerel test posta kutusu](docs/Sifre_Yenileme.md)
 - [E-posta doğrulama](docs/Eposta_Dogrulama.md)
+- [Google ile giriş ve hesap bağlama kurulumu](docs/Google_Giris.md)
 - [Kütüphane ve incelemeler](docs/Kutuphane_ve_Incelemeler.md)
 - [Oyuncu karakteri ve hesaplama kuralları](docs/Oyuncu_Karakteri.md)
 - [Gemini anahtarı ve yapay zekâ yorumu](docs/Gemini_Kurulumu.md)
@@ -42,7 +43,7 @@ Yerel e-posta ayarları için ilk seferde `backend/.venv/Scripts/python.exe scri
 npm --prefix frontend run dev
 ```
 
-Terminalin gösterdiği yerel bağlantıyı aç; varsayılan adres `http://localhost:5173`. [API belgeleri](http://127.0.0.1:8765/docs) sunucu açıkken erişilebilir. Yeni bilgisayarda ilk kurulum için [sunucu notlarını](docs/Backend_Ilk_Adim.md) izle.
+Tarayıcıda `http://127.0.0.1:5173` adresini aç. Google kurulumu bu sabit origin ve `/api/auth/google/callback` dönüş adresini kullanır; `localhost` ile karıştırma. [API belgeleri](http://127.0.0.1:8765/docs) sunucu açıkken erişilebilir. Yeni bilgisayarda ilk kurulum için [sunucu notlarını](docs/Backend_Ilk_Adim.md) izle.
 
 ## Kontroller
 
@@ -56,6 +57,6 @@ npm --prefix frontend run test:e2e
 
 Tarayıcı testleri 8766/5174 portlarında ayrı API ve Vite başlatır; rastgele bir PostgreSQL test şeması oluşturup temizler. 320, 390, 768 ve 1440 px genişliklerde katalog, hesaplar, oturum, kütüphane, inceleme, konuk uyarıları, klavye ve bağlantı hatası akışlarını denetler. Puanlama testleri katalog sıralama testlerinden sonra çalışır; kayıt denemesi sınırını değiştirmeden aynı test hesabını farklı ekranlarda yeniden kullanır.
 
-Başlangıç adresi `/`: oyun menüsü, oturumu olan kullanıcıya açık bölümleri ve kullanıcı adını; konuk kullanıcıya kilitli kişisel bölümleri gösterir. Konuk Keşfet'e bastığında giriş ekranına geçer; isterse oradan konuk olarak devam eder. Kayıt sonrası başarı bildirimi gösterilir ve giriş ayrıca yapılır. Şifre politikası 15–128 karakterdir. Profilde hazır avatar veya kırpılabilen fotoğraf kaydedilebilir. Profil/kütüphane paylaşımı varsayılan olarak kapalıdır; kullanıcı ayrı ayrı açabilir. `/oyuncu/{username}` görünümü gizliliği sunucuda uygular; e-posta ve oyuncu karakteri/Gemini yorumu kişisel kalır. `/yonetim` panelinde yönetici oyun ekleyebilir, düzenleyebilir, haftanın keşfini seçebilir ve arşivleyebilir; kullanıcı geçmişi korunur. İlk yönetici ataması açık yerel komutla yapılır. Şifre yenileme, tek kullanımlık e-posta bağlantısı ve yerel Mailpit kutusuyla çalışır. E-posta doğrulama, kayıt sonrası ve Profil üzerinden istenen 24 saatlik tek kullanımlık bağlantıyla çalışır. Google girişi sonraki aşamadadır. Oyuncu karakteri en az 3 farklı oyun puanından sonra, 4–5 yıldız verilen oyunların tür/tema/etiketleri üzerinden açıklanabilir tercih ipuçları gösterir; puan değişince yeniden hesaplanır. Gerçek oyuncu puanları örnek puanlardan ayrı hesaplanır; örnek incelemeler açıkça etiketlenir. Yayın yapılmadı.
+Başlangıç adresi `/`: oyun menüsü, oturumu olan kullanıcıya açık bölümleri ve kullanıcı adını; konuk kullanıcıya kilitli kişisel bölümleri gösterir. Konuk Keşfet'e bastığında giriş ekranına geçer; isterse oradan konuk olarak devam eder. Kayıt sonrası başarı bildirimi gösterilir ve giriş ayrıca yapılır. Şifre politikası 15–128 karakterdir. Profilde hazır avatar veya kırpılabilen fotoğraf kaydedilebilir. Profil/kütüphane paylaşımı varsayılan olarak kapalıdır; kullanıcı ayrı ayrı açabilir. `/oyuncu/{username}` görünümü gizliliği sunucuda uygular; e-posta ve oyuncu karakteri/Gemini yorumu kişisel kalır. `/yonetim` panelinde yönetici oyun ekleyebilir, düzenleyebilir, haftanın keşfini seçebilir ve arşivleyebilir; kullanıcı geçmişi korunur. İlk yönetici ataması açık yerel komutla yapılır. Şifre yenileme, tek kullanımlık e-posta bağlantısı ve yerel Mailpit kutusuyla çalışır. E-posta doğrulama, kayıt sonrası ve Profil üzerinden istenen 24 saatlik tek kullanımlık bağlantıyla çalışır. Google girişi ve Profil’den Google hesabını bağlama kodu/testleri hazırdır; gerçek Google Cloud istemci bilgileri ve canlı hesapla son deneme beklenir. Oyuncu karakteri en az 3 farklı oyun puanından sonra, 4–5 yıldız verilen oyunların tür/tema/etiketleri üzerinden açıklanabilir tercih ipuçları gösterir; puan değişince yeniden hesaplanır. Gerçek oyuncu puanları örnek puanlardan ayrı hesaplanır; örnek incelemeler açıkça etiketlenir. Yayın yapılmadı.
 
 Her geliştirme adımını ayrı bir Git kaydıyla takip edeceğiz. Yerel çalışma dosyaları, bağımlılıklar ve `.env` kapsam dışında tutulur. Örnek ayarlar `.env.example` dosyasındadır; gerçek yerel parola `scripts/prepare_env.py` ile oluşturulur.

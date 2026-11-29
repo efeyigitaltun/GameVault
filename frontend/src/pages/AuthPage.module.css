@@ -14,6 +14,8 @@
 .formBody { display: flex; flex-direction: column; gap: 16px; }
 .google { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; gap: 12px; background: var(--color-white); border: 1px solid var(--color-border); border-radius: 3px; color: var(--color-deep); font-size: 14px; font-weight: 700; }
 .google:disabled { opacity: .75; }
+.google:not(:disabled):hover { border-color: var(--color-cyan); box-shadow: var(--shadow-button); }
+.googleSection { display: grid; gap: 10px; }
 .separator { font-size: 12px; color: var(--color-muted); margin-top: 16px; line-height: 1.45; }
 .field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .field > label, .passwordHeading label { font-size: 13px; line-height: 1.45; font-weight: 700; color: var(--color-cyan); }
@@ -59,7 +61,7 @@
   .formHeading span { font-size: 14px; }
   .formHeading .mobileDescription { display: block; }
   .formBody { padding: 20px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--surface-card); box-shadow: var(--shadow-raised); }
-  .switchDesktop, .guestHelp, .register .googleSection { display: none; }
+  .switchDesktop, .guestHelp { display: none; }
   .switchMobile { display: block; margin-top: 20px; text-align: left; }
   .formBody > button[type=submit] { font-size: 14px; min-height: 48px; }
   .passwordHeading a { display: none; }
