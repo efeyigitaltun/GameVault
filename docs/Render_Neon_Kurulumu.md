@@ -27,7 +27,7 @@ Neon bağlantısını nasıl aldığın: [Resmî bağlantı rehberi](https://neo
 - `DATABASE_URL`, PostgreSQL bağlantısını güvenli ayarlardan alır; yerel bağlantı alanları eski şekilde çalışmaya devam eder. Yayında TLS zorunludur. Ayar doğrulama hataları girilen gizli değerleri yazdırmaz.
 - `MAIL_TRANSPORT=resend` ve `RESEND_API_KEY` ile HTTPS gönderimi yapılır. Yereldeki SMTP varsayılanı değişmez. Gönderici/deneme alıcısı sınırlaması iki yöntemde de uygulanır. HTTP hatası/zaman aşımı/bozuk cevap güvenli hata verir; yanıt içeriği ve bağlantılar günlüğe yazılmaz, otomatik tekrar yoktur. `app.mail_check` yalnızca SMTP'yi kontrol eder, HTTPS gönderiminin testi değildir.
 - `render.yaml`, Free / Frankfurt / Docker servis tanımını ve gizli ayar alanlarını içerir. Otomatik dağıtım kapalıdır. Render'ın kendi hesabındaki Blueprint doğrulaması henüz yapılmadı.
-- İletilen istemci IP başlıkları varsayılan olarak kabul edilmez. Canlı Render proxy zinciri kontrol edilince yalnızca gerçek güvenilir proxy adresleri/ağları `HOSTED_TRUSTED_PROXIES` ile tanımlanacak; tüm adreslere güvenen `*` kabul edilmez. Bu yapılana kadar IP bazlı istek sınırları proxy adresi üzerinden ortak sayılır. Gerçek istemci IP'si ve sahte forwarded başlıklarının etkisiz olması, çok kullanıcılı yayından önce kontrol edilecek.
+- Render'a özel `RenderClientAddress`, yalnızca güvenilen dahili bağlantıdan gelen tek geçerli Cloudflare istemci başlığını kullanır. Diğer istemci IP başlıkları dikkate alınmaz; bozuk/eksik başlıkta eski soket adresi korunur. `HOSTED_TRUSTED_PROXIES` diğer barındırmalar içindir; Render'da ayrıca doldurulmaz. Ayrıntılar ve canlı doğrulama durumu: [istek sınırları](Istek_Sinirlari.md).
 
 ## Hesaplar hazır olduğunda
 

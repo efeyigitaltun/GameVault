@@ -40,6 +40,8 @@ def main():
               'MAIL_TRANSPORT': 'smtp', 'RESEND_API_KEY': '', 'DATABASE_URL': '',
               'AUTH_ALLOWED_ORIGINS': origin, 'POSTGRES_HOST': 'db', 'POSTGRES_PORT': '5432'}
     if args.hosted:
+        values['RENDER'] = 'true'
+        values['HOSTED_TRUSTED_PROXIES'] = ''
         values['DATABASE_URL'] = f"postgresql://gamevault:{values['POSTGRES_PASSWORD']}@db:5432/gamevault?sslmode=disable"
     environment = {**os.environ, **values}
     env_file = ROOT / 'work' / f'.env.{project}'
@@ -98,8 +100,11 @@ volumes:
     try:
         run('config', '--quiet')
         run('up', '-d', '--wait', '--wait-timeout', '120')
-        with httpx.Client(base_url=origin, timeout=15, trust_env=False) as client:
+        with httpx.Client(base_url=origin, timeout=15, trust_env=False,
+                          headers={'CF-Connecting-IP':'8.8.8.8', 'X-Forwarded-For':'4.4.4.4'} if args.hosted else None) as client:
             ready(client)
+            if args.hosted:
+                assert client.get('/api/health').headers.get('x-gamevault-client-source') == 'render-cloudflare'
             for path in ('/', '/giris', '/profil', '/oyun/release-probe'):
                 response = client.get(path)
                 assert response.status_code == 200 and 'text/html' in response.headers['content-type']

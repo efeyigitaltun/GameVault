@@ -6,6 +6,7 @@ from starlette.datastructures import MutableHeaders
 from starlette.staticfiles import StaticFiles
 
 from app.main import create_app
+from app.render_proxy import RenderClientAddress
 
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
        "img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; "
@@ -47,11 +48,13 @@ class ReactFiles(StaticFiles):
         return response
 
 
-def create_hosted_app(directory):
+def create_hosted_app(directory, *, render_edge=False):
     directory = Path(directory)
     if not (directory / 'index.html').is_file():
         raise ValueError('Build the frontend before starting the hosted server.')
     application = create_app()
     application.add_middleware(BrowserHeaders)
+    if render_edge:
+        application.add_middleware(RenderClientAddress)
     application.mount('/', ReactFiles(directory=directory))
     return application

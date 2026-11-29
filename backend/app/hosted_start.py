@@ -44,10 +44,11 @@ def main():
         get_settings.cache_clear()
         get_settings()
         proxies = trusted_proxies(os.environ.get('HOSTED_TRUSTED_PROXIES', ''))
+        render_edge = os.environ.get('RENDER') == 'true'
         port = int(os.environ.get('PORT', '10000'))
         if not 1 <= port <= 65535:
             raise ValueError('Invalid port.')
-        application = create_hosted_app(Path(__file__).resolve().parents[2] / 'frontend-dist')
+        application = create_hosted_app(Path(__file__).resolve().parents[2] / 'frontend-dist', render_edge=render_edge)
         config = Config(str(Path(__file__).resolve().parents[1] / 'alembic.ini'))
         with get_engine().begin() as connection:
             # Serialise overlapping starts on the same PostgreSQL database.
@@ -60,7 +61,9 @@ def main():
         return 1
     # The platform terminates HTTPS; auth uses the fixed PUBLIC_APP_URL. No raw
     # access log is emitted here, including OAuth callback query parameters.
-    uvicorn.run(application, host='0.0.0.0', port=port, proxy_headers=bool(proxies), forwarded_allow_ips=proxies, access_log=False)
+    # On Render our middleware must see the original socket peer, before any
+    # forwarded-header processing. Other hosts retain their explicit proxy list.
+    uvicorn.run(application, host='0.0.0.0', port=port, proxy_headers=bool(proxies) and not render_edge, forwarded_allow_ips=proxies, access_log=False)
     return 0
 
 
