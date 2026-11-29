@@ -31,7 +31,11 @@ Neon bağlantısını nasıl aldığın: [Resmî bağlantı rehberi](https://neo
 
 ## Hesaplar hazır olduğunda
 
-Önce kodun güncel GitHub sürümü hazırlanacak. Render, bu depodaki `render.yaml` veya aynı ayarlarla oluşturulan Web Service üzerinden kurulacak. Tam hizmet adresi belli olunca `PUBLIC_APP_URL` ve `AUTH_ALLOWED_ORIGINS` aynı HTTPS origin olarak yazılacak; yol veya sonda `/` olmayacak. `.env.hosting.example` boş alanları gösterir; gerçek değerler özel `.env.hosting` içinde tutulur ve Render'ın Environment bölümüne aktarılır. Bu dosya normal yerel uygulama ayarı olan `.env` yerine otomatik okunmaz.
+Güncel kod GitHub'a gönderildi. Kullanıcı Render'da GameVault projesini oluşturdu ve Web Service'in Environment Variables bölümüne geldi. Servis Docker, Frankfurt, Free ve `deploy/Dockerfile.hosted` ile kuruluyor. Oyunlar bu alana tek tek yazılmaz; mevcut katalog ve hesaplar Neon'dadır.
+
+Toplu giriş için özel `.env.render-import` hazırlandı; VS Code'da bu dosyanın içeriği kopyalanıp Render'da **Add from .env / Import from .env** ile aktarılır. Dosya oyun verisi içermez: üretim/çerez ayarları, Neon bağlantısı, Resend deneme ayarları ve mevcut Gemini bağlantısını içerir. Google anahtarları, gerçek callback Google Cloud'a eklenince ayrıca tamamlanır. Dosya Git dışında tutulur; içeriği sohbete veya ekran görüntüsüne paylaşılmaz. [Render toplu ortam ayarı](https://render.com/docs/configure-environment-variables).
+
+Render'da `PUBLIC_APP_URL` boşsa `app.hosted_start`, platformun `RENDER_EXTERNAL_URL` değerinden doğrulanmış HTTPS `onrender.com` origin'ini otomatik alır; boş `AUTH_ALLOWED_ORIGINS` aynı origin ile doldurulur. Böylece servis adresi önceden tahmin edilmez. Açıkça verilen özel alan adı ve origin ayarları korunur; özel alan adına geçerken bunlar ayrıca güncellenir. Render dışındaki ortamlar otomatik adres almaz. `.env.hosting.example` özel ayar alanlarını gösterir; `.env.hosting` normal yerel `.env` yerine otomatik okunmaz. [Render'ın hizmet adresi değişkeni](https://render.com/docs/environment-variables).
 
 `DATABASE_URL` için Neon bağlantısı, `RESEND_API_KEY` için mevcut Resend anahtarı kullanılabilir. Anahtarlar build argümanı veya frontend ayarı yapılmaz. Mevcut `onboarding@resend.dev` göndericisiyle yalnızca kendi deneme adresine gönderim sürer. Herkese posta göndermeden önce gerçek gönderici alan adı doğrulanır ve `MAIL_TEST_RECIPIENT` kısıtı açıkça kaldırılır.
 

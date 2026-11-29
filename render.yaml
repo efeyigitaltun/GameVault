@@ -13,10 +13,6 @@ services:
         value: production
       - key: AUTH_COOKIE_SECURE
         value: "true"
-      - key: PUBLIC_APP_URL
-        sync: false
-      - key: AUTH_ALLOWED_ORIGINS
-        sync: false
       - key: DATABASE_URL
         sync: false
       - key: MAIL_TRANSPORT

@@ -1,7 +1,9 @@
 """Migrate then start a single hosted instance, without seeding or admin grants."""
 import os
+import re
 from ipaddress import ip_network
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from alembic import command
 from alembic.config import Config
@@ -11,6 +13,20 @@ import uvicorn
 from app.config import get_settings
 from app.database import get_engine
 from app.hosted_web import create_hosted_app
+
+
+def configure_hosted_origin(environment):
+    public = environment.get('PUBLIC_APP_URL', '').strip()
+    if not public and environment.get('RENDER') == 'true':
+        external = environment.get('RENDER_EXTERNAL_URL', '').strip()
+        parsed = urlsplit(external)
+        if (parsed.scheme != 'https' or not re.fullmatch(r'[a-z0-9][a-z0-9-]*\.onrender\.com', parsed.netloc)
+                or parsed.path not in ('', '/') or parsed.query or parsed.fragment):
+            raise ValueError('Render did not provide a valid HTTPS service origin.')
+        public = external.rstrip('/')
+        environment['PUBLIC_APP_URL'] = public
+    if public and not environment.get('AUTH_ALLOWED_ORIGINS', '').strip():
+        environment['AUTH_ALLOWED_ORIGINS'] = public
 
 
 def trusted_proxies(value):
@@ -24,6 +40,8 @@ def trusted_proxies(value):
 
 def main():
     try:
+        configure_hosted_origin(os.environ)
+        get_settings.cache_clear()
         get_settings()
         proxies = trusted_proxies(os.environ.get('HOSTED_TRUSTED_PROXIES', ''))
         port = int(os.environ.get('PORT', '10000'))

@@ -8,7 +8,7 @@ import pytest
 from app.config import Settings
 from app.hosted_web import create_hosted_app
 from app.mailer import send_mail
-from app.hosted_start import trusted_proxies
+from app.hosted_start import configure_hosted_origin, trusted_proxies
 
 
 def configured(**values):
@@ -118,3 +118,30 @@ def test_only_explicit_proxy_networks_are_accepted():
     for value in ('*', '0.0.0.0/0', '::/0', 'not-a-network'):
         with pytest.raises(ValueError):
             trusted_proxies(value)
+
+
+def test_render_provides_canonical_origin_without_manual_variables():
+    environment = {'RENDER': 'true', 'RENDER_EXTERNAL_URL': 'https://gamevault-ef-ab12.onrender.com/'}
+    configure_hosted_origin(environment)
+    assert environment['PUBLIC_APP_URL'] == 'https://gamevault-ef-ab12.onrender.com'
+    assert environment['AUTH_ALLOWED_ORIGINS'] == environment['PUBLIC_APP_URL']
+
+
+def test_explicit_custom_domain_and_allowed_origins_are_preserved():
+    environment = {'RENDER': 'true', 'RENDER_EXTERNAL_URL': 'https://demo.onrender.com',
+                   'PUBLIC_APP_URL': 'https://gamevault.example', 'AUTH_ALLOWED_ORIGINS': 'https://gamevault.example'}
+    configure_hosted_origin(environment)
+    assert environment['PUBLIC_APP_URL'] == 'https://gamevault.example'
+    assert environment['AUTH_ALLOWED_ORIGINS'] == 'https://gamevault.example'
+    other_host = {'RENDER_EXTERNAL_URL': 'https://demo.onrender.com'}
+    configure_hosted_origin(other_host)
+    assert 'PUBLIC_APP_URL' not in other_host
+
+
+@pytest.mark.parametrize('url', ['', 'http://demo.onrender.com', 'https://demo.onrender.com.evil.example',
+    'https://demo.onrender.com/path', 'https://demo.onrender.com?code=private', 'https://user:secret@demo.onrender.com'])
+def test_render_origin_cannot_include_paths_credentials_or_other_hosts(url):
+    environment = {'RENDER': 'true', 'RENDER_EXTERNAL_URL': url}
+    with pytest.raises(ValueError):
+        configure_hosted_origin(environment)
+    assert 'PUBLIC_APP_URL' not in environment
