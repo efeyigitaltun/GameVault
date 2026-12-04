@@ -17,3 +17,13 @@ Metinlerde mevcut kodun davranışı esas alındı: Google girişi yalnızca `op
 Google paneline yalnızca gerçekten yayımlanıp erişimi doğrulanan adresler kaydedilecek. Mevcut `campus-479407` projesi bu hazırlık sırasında External / Testing. Marka doğrulamasına başvurulmadı, Publish app uygulanmadı ve yerel callback silinmedi. Üretim ve yerel geliştirme OAuth projelerinin ayrılması sonraki ayrı adımdır; bu işlem yeni kimlik bilgileri ve yerel/yayın ayarlarının birlikte geçirilmesini gerektirir.
 
 Kaynaklar: [Google Branding gereksinimleri](https://support.google.com/cloud/answer/15549049?hl=en), [Google üretim ayarları](https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance), [Gemini veri işleme koşulları](https://ai.google.dev/gemini-api/terms).
+
+## Tamamlanan yayın ve Google bağlantıları
+
+`b927da4cfb1186f8244b6a90f2448fd1ed447b16` ana dala gönderildi ve Render'da `dep-dc9bpnc0916s738qsctg` ile yayımlandı (4 Aralık 2026 16.15 Türkiye, Deploy succeeded / Live). Önceki canlı `9ba7c38` sürümüne göre uygulama farkı yalnızca yukarıdaki sayfalar ve gezinme bağlantılarıdır; asıl klasördeki daha önce hazırlanmış geniş kod düzenlemeleri bu yayına alınmadı.
+
+Üç HTTPS sayfası bağımsız HTTP 200/içerik kontrolünden geçti; HTML metinleri JavaScript olmadan yanıtta mevcut. Gerçek tarayıcıda sayfalar arası gezinme doğrulandı. Canlı sağlık ucu PostgreSQL ile başarılı, katalog 61 oyun. Canlı 1280×720 ana menü ve yeni bağlantılar ekrana sığıyor. Mobil boyut kontrolleri yerel önizlemede yapıldı; canlı sekmede viewport değiştirme uygulanmadığı için canlı 320 px kontrolü ayrıca doğrulanmış sayılmadı. Yerel önizlemenin ortak bağımlılık bağlantısındaki font erişim uyarısı üretim derlemesini etkilemedi; canlıda Anton fontu yüklendiği gözlendi.
+
+Google Branding'deki üç alan bu gerçek adreslerle dolduruldu. **Branding changes saved!** bildirimi görüldü; Audience ekranında **Publish app** artık etkin. Uygulama hâlâ External / Testing; Production'a geçilmedi, marka doğrulaması başlatılmadı ve yeni OAuth anahtarı oluşturulmadı. Mevcut temel `openid email` girişi için test listesi istisnası sürüyor. Resmî üretim geçişinde yerel ve canlı Google projeleri ayrılmalı; mevcut Google girişini bozacak callback/anahtar değişikliği yapılmadı.
+
+Aynı sayfa ve bağlantı değişiklikleri asıl proje klasörüne de işlendi. Asıl `main`, yayımlanan kayda Git çalışma dosyaları değiştirilmeden eşitlendi; önceki 117 değiştirilmiş/takip dışı dosyanın içerikleri byte düzeyinde karşılaştırılıp korundu. Asıl klasörün frontend derlemesi de geçti. Geçici arayüz önizlemesi kapatıldı; Docker veya yerel API başlatılmadı.

@@ -4,7 +4,26 @@
 
 Uygulama ve testler hazır. Kullanıcı Google Cloud istemcisini oluşturdu ve bilgileri yerel `.env` dosyasına kaydetti. API yeniden başlatıldı; yerel yapılandırmada Google girişi etkin. Kullanıcı Google adımını denedi ve başarılı olduğunu bildirdi. Mevcut e-posta/şifre girişi çalışmaya devam eder.
 
+## 4 Aralık 2026 Google yayın durumu kontrolü
+
+Aynı gün sonraki güncelleme: [Hakkında](https://gamevault-e.me/hakkinda.html), [gizlilik](https://gamevault-e.me/gizlilik.html) ve [kullanım koşulları](https://gamevault-e.me/kullanim-kosullari.html) sayfaları `b927da4` sürümüyle yayımlandı ve HTTP 200 ile doğrulandı. Google Branding'deki ilgili üç adres kaydedildi (**Branding changes saved!**). Audience'daki **Publish app** artık etkin. Uygulama External / Testing olarak korundu; Production veya marka doğrulaması tamamlandı iddiası yok. Aşağıdaki boş alan gözlemleri, bu düzeltmeden önceki ilk kontrolü anlatır. [Yayın ve kapsam kaydı](Google_Public_Sayfalar.md).
+
+Mevcut `campus-479407` projesinde Google Auth Platform paneli salt okunur incelendi:
+
+- **Audience:** External, yayın durumu **Testing**. Test kullanıcı listesi boş; panel 0 kullanıcı gösteriyor. **Publish app** devre dışı ve Branding yapılandırmasının tamamlanmasını istiyor.
+- **Branding:** uygulama adı GameVault, destek/iletişim adresi mevcut; `gamevault-e.me` ve eski Render alanı yetkili listede. Ana sayfa, gizlilik politikası ve kullanım koşulları URL alanları boş; logo yüklenmemiş. Bu kontrolde hiçbir alan değiştirilmedi.
+- **Data Access:** hassas, kısıtlı ve hassas olmayan izin listelerinin tümü boş. Panelde izin listelerinin boş olması, uygulamanın giriş isteğinde izin istemediği anlamına gelmez.
+- Canlıdaki `9ba7c38` Git sürümünün Google başlangıç kodu `scope=openid email` istiyor; yerel mevcut kod da aynı izinleri kullanıyor. Gmail, Drive veya takvim erişimi istenmiyor.
+
+Google'ın temel kimlik izinleri için Testing istisnası nedeniyle `openid email` girişinde kullanıcıların test listesine eklenmesi gerekmiyor. Dolayısıyla Testing durumundan tek başına “diğer kullanıcılar giriş yapamaz” sonucu çıkarılmamalı. Bu, uygulamanın Production veya marka doğrulaması tamamlandı demek değildir. Gerçek farklı Google hesabıyla bu kontrolde yeni bir giriş yapılmadı.
+
+Sonraki hazırlık: eksik herkese açık uygulama/gizlilik sayfalarını oluşturup gerçek adreslerini Branding'e girmek, panelin gerekli gördüğü yapılandırmayı tamamlamak ve ardından yayın geçişini ayrıca ele almak. Üretim istemcisindeki yerel test callback'inin ayrılması da Google'ın üretim rehberine göre planlanmalı; mevcut çalışan yerel giriş bu kontrolde değiştirilmedi. Yeni anahtar oluşturulmadı, izin eklenmedi ve Publish app uygulanmadı.
+
+Kaynaklar: [Google hedef kitle ve temel giriş istisnası](https://support.google.com/cloud/answer/15549945?hl=en), [OAuth yayın durumları](https://developers.google.com/identity/protocols/oauth2/production-readiness/overview), [üretim istemcisi kuralları](https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance).
+
 ## Kullanıcı açısından
+
+4 Aralık 2026 özel alan adı geçişi: `campus-479407` projesindeki mevcut `GameVault Local` istemcisine `https://gamevault-e.me` origin'i ve `https://gamevault-e.me/api/auth/google/callback` dönüşü eklendi; önceki adresler korundu. Render'ın iki adres ayarı mevcut sürüme uygulandı. Yeni site Google hesap seçimine doğru callback ile ulaşıyor. Kullanıcı 4 Aralık 2026 tarihinde yeni alan adındaki gerçek Google girişini tamamladığını bildirdi; uygulamaya dönüş doğrulandı. Ayrıntılar: [alan adı geçişi](Alan_Adi_ve_Eposta.md).
 
 - Giriş ve kayıt ekranlarında **Google ile devam et** bulunur. Mobilde de görünür.
 - İlk Google girişinde hesap oluşturulur ve oturum açılır. E-posta/şifreyle normal kayıt ise eskisi gibi ayrıca giriş gerektirir.

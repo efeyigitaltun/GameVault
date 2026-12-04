@@ -1,12 +1,27 @@
 # Canlı deneme yayını
 
-**Adres:** https://gamevault-ef.onrender.com
+**Güncel adres:** https://gamevault-e.me
+
+Eski Render adresi çalışmaya devam eder. Aşağıdaki 29 Kasım kayıtları tarihsel ilk yayın kontrolleridir.
 
 **Kontrol tarihi:** 29 Kasım 2026
 
 **Kod:** `268f802` (ilk canlı kontrolün esas aldığı son gönderilen sürüm)
 
 Kullanıcı Render'da GameVault projesini ve Docker web servisini oluşturdu, özel ortam ayarlarını içe aktardı ve dağıtımın başarılı olduğunu bildirdi. Canlı adres bağımsız HTTP ve oturumsuz tarayıcı kontrolleriyle doğrulandı. React ve FastAPI aynı HTTPS adresini, veriler ise Neon PostgreSQL 18'i kullanıyor.
+
+## 4 Aralık 2026 alan adı ve e-posta geçişi
+
+Son uygulama yayını **`b927da4`**: üç herkese açık bilgilendirme sayfası ve ana ekran/giriş/kayıt bağlantıları eklendi. Render `dep-dc9bpnc0916s738qsctg` başarılı / Live; canlı sayfalar ve PostgreSQL sağlık kontrolü HTTP 200. Google Branding adresleri kaydedildi, Publish app etkinleşti; Google uygulaması Testing olarak kaldı. [Ayrıntılar](Google_Public_Sayfalar.md).
+
+- `gamevault-e.me` ve `www` için DNS/HTTPS doğrulandı; www ana adrese yönleniyor. Katalogda 61 oyun var.
+- Render uygulama adresi ve mevcut Google istemcisinin dönüşü yeni alana geçirildi; kullanıcı gerçek Google girişini tamamladı.
+- `bildirim.gamevault-e.me` Resend üzerinde Verified / Ready. Üç gönderim DNS kaydı Namecheap'in iki yetkili sunucusunda doğrulandı.
+- Canlı gönderici `noreply@bildirim.gamevault-e.me`. Mevcut `9ba7c38` sürümünde son başarılı gönderici dağıtımı `dep-dc9ap149v7es739pj0qg`.
+- Kullanıcı yeni göndericiden gelen e-postayla şifre yenilemeyi ve yeniden girişi başarıyla tamamladığını bildirdi. Son sağlık kontrolü HTTP 200 / PostgreSQL başarılı.
+- Kullanıcının açık onayı sonrasında tek deneme alıcısı kısıtı kaldırıldı. Dağıtım `dep-dc9bdp6c6qcc738enb30` mevcut `9ba7c38` sürümüyle başarılı / Live. Kaydedilmiş boş `MAIL_TEST_RECIPIENT` panelden doğrulandı. Normal hesap e-postaları tüm alıcılara açık. Kullanıcı sonraki yeni kayıt/e-posta doğrulama denemesini tamamladı; paylaştığı ekran görüntüsünde “E-POSTA ADRESİ DOĞRULANDI” sonucu görüldü. Otomatik e-posta gönderilmedi.
+
+Ayrıntılar: [alan adı ve e-posta geçişi](Alan_Adi_ve_Eposta.md).
 
 ## Geçen canlı kontroller
 
@@ -27,8 +42,8 @@ Otomatik salt okunur kontrol sonuçları ve görüntüler özel `work/` klasör�
 
 1. Render adres çözümlemesi ve sahte başlık koruması canlıda doğrulandı. İki ayrı gerçek internet ağından fiziksel deneme ayrıca yapılabilir; farklı istemcilerin ayrı sayılması yerel testlerde geçti. Başka altyapı/CDN veya doğrudan özel ağ çağrısı eklenirse güven sınırı yeniden değerlendirilir.
 2. Şifreli yedek ve indirilen GitHub artifact'inden kurtarma denemesi tamamlandı. Günlük 03:17 Türkiye saati/30 gün saklama etkin; ilk zamanlanmış işin ve sonraki işlerin sonucu düzenli izlenmeli. Public depoda 60 günlük hareketsizlik zamanlamayı kapatabilir. [Otomatik şifreli yedek](Otomatik_Sifreli_Yedekleme.md).
-3. Gerçek alan adı ve Resend gönderici DNS doğrulaması bekliyor. Canlı e-posta denemesi tamamlandı fakat gönderim hâlâ yalnızca özel deneme adresine açık; bütün kullanıcılara gönderim açılmadı.
-4. Google uygulamasının testing/test users veya yayın durumu panelden ayrıca doğrulanmalı. Mevcut başka bir hesaba Profil'den açık Google bağlama ve yeni hesap e-posta doğrulama akışları canlıda ayrıca denenmedi; temel Google ve e-posta/şifre girişleri tamamlandı.
+3. Alan adı ve Resend doğrulaması 4 Aralık’ta tamamlandı; yeni göndericiden teslim ve şifre yenileme kullanıcı tarafından doğrulandı. Kullanıcının açık onayıyla tek deneme alıcısı kısıtı kaldırıldı. Kısıt kaldırıldıktan sonra yeni kayıt ve e-posta doğrulama denemesi de kullanıcı tarafından tamamlandı; başarılı doğrulama ekranı paylaşıldı.
+4. Google paneli 4 Aralık’ta kontrol edildi: **External / Testing**, test listesi boş; İlk kontroldeki Branding eksikleri daha sonra yayımlanan üç sayfanın adresleriyle tamamlandı; **Publish app** artık etkin, henüz uygulanmadı. Kod yalnızca `openid email` istediğinden Google’ın temel giriş istisnası uygulanır; test listesi zorunluluğu çıkarılmamalı. Ana sayfa/gizlilik/koşul adresleri artık kaydedildi. Ayrıntılar [Google kontrol kaydında](Google_Giris.md). Mevcut başka bir hesaba Profil'den açık Google bağlama akışı canlıda ayrıca denenmedi; yeni hesap e-posta doğrulaması, temel Google ve e-posta/şifre girişleri tamamlandı.
 
 ## Google'ı canlıda açma sırası
 
@@ -43,7 +58,7 @@ Kullanıcı Google Cloud'a canlı adresleri ekleyip kaydettiğini bildirdi. Ard�
 
 Canlı giriş başlangıcı bir kez oturumsuz çağrılarak doğrulandı: istemci kimliği özel dosyayla eşleşiyor, callback tam olarak canlı HTTPS adresini kullanıyor, yetkilendirme kodu + PKCE S256 + state/nonce mevcut. Geçici akış çerezi Secure, HttpOnly ve SameSite=Lax; yanıt `no-store`. Tam Google yönlendirme URL'si, state/nonce, çerez değeri ve anahtarlar yazdırılmadı. Bu kontrol yalnızca süresi dolacak anonim bir başlangıç kaydı oluşturdu; Google hesabına giriş yapılmadı ve kullanıcı hesabı oluşturulmadı. Sağlayıcının izin ekranından dönerek gerçek hesapla giriş, daha sonra kullanıcı tarafından doğrulandı.
 
-Kullanıcı gerçek Google hesabını seçerek canlı girişin başarılı olduğunu doğruladı. Mevcut başka bir hesaba Google bağlama akışı Profil üzerinden ayrıca denenebilir. Google uygulamasının testing/test users veya yayın durumu henüz panelden doğrulanmadı. Yeni site adresi değişirse Google callback ve açıkça ayarlanmış origin değerleri birlikte güncellenir. [Google OAuth web istemcisi rehberi](https://developers.google.com/identity/protocols/oauth2/web-server#creatingcred).
+Kullanıcı gerçek Google hesabını seçerek canlı girişin başarılı olduğunu doğruladı. Mevcut başka bir hesaba Google bağlama akışı Profil üzerinden ayrıca denenebilir. Google paneli 4 Aralık’ta doğrulandı: External / Testing; Branding bağlantıları tamamlandı ve Publish app etkin; Production’a henüz geçilmedi. Temel `openid email` girişindeki test listesi istisnası [Google kontrol kaydında](Google_Giris.md) açıklandı. Yeni site adresi değişirse Google callback ve açıkça ayarlanmış origin değerleri birlikte güncellenir. [Google OAuth web istemcisi rehberi](https://developers.google.com/identity/protocols/oauth2/web-server#creatingcred).
 
 ## Tamamlanan kullanıcı denemesi: canlı e-posta
 
