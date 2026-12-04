@@ -1,0 +1,18 @@
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  color: var(--color-cyan);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.links a:hover { color: var(--color-white); }
+.links a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }

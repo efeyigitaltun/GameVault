@@ -4,6 +4,7 @@ import { useAuth } from '../auth/AuthContext';
 import { ActionLink } from '../components/Action';
 import { RequestState } from '../components/RequestState';
 import { UserAvatar } from '../components/UserAvatar';
+import { PublicLinks } from '../components/PublicLinks';
 import styles from './HomePage.module.css';
 
 const sections = [
@@ -65,7 +66,10 @@ export function HomePage() {
         <p className={styles.eyebrow}>{locked ? 'GİRİŞ GEREKLİ' : 'SEÇİLİ BÖLÜM'}</p><h2>{current.title}</h2><p>{locked ? 'Bu bölümü kullanmak için önce giriş yapmalısın.' : current.description}</p>
         {locked && <Link to={`/giris?sonraki=${encodeURIComponent(current.path)}`}>GİRİŞ YAP →</Link>}
       </section>
-      <p className={styles.keyboard}><span><kbd>↑</kbd><kbd>↓</kbd> Seç</span><span><kbd>Enter ↵</kbd> Onayla</span></p>
+      <div className={styles.footerAside}>
+        <p className={styles.keyboard}><span><kbd>↑</kbd><kbd>↓</kbd> Seç</span><span><kbd>Enter ↵</kbd> Onayla</span></p>
+        <PublicLinks />
+      </div>
     </footer>
   </main>;
 }

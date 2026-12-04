@@ -6,6 +6,7 @@ import { ApiError } from '../api/client';
 import { Action } from '../components/Action';
 import { Modal } from '../components/Modal';
 import { GoogleFeedback, GoogleSignIn } from '../components/GoogleSignIn';
+import { PublicLinks } from '../components/PublicLinks';
 import styles from './AuthPage.module.css';
 
 export function safeNext(value: string | null) {
@@ -79,6 +80,7 @@ export function AuthPage({ register = false }: { register?: boolean }) {
           {!register && <><Link className={styles.guest} to="/kesfet">Konuk olarak devam et</Link><p className={styles.guestHelp}>Konuk olarak oyunları keşfedebilirsin.<br />Kütüphane ve oyuncu karakteri için giriş yap.</p></>}
         </form>
         <div className={styles.switchMobile}>{switchLink}</div>
+        <div className={styles.publicLinks}><PublicLinks /></div>
       </section>
     </div>
     <p className={styles.slogan}>KEŞFET. OYNA. KENDİNİ TANI.</p>
