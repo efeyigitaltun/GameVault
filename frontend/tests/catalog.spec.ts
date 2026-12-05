@@ -117,7 +117,7 @@ test('screens have no horizontal overflow, broken assets or runtime errors', asy
     if (path === '/kesfet') await expect(catalogue(page)).toHaveCount(4);
     await expect(page.locator('h1')).toBeVisible();
     await expect.poll(() => page.evaluate(() => [...document.images].filter((image) => image.getBoundingClientRect().width > 0).every((image) => image.complete && image.naturalWidth > 0))).toBe(true);
-    const geometry = await page.evaluate(() => ({ viewport: window.innerWidth, width: document.documentElement.scrollWidth }));
+    const geometry = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, width: document.documentElement.scrollWidth }));
     expect(geometry.width).toBeLessThanOrEqual(geometry.viewport);
     if (path === '/kesfet' || path === '/oyun/echoes-of-eden') {
       await page.screenshot({ path: `test-results/visual/${testInfo.project.name}-${path.includes('/oyun/') ? 'detail' : 'discover'}.png`, fullPage: true });
