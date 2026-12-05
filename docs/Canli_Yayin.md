@@ -2,6 +2,12 @@
 
 **Güncel adres:** https://gamevault-e.me
 
+## 5 Aralık 2026 güncel durum
+
+- Canlı uygulama sürümü **`18fd9b1`**. Render dağıtımı `dep-dca04ht9el5s73fpqav0` başarılı / Live. 320 piksel ekranda dikey kaydırma çubuğu nedeniyle oluşan yatay taşma düzeltildi; keşfet, oyun detayı ve kişisel/yönetici sayfalarında canlı ölçümle doğrulandı. [Mobil kontrol kaydı](Mobil_Canli_Kontrol.md).
+- Google girişi ayrı **GameVault Production** projesiyle In production durumunda. Kullanıcı yeni istemciyle giriş yaptı; mevcut Awake0 hesabına dönüş doğrulandı. Yerel yayın ayar kopyaları eşitlendi ve eski geliştirme istemcisinden canlı site adresleri çıkarıldı. [Google geçiş kaydı](Google_Uretim_Gecisi.md).
+- Normal e-posta/şifre girişi, oyun verileri ve kullanıcı yetkileri bu mobil düzeltmede değiştirilmedi. Tam backend/tarayıcı test paketi bu turda yeniden çalıştırılmadı; kontrol sınırları mobil kayıtta belirtilir.
+
 Eski Render adresi çalışmaya devam eder. Aşağıdaki 29 Kasım kayıtları tarihsel ilk yayın kontrolleridir.
 
 **Kontrol tarihi:** 29 Kasım 2026
