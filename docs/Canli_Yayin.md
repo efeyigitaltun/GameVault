@@ -4,9 +4,10 @@
 
 ## 5 Aralık 2026 güncel durum
 
-- Canlı uygulama sürümü **`18fd9b1`**. Render dağıtımı `dep-dca04ht9el5s73fpqav0` başarılı / Live. 320 piksel ekranda dikey kaydırma çubuğu nedeniyle oluşan yatay taşma düzeltildi; keşfet, oyun detayı ve kişisel/yönetici sayfalarında canlı ölçümle doğrulandı. [Mobil kontrol kaydı](Mobil_Canli_Kontrol.md).
+- Canlı uygulama sürümü **`a36b2ad`**. Render dağıtımı **`dep-dca5cg0jo6nc73a8jk6g`**, 5 Aralık 2026 saat 21:21:52 Türkiye saati başlangıcıyla 55,9 saniyede başarılı / Live oldu. Kod düzeni değişiklikleri ve ana menüde ilk tıklamanın boşa düşmesine yol açan yerleşim düzeltmesi yayımlandı. Kullanıcının açık onayıyla ana dal ve asıl proje klasörü bu sürüme eşitlendi. [Kod düzeni ve kontroller](Kod_Duzeni_ve_Son_Kontroller.md).
+- Önceki **`18fd9b1`** sürümündeki 320 piksel yatay taşma düzeltmesi bu sürümde de bulunuyor. [Mobil kontrol kaydı](Mobil_Canli_Kontrol.md).
 - Google girişi ayrı **GameVault Production** projesiyle In production durumunda. Kullanıcı yeni istemciyle giriş yaptı; mevcut Awake0 hesabına dönüş doğrulandı. Yerel yayın ayar kopyaları eşitlendi ve eski geliştirme istemcisinden canlı site adresleri çıkarıldı. [Google geçiş kaydı](Google_Uretim_Gecisi.md).
-- Normal e-posta/şifre girişi, oyun verileri ve kullanıcı yetkileri bu mobil düzeltmede değiştirilmedi. Tam backend/tarayıcı test paketi bu turda yeniden çalıştırılmadı; kontrol sınırları mobil kayıtta belirtilir.
+- Yayın öncesinde **240 Python testi ve 79 tarayıcı testi geçti; 7 test ekran matrisi koşulları nedeniyle planlı olarak atlandı**. Derleme ve biçim kontrolleri başarılı; lint hatası yok, mevcut 5 uyarı sürüyor. Canlı tablette Profil'e tek tıklamayla geçiş, mevcut Awake0 hesabı/3 puanı, GTA VI haftanın keşfi ve oyun detayı, yönetici ekranı doğrulandı. Yeni kayıt, e-posta gönderimi veya Gemini çağrısı yapılmadı. Fiziksel telefon ve farklı tarayıcı denemeleri ayrıca yapılabilir.
 
 Eski Render adresi çalışmaya devam eder. Aşağıdaki 29 Kasım kayıtları tarihsel ilk yayın kontrolleridir.
 
