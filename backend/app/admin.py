@@ -1,4 +1,5 @@
 """Catalog management. Authorization is checked on every server request."""
+
 from typing import Annotated, Literal
 from hashlib import sha256
 
@@ -24,7 +25,8 @@ ARTWORK = {}
 for key in ('vault', 'echoes', 'neon', 'ashen', 'signal'):
     card = f'/assets/{key}-card.svg'
     ARTWORK[key] = {
-        'card': card, 'card_mobile': card if key == 'vault' else f'/assets/{key}-mobile-card.svg',
+        'card': card,
+        'card_mobile': card if key == 'vault' else f'/assets/{key}-mobile-card.svg',
         'detail': '/assets/echoes-detail.svg' if key == 'echoes' else card,
         'detail_mobile': '/assets/echoes-mobile-detail.svg' if key == 'echoes' else card,
         'feature': '/assets/echoes-feature.svg' if key == 'echoes' else card,
@@ -35,7 +37,9 @@ Cover = Literal['vault', 'echoes', 'neon', 'ashen', 'signal', 'upload']
 
 def require_admin(session: Annotated[AuthSession, Depends(require_account)]):
     if session.user.role != 'admin':
-        raise HTTPException(403, 'Bu alan yalnızca yöneticilere açık.', headers={'Cache-Control': 'no-store'})
+        raise HTTPException(
+            403, 'Bu alan yalnızca yöneticilere açık.', headers={'Cache-Control': 'no-store'}
+        )
     return session
 
 
@@ -72,7 +76,11 @@ class GameInput(ApiModel):
         result, seen = [], set()
         for value in values:
             value = value.strip()
-            if not value or len(value) > 64 or any(ord(char) < 32 or ord(char) == 127 for char in value):
+            if (
+                not value
+                or len(value) > 64
+                or any(ord(char) < 32 or ord(char) == 127 for char in value)
+            ):
                 raise ValueError('Her değer 1–64 karakter ve tek satır olmalı.')
             if value.casefold() not in seen:
                 result.append(value)
@@ -113,13 +121,34 @@ class ArchiveInput(ApiModel):
 
 
 def admin_data(game):
-    return {**{name: getattr(game, name) for name in (
-        'slug', 'title', 'theme', 'description', 'about', 'languages', 'mode', 'popularity',
-        'is_featured', 'feature_text', 'is_archived', 'is_demo')},
-        'cover': 'upload' if game.cover_version else next((key for key, art in ARTWORK.items() if art['card'] == game.artwork['card']), 'vault'),
+    return {
+        **{
+            name: getattr(game, name)
+            for name in (
+                'slug',
+                'title',
+                'theme',
+                'description',
+                'about',
+                'languages',
+                'mode',
+                'popularity',
+                'is_featured',
+                'feature_text',
+                'is_archived',
+                'is_demo',
+            )
+        },
+        'cover': 'upload'
+        if game.cover_version
+        else next(
+            (key for key, art in ARTWORK.items() if art['card'] == game.artwork['card']), 'vault'
+        ),
         'cover_url': cover_url(game, admin=True),
-        'genres': [item.name for item in game.genres], 'platforms': [item.name for item in game.platforms],
-        'tags': [item.name for item in game.tags]}
+        'genres': [item.name for item in game.genres],
+        'platforms': [item.name for item in game.platforms],
+        'tags': [item.name for item in game.tags],
+    }
 
 
 def catalog_lock(db):
@@ -143,7 +172,16 @@ def apply_game(db, game, data, photo=None):
         # Flush removal of the previous selection before setting the new one (unique index).
         db.execute(update(Game).where(Game.is_featured.is_(True)).values(is_featured=False))
         db.flush()
-    for name in ('title', 'theme', 'description', 'about', 'languages', 'mode', 'popularity', 'is_featured'):
+    for name in (
+        'title',
+        'theme',
+        'description',
+        'about',
+        'languages',
+        'mode',
+        'popularity',
+        'is_featured',
+    ):
         setattr(game, name, getattr(data, name))
     game.feature_text = data.feature_text or None
     if data.cover == 'upload':
@@ -160,11 +198,15 @@ def apply_game(db, game, data, photo=None):
 
 
 @router.get('/games', response_model=AdminList)
-def list_games(db: Database, _admin: Admin, response: Response,
-               q: Annotated[str, Query(max_length=100)] = '',
-               status: Literal['all', 'active', 'archived'] = 'all',
-               limit: Annotated[int, Query(ge=1, le=100)] = 20,
-               offset: Annotated[int, Query(ge=0)] = 0):
+def list_games(
+    db: Database,
+    _admin: Admin,
+    response: Response,
+    q: Annotated[str, Query(max_length=100)] = '',
+    status: Literal['all', 'active', 'archived'] = 'all',
+    limit: Annotated[int, Query(ge=1, le=100)] = 20,
+    offset: Annotated[int, Query(ge=0)] = 0,
+):
     response.headers['Cache-Control'] = 'no-store'
     conditions = []
     if query := search_key(q.strip()):
@@ -172,8 +214,19 @@ def list_games(db: Database, _admin: Admin, response: Response,
     if status != 'all':
         conditions.append(Game.is_archived.is_(status == 'archived'))
     total = db.scalar(select(func.count()).select_from(Game).where(*conditions))
-    games = db.scalars(select(Game).where(*conditions).order_by(Game.search_title, Game.slug).limit(limit).offset(offset)).all()
-    return {'items': [admin_data(game) for game in games], 'total': total, 'limit': limit, 'offset': offset}
+    games = db.scalars(
+        select(Game)
+        .where(*conditions)
+        .order_by(Game.search_title, Game.slug)
+        .limit(limit)
+        .offset(offset)
+    ).all()
+    return {
+        'items': [admin_data(game) for game in games],
+        'total': total,
+        'limit': limit,
+        'offset': offset,
+    }
 
 
 @router.post('/games', response_model=AdminGame, status_code=201)
@@ -220,7 +273,9 @@ async def uploaded_input(request: Request):
     raw = bytearray()
     async for chunk in request.stream():
         if len(raw) + len(chunk) > MAX_UPLOAD_BYTES + 69632:
-            raise HTTPException(413, 'Görsel ve oyun bilgileri çok büyük. Görsel en fazla 5 MB olabilir.')
+            raise HTTPException(
+                413, 'Görsel ve oyun bilgileri çok büyük. Görsel en fazla 5 MB olabilir.'
+            )
         raw.extend(chunk)
 
     async def receive():
@@ -231,14 +286,21 @@ async def uploaded_input(request: Request):
         if len(form.multi_items()) != 2 or set(form) != {'game', 'cover'}:
             raise HTTPException(422, 'Bir oyun bilgisi ve bir kapak görseli gönder.')
         metadata, file = form['game'], form['cover']
-        if not isinstance(metadata, str) or not isinstance(file, UploadFile) or len(metadata.encode('utf-8')) > 65536:
+        if (
+            not isinstance(metadata, str)
+            or not isinstance(file, UploadFile)
+            or len(metadata.encode('utf-8')) > 65536
+        ):
             raise HTTPException(422, 'Oyun bilgilerini ve kapak dosyasını kontrol et.')
         if file.content_type not in ('image/jpeg', 'image/png', 'image/webp'):
             raise HTTPException(415, 'JPG, PNG veya WebP dosyası seç.')
         try:
             data = GameInput.model_validate_json(metadata)
         except ValidationError:
-            raise HTTPException(422, 'Oyun bilgilerini kontrol et. Zorunlu alanları ve uzunluk sınırlarını gözden geçir.') from None
+            raise HTTPException(
+                422,
+                'Oyun bilgilerini kontrol et. Zorunlu alanları ve uzunluk sınırlarını gözden geçir.',
+            ) from None
         if data.cover != 'upload':
             raise HTTPException(422, 'Yüklediğin görsel için özel kapak seçili olmalı.')
         photo = await file.read(MAX_UPLOAD_BYTES + 1)
@@ -253,7 +315,9 @@ async def create_with_cover(request: Request, db: Database, _admin: Writer, resp
 
 
 @router.put('/games/{slug}/with-cover', response_model=AdminGame)
-async def edit_with_cover(slug: str, request: Request, db: Database, _admin: Writer, response: Response):
+async def edit_with_cover(
+    slug: str, request: Request, db: Database, _admin: Writer, response: Response
+):
     response.headers['Cache-Control'] = 'no-store'
     data, photo = await uploaded_input(request)
     return await run_in_threadpool(save_edited_game, slug, data, db, photo)

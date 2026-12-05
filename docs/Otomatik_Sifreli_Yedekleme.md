@@ -1,5 +1,13 @@
 # Otomatik şifreli Neon yedeği
 
+## 5 Aralık 2026 son kontrol
+
+Son beş zamanlanmış çalışma (Türkiye saatiyle 30 Kasım, 1 Aralık ve 3–5 Aralık) **success / completed** olarak GitHub API'sinden doğrulandı. En son [47495167721 numaralı çalışma](https://github.com/efeyigitaltun/GameVault/actions/runs/47495167721), 5 Aralık Türkiye saatiyle 10:39'da başladı ve 10:40'ta tamamlandı. Yedek alma, ayrı veritabanına geri açma kontrolü, şifreleme ve yalnız şifreli dosyaları yükleme adımları başarılı.
+
+`encrypted-neon-47495167721-1` arşivi gerçekten oluşmuş; boyutu 1.826.435 bayt ve süresi dolmamış. Saklama bitişi 4 Ocak 2027. Bu son arşiv ayrıca indirilip yerel anahtarla yeniden açılmadı; yerel anahtarla indirme/kurtarma denemesi aşağıdaki ilk arşivde yapılmıştı. Zamanlama hedef saati ile gerçek başlama saati aynı olmayabilir; son başarılı yedek zamanı esas alınır.
+
+## İlk kurulum kaydı — 29 Kasım 2026
+
 29 Kasım 2026. GitHub Actions görevi etkin; kullanıcı iki repository secret ekledi ve ilk bulut işini başlattı. **İlk GitHub çalışması ve indirilen yedeğin yerel kurtarma kontrolü başarılı.** Gerçek Neon yedeği, ayrı PostgreSQL'de geri açma, şifreleme ve artifact yükleme adımları geçti. Kullanıcının indirdiği ZIP'in bütünlüğü, yalnız şifreli dosyalar içermesi, gerçek yerel anahtarla açılması ve ayrı yerel test veritabanına geri yüklenmesi ayrıca doğrulandı. İlk zamanlanmış gece çalışması henüz gözlenmedi; ilk başarılı iş elle başlatıldı.
 
 ## Çalışma düzeni

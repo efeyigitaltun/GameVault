@@ -1,4 +1,5 @@
 """Read-only Neon connection probe. Never print credentials or raw exceptions."""
+
 from pathlib import Path
 import sys
 
@@ -17,9 +18,14 @@ def main():
         return 1
     try:
         url = make_url(raw)
-        if (url.drivername not in ('postgres', 'postgresql', 'postgresql+psycopg')
-                or not url.host or not url.host.endswith('.neon.tech')
-                or not url.username or not url.password or not url.database):
+        if (
+            url.drivername not in ('postgres', 'postgresql', 'postgresql+psycopg')
+            or not url.host
+            or not url.host.endswith('.neon.tech')
+            or not url.username
+            or not url.password
+            or not url.database
+        ):
             print('The saved value is not a complete Neon PostgreSQL connection URL.')
             return 1
         if '-pooler.' in url.host:
@@ -31,14 +37,22 @@ def main():
         # Test the stronger certificate/hostname verification in memory. Do not
         # change the saved URL or apply application migrations.
         secure = url.set(drivername='postgresql').update_query_dict({'sslmode': 'verify-full'})
-        with psycopg.connect(secure.render_as_string(hide_password=False), connect_timeout=12, sslrootcert=certifi.where(),
-                             options='-c default_transaction_read_only=on -c statement_timeout=10000') as connection:
+        with psycopg.connect(
+            secure.render_as_string(hide_password=False),
+            connect_timeout=12,
+            sslrootcert=certifi.where(),
+            options='-c default_transaction_read_only=on -c statement_timeout=10000',
+        ) as connection:
             with connection.cursor() as cursor:
-                cursor.execute("SELECT current_setting('server_version_num'), current_setting('transaction_read_only')")
+                cursor.execute(
+                    "SELECT current_setting('server_version_num'), current_setting('transaction_read_only')"
+                )
                 version, read_only = cursor.fetchone()
                 if read_only != 'on' or not connection.pgconn.ssl_in_use:
                     raise ValueError('Unexpected connection mode.')
-                cursor.execute("SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE'")
+                cursor.execute(
+                    "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE'"
+                )
                 tables = cursor.fetchone()[0]
                 cursor.execute("SELECT to_regclass('public.alembic_version') IS NOT NULL")
                 has_migrations = cursor.fetchone()[0]
@@ -50,15 +64,21 @@ def main():
         return 0
     except Exception as error:
         detail = str(error).lower()
-        categories = [('root certificate file', 'TLS root certificate store is not configured'),
-                      ('certificate verify failed', 'TLS certificate verification failed'),
-                      ('could not translate host name', 'DNS lookup failed'),
-                      ('password authentication failed', 'Database credentials were rejected'),
-                      ('connection timeout', 'Connection timed out'),
-                      ('timeout expired', 'Connection timed out'),
-                      ('channel binding', 'Channel binding could not be confirmed')]
-        reason = next((safe for needle, safe in categories if needle in detail), 'Connection did not complete')
-        print(f'Neon connection check failed ({type(error).__name__}): {reason}. Private details omitted.')
+        categories = [
+            ('root certificate file', 'TLS root certificate store is not configured'),
+            ('certificate verify failed', 'TLS certificate verification failed'),
+            ('could not translate host name', 'DNS lookup failed'),
+            ('password authentication failed', 'Database credentials were rejected'),
+            ('connection timeout', 'Connection timed out'),
+            ('timeout expired', 'Connection timed out'),
+            ('channel binding', 'Channel binding could not be confirmed'),
+        ]
+        reason = next(
+            (safe for needle, safe in categories if needle in detail), 'Connection did not complete'
+        )
+        print(
+            f'Neon connection check failed ({type(error).__name__}): {reason}. Private details omitted.'
+        )
         return 1
 
 

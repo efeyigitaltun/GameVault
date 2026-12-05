@@ -2,6 +2,10 @@
 
 31 Ekim 2026 · Planlama aşaması
 
+## 5 Aralık 2026 güncel durum
+
+Ana ürün özellikleri ve canlı yayın tamamlandı: hesaplar/Google girişi, e-posta doğrulama/şifre yenileme, kütüphane, inceleme, avatar, gizlilik, oyuncu karakteri/Gemini, yönetici paneli ve kapak yükleme çalışıyor. Canlı adres https://gamevault-e.me. Google Production ayrımı ve mobil taşma düzeltmesi doğrulandı; otomatik şifreli yedeklerin son beş zamanlanmış işi başarılı. Aşağıdaki eski tarihli plan ilk geliştirme sırasını korur; güncel sonuçlar [canlı yayın kaydındadır](../docs/Canli_Yayin.md).
+
 ## 3 Kasım 2026 durum güncellemesi
 
 Çalışan yerel sürümde Keşfet/oyun detayı, kayıt/oturum, kütüphane, puan/inceleme, profil/avatarlı fotoğraf, paylaşım gizliliği, oyuncu karakteri ve isteğe bağlı Gemini yorumu tamamlandı. Yönetici panelinde oyun ekleme/düzenleme, hazır kapak seçimi, haftanın keşfi ve geçmişi koruyan arşivleme var. İlk yönetici hesabı açık atamayla etkinleştirilir; normal üyeler katalog yönetemez.

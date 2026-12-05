@@ -1,4 +1,5 @@
 """Stage Resend test credentials and activate only SMTP fields after a connection check."""
+
 import argparse
 import os
 from pathlib import Path
@@ -14,9 +15,11 @@ def prepare(root: Path = ROOT):
     destination = root / '.env.resend'
     if not destination.exists():
         with destination.open('x', encoding='utf-8') as output:
-            output.write('# Resend local test only. Never paste this file into chat.\n'
-                         '# Email: the same address as your Resend account.\n'
-                         'RESEND_TEST_EMAIL=\nRESEND_API_KEY=\n')
+            output.write(
+                '# Resend local test only. Never paste this file into chat.\n'
+                '# Email: the same address as your Resend account.\n'
+                'RESEND_TEST_EMAIL=\nRESEND_API_KEY=\n'
+            )
     return destination
 
 
@@ -30,10 +33,19 @@ def activate(root: Path = ROOT):
     current = get_settings()
     if current.app_env != 'development':
         raise ValueError('Resend test setup is only for local development.')
-    updates = {'MAIL_HOST': 'smtp.resend.com', 'MAIL_PORT': '587', 'MAIL_SECURITY': 'starttls',
-               'MAIL_FROM': 'onboarding@resend.dev', 'MAIL_USERNAME': 'resend',
-               'MAIL_PASSWORD': key, 'MAIL_TEST_RECIPIENT': email}
-    candidate = Settings(_env_file=None, **{**current.model_dump(), **{name.lower(): value for name, value in updates.items()}})
+    updates = {
+        'MAIL_HOST': 'smtp.resend.com',
+        'MAIL_PORT': '587',
+        'MAIL_SECURITY': 'starttls',
+        'MAIL_FROM': 'onboarding@resend.dev',
+        'MAIL_USERNAME': 'resend',
+        'MAIL_PASSWORD': key,
+        'MAIL_TEST_RECIPIENT': email,
+    }
+    candidate = Settings(
+        _env_file=None,
+        **{**current.model_dump(), **{name.lower(): value for name, value in updates.items()}},
+    )
     destination = root / '.env'
     original = destination.read_bytes()
     # AUTH + NOOP validate connectivity only: no MAIL FROM, RCPT TO or DATA command.
@@ -57,7 +69,9 @@ def activate(root: Path = ROOT):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Resend deneme ayarlarını gizli değerleri göstermeden hazırla veya etkinleştir.')
+    parser = argparse.ArgumentParser(
+        description='Resend deneme ayarlarını gizli değerleri göstermeden hazırla veya etkinleştir.'
+    )
     parser.add_argument('action', choices=['prepare', 'activate'])
     args = parser.parse_args()
     try:
@@ -70,7 +84,9 @@ def main():
             print('E-posta gönderilmedi; sadece bağlantı ve giriş kontrol edildi.')
     except (ValueError, OSError) as error:
         # SMTP/TLS exceptions inherit OSError. Never print their response bodies or submitted values.
-        print(f'İşlem tamamlanamadı ({type(error).__name__}). Yerel dosya alanlarını ve Resend bağlantısını kontrol et.')
+        print(
+            f'İşlem tamamlanamadı ({type(error).__name__}). Yerel dosya alanlarını ve Resend bağlantısını kontrol et.'
+        )
         return 1
     return 0
 

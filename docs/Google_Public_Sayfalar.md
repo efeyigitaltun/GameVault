@@ -1,5 +1,7 @@
 # Google uygulama bilgileri için herkese açık sayfalar
 
+5 Aralık güncellemesi: Ayrı Production istemcisi ve gerçek giriş tamamlandı; [güncel Google geçiş kaydını](Google_Uretim_Gecisi.md) kullan. Aşağıdaki notlar bu sayfaların ilk hazırlık aşamasını anlatır.
+
 4 Aralık 2026. Ana oyun menüsü korunarak üç bilgilendirme sayfası hazırlandı:
 
 | Google alanı | Hazırlanan adres |

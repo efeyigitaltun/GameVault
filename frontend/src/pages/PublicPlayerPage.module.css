@@ -1,19 +1,108 @@
-.page { display: grid; gap: 24px; }
-.page h1 { font-size: clamp(28px, 4vw, 48px); font-weight: 900; font-style: italic; }
-.page > h2 { font-size: 24px; font-style: italic; }
-.panel { display: grid; gap: 20px; max-width: 760px; min-width: 0; padding: 28px; border: 1px solid var(--color-border-strong); border-radius: 8px; background: var(--surface-card); box-shadow: var(--shadow-raised); }
-.panel h2 { font-size: 26px; font-style: italic; overflow-wrap: anywhere; }
-.panel h3 { font-size: 15px; color: var(--color-cyan); }
-.page p { line-height: 1.6; color: var(--color-cyan); }
-.identity { display: flex; align-items: center; gap: 20px; min-width: 0; }
-.identity > div { min-width: 0; }
-.bio { white-space: pre-wrap; overflow-wrap: anywhere; }
-.search { min-height: 48px; max-width: 520px; width: 100%; padding: 12px 16px; border: 1px solid var(--color-border-strong); border-radius: 4px; background: var(--color-deep); color: var(--color-white); font: inherit; }
-.search::placeholder { color: var(--color-muted); }
-.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-.game { min-width: 0; padding-bottom: 16px; border: 1px solid var(--color-border-strong); border-radius: 8px; background: var(--surface-card); box-shadow: var(--shadow-card); overflow: hidden; }
-.game > p { margin: 12px 16px 0; font-size: 13px; font-weight: 700; }
-.pagination { display: flex; gap: 16px; align-items: center; justify-content: center; }
-.pagination button { min-height: 44px; padding: 10px; border: 1px solid var(--color-border); background: var(--color-panel); }
-@media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 599px) { .grid { grid-template-columns: 1fr; } .panel { padding: 20px; } }
+.page {
+  display: grid;
+  gap: 24px;
+}
+.page h1 {
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 900;
+  font-style: italic;
+}
+.page > h2 {
+  font-size: 24px;
+  font-style: italic;
+}
+.panel {
+  display: grid;
+  gap: 20px;
+  max-width: 760px;
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-raised);
+}
+.panel h2 {
+  font-size: 26px;
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+.panel h3 {
+  font-size: 15px;
+  color: var(--color-cyan);
+}
+.page p {
+  line-height: 1.6;
+  color: var(--color-cyan);
+}
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+.identity > div {
+  min-width: 0;
+}
+.bio {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.search {
+  min-height: 48px;
+  max-width: 520px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 4px;
+  background: var(--color-deep);
+  color: var(--color-white);
+  font: inherit;
+}
+.search::placeholder {
+  color: var(--color-muted);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.game {
+  min-width: 0;
+  padding-bottom: 16px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.game > p {
+  margin: 12px 16px 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+.pagination {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+}
+.pagination button {
+  min-height: 44px;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-panel);
+}
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 599px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .panel {
+    padding: 20px;
+  }
+}

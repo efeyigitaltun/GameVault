@@ -47,11 +47,11 @@ Otomatik salt okunur kontrol sonuçları ve görüntüler özel `work/` klasör�
 ## Henüz tamamlanmayanlar
 
 1. Render adres çözümlemesi ve sahte başlık koruması canlıda doğrulandı. İki ayrı gerçek internet ağından fiziksel deneme ayrıca yapılabilir; farklı istemcilerin ayrı sayılması yerel testlerde geçti. Başka altyapı/CDN veya doğrudan özel ağ çağrısı eklenirse güven sınırı yeniden değerlendirilir.
-2. Şifreli yedek ve indirilen GitHub artifact'inden kurtarma denemesi tamamlandı. Günlük 03:17 Türkiye saati/30 gün saklama etkin; ilk zamanlanmış işin ve sonraki işlerin sonucu düzenli izlenmeli. Public depoda 60 günlük hareketsizlik zamanlamayı kapatabilir. [Otomatik şifreli yedek](Otomatik_Sifreli_Yedekleme.md).
+2. Şifreli yedek ve indirilen GitHub artifact'inden kurtarma denemesi tamamlandı. Günlük 03:17 Türkiye saati/30 gün saklama etkin; son beş zamanlanmış iş 5 Aralık kontrolünde başarılı olarak doğrulandı; sonraki işlerin sonucu düzenli izlenmeli. Public depoda 60 günlük hareketsizlik zamanlamayı kapatabilir. [Otomatik şifreli yedek](Otomatik_Sifreli_Yedekleme.md).
 3. Alan adı ve Resend doğrulaması 4 Aralık’ta tamamlandı; yeni göndericiden teslim ve şifre yenileme kullanıcı tarafından doğrulandı. Kullanıcının açık onayıyla tek deneme alıcısı kısıtı kaldırıldı. Kısıt kaldırıldıktan sonra yeni kayıt ve e-posta doğrulama denemesi de kullanıcı tarafından tamamlandı; başarılı doğrulama ekranı paylaşıldı.
-4. Google paneli 4 Aralık’ta kontrol edildi: **External / Testing**, test listesi boş; İlk kontroldeki Branding eksikleri daha sonra yayımlanan üç sayfanın adresleriyle tamamlandı; **Publish app** artık etkin, henüz uygulanmadı. Kod yalnızca `openid email` istediğinden Google’ın temel giriş istisnası uygulanır; test listesi zorunluluğu çıkarılmamalı. Ana sayfa/gizlilik/koşul adresleri artık kaydedildi. Ayrıntılar [Google kontrol kaydında](Google_Giris.md). Mevcut başka bir hesaba Profil'den açık Google bağlama akışı canlıda ayrıca denenmedi; yeni hesap e-posta doğrulaması, temel Google ve e-posta/şifre girişleri tamamlandı.
+4. Google Production geçişi 5 Aralık’ta tamamlandı; ayrı canlı istemci, gerçek giriş ve yerel/yayın ayar kopyaları doğrulandı. Eski geliştirme istemcisinden canlı adresler temizlendi. Mevcut e-posta/şifre hesabına Profil’den açık Google bağlama akışının canlı denemesi ayrıca yapılabilir. [Güncel Google kaydı](Google_Uretim_Gecisi.md).
 
-## Google'ı canlıda açma sırası
+## İlk Google canlı kurulumu — tarihsel kayıt
 
 Google Cloud'da mevcut GameVault **Web application** OAuth istemcisi kullanılacak. Mevcut yerel adresler korunarak aşağıdakiler eklenecek:
 
@@ -72,6 +72,6 @@ Kullanıcı gerçek Google hesabını seçerek canlı girişin başarılı oldu�
 
 ## Çalışma düzeni
 
-Yerel uygulama ayrı yerel veritabanını kullanmaya devam eder; Neon ile otomatik eşitlenmez. Dolu Neon'a ilk aktarım aracı tekrar çalıştırılmaz. Kaynak kod değişiklikleri GitHub üzerinden yayımlanır. `render.yaml` otomatik dağıtımı kapalı tanımlar; bu servis elle oluşturulduğundan paneldeki gerçek Auto-Deploy tercihi henüz doğrulanmadı. Sonraki push öncesi otomatik dağıtım durumu dikkate alınmalı.
+Yerel uygulama ayrı yerel veritabanını kullanmaya devam eder; Neon ile otomatik eşitlenmez. Dolu Neon'a ilk aktarım aracı tekrar çalıştırılmaz. Kaynak kod değişiklikleri GitHub üzerinden yayımlanır. `render.yaml` otomatik dağıtımı kapalı tanımlar. Render panelinde de Auto-Deploy kapalı olarak doğrulandı; test edilen belirli commit seçilerek elle dağıtım yapılıyor. Belge güncellemeleri yeni uygulama dağıtımı gerektirmez.
 
 Bu belge ilk canlı kontrol anını gösterir; başarılı HTTP yanıtı bütün oturum ve harici sağlayıcı akışlarının tamamlandığı anlamına gelmez.

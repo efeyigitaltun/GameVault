@@ -1,4 +1,5 @@
 """On-demand Gemini interpretation. Credentials and account identities never enter the prompt."""
+
 from datetime import datetime
 from hashlib import sha256
 import json
@@ -21,7 +22,7 @@ from app.schemas import ApiModel
 
 PROMPT_VERSION = '2'
 MAX_INPUT_BYTES = 200_000
-SYSTEM_PROMPT = '''Sen GameVault oyun tercihi yorumlayıcısısın. Türkçe, samimi ve kısa yaz.
+SYSTEM_PROMPT = """Sen GameVault oyun tercihi yorumlayıcısısın. Türkçe, samimi ve kısa yaz.
 Doğrudan kişiye 'sen/senin' diye hitap et; 'oyuncu/kullanıcı/o' diye üçüncü şahısla anlatma.
 Sadece sağlanan JSON içindeki oyun bilgileri ve kullanıcının TÜM 1–5 yıldız puanlarını karşılaştır.
 4–5 yüksek, 3 nötr, 1–2 düşük puandır. Düşük puandan o oyunun her özelliğinden nefret ettiği sonucunu çıkarma.
@@ -35,7 +36,7 @@ Bir oyunun bütün özelliklerinin puanın nedeni olduğunu varsayma; 'olabilir'
 Ortak özellik iddiasında bütün dayanak oyunların ilgili tür/tema/etiketi gerçekten taşıdığını kontrol et.
 2–4 kısa cümlelik summary ve 1–4 observation üret. Veri belirgin bir eğilim göstermiyorsa bunu dürüstçe söyle.
 Her observation yalnızca verilen oyunların game_slugs değerlerini dayanak göstermeli; en az 1, en fazla 8 oyun.
-Yalnızca istenen JSON yapısını döndür. Yüzde, kesin kişilik tipi, HTML veya Markdown üretme.'''
+Yalnızca istenen JSON yapısını döndür. Yüzde, kesin kişilik tipi, HTML veya Markdown üretme."""
 
 
 class ObservationInput(BaseModel):
@@ -86,14 +87,30 @@ class GenerateInput(ApiModel):
 
 
 def input_data(db, user_id):
-    rows = db.execute(select(Game, Review.rating, LibraryEntry.status)
+    rows = db.execute(
+        select(Game, Review.rating, LibraryEntry.status)
         .join(Review, Review.game_id == Game.id)
-        .outerjoin(LibraryEntry, (LibraryEntry.game_id == Game.id) & (LibraryEntry.user_id == user_id))
-        .where(Review.user_id == user_id).order_by(Game.slug)).all()
-    return {'rating_scale': {'minimum': 1, 'maximum': 5}, 'games': [
-        {'slug': game.slug, 'title': game.title, 'rating': rating, 'library_status': status,
-         'genres': sorted(genre.name for genre in game.genres), 'theme': game.theme,
-         'tags': sorted(tag.name for tag in game.tags)} for game, rating, status in rows]}
+        .outerjoin(
+            LibraryEntry, (LibraryEntry.game_id == Game.id) & (LibraryEntry.user_id == user_id)
+        )
+        .where(Review.user_id == user_id)
+        .order_by(Game.slug)
+    ).all()
+    return {
+        'rating_scale': {'minimum': 1, 'maximum': 5},
+        'games': [
+            {
+                'slug': game.slug,
+                'title': game.title,
+                'rating': rating,
+                'library_status': status,
+                'genres': sorted(genre.name for genre in game.genres),
+                'theme': game.theme,
+                'tags': sorted(tag.name for tag in game.tags),
+            }
+            for game, rating, status in rows
+        ],
+    }
 
 
 def encoded_input(payload):
@@ -107,8 +124,12 @@ def input_hash(payload, model):
 def saved_view(saved, fingerprint):
     if saved is None:
         return None
-    return AiSaved(model=saved.model, generated_at=saved.generated_at, stale=saved.input_hash != fingerprint,
-                   report=AiReport.model_validate(saved.report))
+    return AiSaved(
+        model=saved.model,
+        generated_at=saved.generated_at,
+        stale=saved.input_hash != fingerprint,
+        report=AiReport.model_validate(saved.report),
+    )
 
 
 def gemini_client():
@@ -121,25 +142,41 @@ def interpret(payload, settings) -> AiReport:
     body = {
         'systemInstruction': {'parts': [{'text': SYSTEM_PROMPT}]},
         'contents': [{'role': 'user', 'parts': [{'text': encoded_input(payload)}]}],
-        'generationConfig': {'maxOutputTokens': 4096,
-            'responseMimeType': 'application/json', 'responseJsonSchema': GeminiReport.model_json_schema()},
+        'generationConfig': {
+            'maxOutputTokens': 4096,
+            'responseMimeType': 'application/json',
+            'responseJsonSchema': GeminiReport.model_json_schema(),
+        },
     }
     try:
         # Header authentication keeps the secret out of URLs and server access logs.
         with gemini_client() as client:
-            response = client.post(f'https://generativelanguage.googleapis.com/v1beta/models/{settings.gemini_model}:generateContent',
-                headers={'x-goog-api-key': settings.gemini_api_key.get_secret_value()}, json=body)
+            response = client.post(
+                f'https://generativelanguage.googleapis.com/v1beta/models/{settings.gemini_model}:generateContent',
+                headers={'x-goog-api-key': settings.gemini_api_key.get_secret_value()},
+                json=body,
+            )
         if response.status_code == 429:
-            raise HTTPException(429, 'Gemini kotasına ulaşıldı. Biraz sonra tekrar dene.', headers={'Retry-After': '60'})
+            raise HTTPException(
+                429,
+                'Gemini kotasına ulaşıldı. Biraz sonra tekrar dene.',
+                headers={'Retry-After': '60'},
+            )
         if response.status_code in (400, 401, 403, 404):
-            raise HTTPException(503, 'Gemini anahtarı, model erişimi veya proje ayarları kontrol edilmeli.')
+            raise HTTPException(
+                503, 'Gemini anahtarı, model erişimi veya proje ayarları kontrol edilmeli.'
+            )
         if response.status_code != 200:
             raise HTTPException(502, 'Gemini şu an yanıt veremiyor. Mevcut yorumun korunuyor.')
         data = response.json()
         candidate = data['candidates'][0]
         if candidate.get('finishReason') != 'STOP':
             raise ValueError('Incomplete or blocked result')
-        raw = ''.join(part.get('text', '') for part in candidate['content']['parts'] if not part.get('thought'))
+        raw = ''.join(
+            part.get('text', '')
+            for part in candidate['content']['parts']
+            if not part.get('thought')
+        )
         report = GeminiReport.model_validate_json(raw)
         games = {game['slug']: game for game in payload['games']}
         observations = []
@@ -147,8 +184,18 @@ def interpret(payload, settings) -> AiReport:
             slugs = list(dict.fromkeys(item.game_slugs))
             if any(slug not in games for slug in slugs):
                 raise ValueError('Unknown game evidence')
-            observations.append(AiObservation(title=item.title, description=item.description,
-                evidence=[Evidence(slug=slug, title=games[slug]['title'], rating=games[slug]['rating']) for slug in slugs]))
+            observations.append(
+                AiObservation(
+                    title=item.title,
+                    description=item.description,
+                    evidence=[
+                        Evidence(
+                            slug=slug, title=games[slug]['title'], rating=games[slug]['rating']
+                        )
+                        for slug in slugs
+                    ],
+                )
+            )
         return AiReport(title=report.title, summary=report.summary, observations=observations)
     except httpx.TimeoutException:
         raise HTTPException(504, 'Gemini yanıtı gecikti. Biraz sonra tekrar dene.') from None
@@ -158,7 +205,9 @@ def interpret(payload, settings) -> AiReport:
         raise HTTPException(502, 'Gemini yanıtı doğrulanamadı. Mevcut yorumun korunuyor.') from None
 
 
-router = APIRouter(prefix='/api/me/character/ai', tags=['Gemini preferences'], dependencies=[Depends(no_cache)])
+router = APIRouter(
+    prefix='/api/me/character/ai', tags=['Gemini preferences'], dependencies=[Depends(no_cache)]
+)
 
 
 @router.get('', response_model=AiState)
@@ -166,11 +215,14 @@ def ai_state(db: Database, owner: Owner):
     settings = get_settings()
     payload = input_data(db, owner.user_id)
     fingerprint = input_hash(payload, settings.gemini_model)
-    return AiState(configured=bool(settings.gemini_api_key.get_secret_value().strip()),
+    return AiState(
+        configured=bool(settings.gemini_api_key.get_secret_value().strip()),
         eligible=len(payload['games']) >= MINIMUM_RATINGS,
         input_too_large=len(encoded_input(payload).encode('utf-8')) > MAX_INPUT_BYTES,
-        input_hash=fingerprint, payload=payload,
-        result=saved_view(db.get(CharacterAiResult, owner.user_id), fingerprint))
+        input_hash=fingerprint,
+        payload=payload,
+        result=saved_view(db.get(CharacterAiResult, owner.user_id), fingerprint),
+    )
 
 
 @router.post('', response_model=AiSaved)
@@ -183,7 +235,9 @@ def generate_ai(data: GenerateInput, db: Database, owner: Writer):
     if len(payload['games']) < MINIMUM_RATINGS:
         raise HTTPException(409, 'Gemini yorumu için en az 3 farklı oyuna puan ver.')
     if len(encoded_input(payload).encode('utf-8')) > MAX_INPUT_BYTES:
-        raise HTTPException(413, 'Oyun verilerin tek yorum sınırını aşıyor; hiçbir oyun gönderilmedi.')
+        raise HTTPException(
+            413, 'Oyun verilerin tek yorum sınırını aşıyor; hiçbir oyun gönderilmedi.'
+        )
     saved = db.get(CharacterAiResult, owner.user_id)
     if saved and saved.input_hash == fingerprint:
         return saved_view(saved, fingerprint)
@@ -201,11 +255,23 @@ def generate_ai(data: GenerateInput, db: Database, owner: Writer):
     if saved and saved.input_hash == fingerprint:
         return saved_view(saved, fingerprint)
     report = interpret(payload, settings)
-    statement = insert(CharacterAiResult).values(user_id=owner.user_id, input_hash=fingerprint,
-        model=settings.gemini_model, report=report.model_dump(mode='json'))
-    db.execute(statement.on_conflict_do_update(index_elements=[CharacterAiResult.user_id],
-        set_={'input_hash': fingerprint, 'model': settings.gemini_model,
-              'report': report.model_dump(mode='json'), 'generated_at': func.now()}))
+    statement = insert(CharacterAiResult).values(
+        user_id=owner.user_id,
+        input_hash=fingerprint,
+        model=settings.gemini_model,
+        report=report.model_dump(mode='json'),
+    )
+    db.execute(
+        statement.on_conflict_do_update(
+            index_elements=[CharacterAiResult.user_id],
+            set_={
+                'input_hash': fingerprint,
+                'model': settings.gemini_model,
+                'report': report.model_dump(mode='json'),
+                'generated_at': func.now(),
+            },
+        )
+    )
     db.commit()
     # If ratings changed while Gemini was answering, the saved result is clearly marked stale.
     current = input_hash(input_data(db, owner.user_id), settings.gemini_model)

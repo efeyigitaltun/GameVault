@@ -28,35 +28,78 @@ export interface Game extends GameSummary {
   languages: string[];
   mode: string;
   tags: string[];
-  reviews: { id: number; author: string; rating: number; text: string; isSpoiler: boolean; updatedAt: string }[];
+  reviews: {
+    id: number;
+    author: string;
+    rating: number;
+    text: string;
+    isSpoiler: boolean;
+    updatedAt: string;
+  }[];
   previewReviews: { author: string; rating: number; text: string }[];
   reviewCount: number;
   featureText: string | null;
 }
 
 export type LibraryStatus = 'want_to_play' | 'playing' | 'completed' | 'paused' | 'dropped';
-export interface OwnReview { rating: number; text: string; isSpoiler: boolean }
-export interface PersonalGame { status: LibraryStatus | null; review: OwnReview | null }
-export interface LibraryItem { game: GameSummary; status: LibraryStatus; myRating: number | null }
-export interface LibraryList { items: LibraryItem[]; total: number; counts: Record<LibraryStatus, number>; limit: number; offset: number }
-export interface PersonalStats { libraryCount: number; completedCount: number; ratingCount: number; reviewCount: number }
+export interface OwnReview {
+  rating: number;
+  text: string;
+  isSpoiler: boolean;
+}
+export interface PersonalGame {
+  status: LibraryStatus | null;
+  review: OwnReview | null;
+}
+export interface LibraryItem {
+  game: GameSummary;
+  status: LibraryStatus;
+  myRating: number | null;
+}
+export interface LibraryList {
+  items: LibraryItem[];
+  total: number;
+  counts: Record<LibraryStatus, number>;
+  limit: number;
+  offset: number;
+}
+export interface PersonalStats {
+  libraryCount: number;
+  completedCount: number;
+  ratingCount: number;
+  reviewCount: number;
+}
 export interface AiCharacterSaved {
   model: string;
   generatedAt: string;
   stale: boolean;
-  report: { title: string; summary: string; observations: {
-    title: string; description: string; evidence: { slug: string; title: string; rating: number }[];
-  }[] };
+  report: {
+    title: string;
+    summary: string;
+    observations: {
+      title: string;
+      description: string;
+      evidence: { slug: string; title: string; rating: number }[];
+    }[];
+  };
 }
 export interface AiCharacterState {
   configured: boolean;
   eligible: boolean;
   inputTooLarge: boolean;
   inputHash: string;
-  payload: { rating_scale: { minimum: number; maximum: number }; games: {
-    slug: string; title: string; rating: number; library_status: LibraryStatus | null;
-    genres: string[]; theme: string; tags: string[];
-  }[] };
+  payload: {
+    rating_scale: { minimum: number; maximum: number };
+    games: {
+      slug: string;
+      title: string;
+      rating: number;
+      library_status: LibraryStatus | null;
+      genres: string[];
+      theme: string;
+      tags: string[];
+    }[];
+  };
   result: AiCharacterSaved | null;
 }
 export interface CharacterResult {
@@ -76,7 +119,11 @@ export interface CharacterResult {
   }[];
 }
 export const statusLabels: Record<LibraryStatus, string> = {
-  want_to_play: 'Oynamak istiyorum', playing: 'Oynuyorum', completed: 'Bitirdim', paused: 'Ara verdim', dropped: 'Bıraktım',
+  want_to_play: 'Oynamak istiyorum',
+  playing: 'Oynuyorum',
+  completed: 'Bitirdim',
+  paused: 'Ara verdim',
+  dropped: 'Bıraktım',
 };
 
 export interface GameList {

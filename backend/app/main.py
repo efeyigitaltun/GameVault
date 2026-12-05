@@ -31,7 +31,7 @@ logger = logging.getLogger(__name__)
 
 
 def create_app() -> FastAPI:
-    application = FastAPI(title="GameVault API", version="0.1.0")
+    application = FastAPI(title='GameVault API', version='0.1.0')
     application.add_middleware(GoogleCallbackPrivacy)
     application.include_router(auth_router)
     application.include_router(personal_router)
@@ -48,47 +48,60 @@ def create_app() -> FastAPI:
     @application.exception_handler(RequestValidationError)
     async def invalid_request(_request, error):
         # Validation responses must never echo submitted passwords or tokens.
-        return JSONResponse(status_code=422, content={"detail": [
-            {"loc": list(item["loc"]), "msg": item["msg"], "type": item["type"]}
-            for item in error.errors()
-        ]})
+        return JSONResponse(
+            status_code=422,
+            content={
+                'detail': [
+                    {'loc': list(item['loc']), 'msg': item['msg'], 'type': item['type']}
+                    for item in error.errors()
+                ]
+            },
+        )
 
     @application.exception_handler(SQLAlchemyError)
     async def database_error(_request, error):
-        logger.error("Database operation failed (%s)", type(error).__name__)
+        logger.error('Database operation failed (%s)', type(error).__name__)
         return JSONResponse(
             status_code=503,
-            content={"detail": "İşlem şu an tamamlanamıyor. Biraz sonra tekrar dene."},
-            headers={"Retry-After": "5"},
+            content={'detail': 'İşlem şu an tamamlanamıyor. Biraz sonra tekrar dene.'},
+            headers={'Retry-After': '5'},
         )
 
-    @application.get("/api/health", tags=["Health"])
+    @application.get('/api/health', tags=['Health'])
     def health(session: DatabaseSession):
-        session.execute(text("SELECT 1"))
-        return {"status": "ok", "database": "postgresql"}
+        session.execute(text('SELECT 1'))
+        return {'status': 'ok', 'database': 'postgresql'}
 
-    @application.get("/api/catalog/options", response_model=CatalogOptions, tags=["Catalog"])
+    @application.get('/api/catalog/options', response_model=CatalogOptions, tags=['Catalog'])
     def options(session: DatabaseSession):
         genres = session.scalars(
-            select(Genre).join(game_genres).join(Game)
-            .where(Game.is_archived.is_(False)).distinct().order_by(Genre.id)
+            select(Genre)
+            .join(game_genres)
+            .join(Game)
+            .where(Game.is_archived.is_(False))
+            .distinct()
+            .order_by(Genre.id)
         ).all()
         platforms = session.scalars(
-            select(Platform).join(game_platforms).join(Game)
-            .where(Game.is_archived.is_(False)).distinct().order_by(Platform.id)
+            select(Platform)
+            .join(game_platforms)
+            .join(Game)
+            .where(Game.is_archived.is_(False))
+            .distinct()
+            .order_by(Platform.id)
         ).all()
         return {
-            "genres": [genre.name for genre in genres],
-            "platforms": [platform.name for platform in platforms],
+            'genres': [genre.name for genre in genres],
+            'platforms': [platform.name for platform in platforms],
         }
 
-    @application.get("/api/games", response_model=GameList, tags=["Catalog"])
+    @application.get('/api/games', response_model=GameList, tags=['Catalog'])
     def list_games(
         session: DatabaseSession,
-        q: Annotated[str, Query(max_length=100)] = "",
-        genre: Annotated[str, Query(max_length=64)] = "",
-        platform: Annotated[str, Query(max_length=64)] = "",
-        sort: Literal["popular", "rating", "name"] = "popular",
+        q: Annotated[str, Query(max_length=100)] = '',
+        genre: Annotated[str, Query(max_length=64)] = '',
+        platform: Annotated[str, Query(max_length=64)] = '',
+        sort: Literal['popular', 'rating', 'name'] = 'popular',
         limit: Annotated[int, Query(ge=1, le=100)] = 24,
         offset: Annotated[int, Query(ge=0)] = 0,
     ):
@@ -99,28 +112,63 @@ def create_app() -> FastAPI:
             conditions.append(Game.genres.any(Genre.name == genre))
         if platform:
             conditions.append(Game.platforms.any(Platform.name == platform))
-        ordering = {"popular": Game.popularity.desc(), "rating": func.coalesce(rating_totals.c.average, Game.rating).desc(), "name": Game.search_title.asc()}[sort]
+        ordering = {
+            'popular': Game.popularity.desc(),
+            'rating': func.coalesce(rating_totals.c.average, Game.rating).desc(),
+            'name': Game.search_title.asc(),
+        }[sort]
         total = session.scalar(select(func.count()).select_from(Game).where(*conditions))
-        rows = session.scalars(select(Game).outerjoin(rating_totals, rating_totals.c.game_id == Game.id).where(*conditions).order_by(ordering, Game.slug).limit(limit).offset(offset)).all()
+        rows = session.scalars(
+            select(Game)
+            .outerjoin(rating_totals, rating_totals.c.game_id == Game.id)
+            .where(*conditions)
+            .order_by(ordering, Game.slug)
+            .limit(limit)
+            .offset(offset)
+        ).all()
         metrics = rating_stats(session, [game.id for game in rows])
-        return {"items": [game_data(game, session, metrics=metrics.get(game.id, (0, 0, 0))) for game in rows], "total": total, "limit": limit, "offset": offset}
+        return {
+            'items': [
+                game_data(game, session, metrics=metrics.get(game.id, (0, 0, 0))) for game in rows
+            ],
+            'total': total,
+            'limit': limit,
+            'offset': offset,
+        }
 
-    @application.get("/api/games/featured", response_model=GameDetail | None, tags=["Catalog"])
+    @application.get('/api/games/featured', response_model=GameDetail | None, tags=['Catalog'])
     def featured(session: DatabaseSession):
-        game = session.scalar(select(Game).where(Game.is_featured.is_(True), Game.is_archived.is_(False)))
+        game = session.scalar(
+            select(Game).where(Game.is_featured.is_(True), Game.is_archived.is_(False))
+        )
         return game_data(game, session, detailed=True) if game else None
 
-    @application.get("/api/games/{slug}", response_model=GameDetail, tags=["Catalog"])
-    def game_detail(slug: str, response: Response, session: DatabaseSession, owner: Annotated[AuthSession | None, Depends(current_session)]):
+    @application.get('/api/games/{slug}', response_model=GameDetail, tags=['Catalog'])
+    def game_detail(
+        slug: str,
+        response: Response,
+        session: DatabaseSession,
+        owner: Annotated[AuthSession | None, Depends(current_session)],
+    ):
         response.headers['Cache-Control'] = 'no-store'
         game = session.scalar(select(Game).where(Game.slug == slug))
         if game is None:
-            raise HTTPException(status_code=404, detail="Oyun bulunamadı.")
+            raise HTTPException(status_code=404, detail='Oyun bulunamadı.')
         if game.is_archived:
-            owned = owner and (session.scalar(select(LibraryEntry.id).where(LibraryEntry.game_id == game.id, LibraryEntry.user_id == owner.user_id))
-                               or session.scalar(select(Review.id).where(Review.game_id == game.id, Review.user_id == owner.user_id)))
+            owned = owner and (
+                session.scalar(
+                    select(LibraryEntry.id).where(
+                        LibraryEntry.game_id == game.id, LibraryEntry.user_id == owner.user_id
+                    )
+                )
+                or session.scalar(
+                    select(Review.id).where(
+                        Review.game_id == game.id, Review.user_id == owner.user_id
+                    )
+                )
+            )
             if not owned:
-                raise HTTPException(status_code=404, detail="Oyun bulunamadı.")
+                raise HTTPException(status_code=404, detail='Oyun bulunamadı.')
         return game_data(game, session, detailed=True)
 
     return application

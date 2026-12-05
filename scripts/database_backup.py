@@ -3,6 +3,7 @@
 Never restores over the source database and never passes a database password in arguments.
 Runs on Windows or Linux with Python 3.11+ and Docker Compose.
 """
+
 import argparse
 from datetime import datetime, timezone
 import os
@@ -25,11 +26,18 @@ def compose_command(compose_file, env_file, project=None):
 
 
 def pg(base, script, *args, stdin=None, stdout=subprocess.PIPE):
-    result = subprocess.run([*base, 'exec', '-T', 'db', 'sh', '-c', script, 'backup-tool', *args],
-                            cwd=ROOT, stdin=stdin, stdout=stdout, stderr=subprocess.PIPE)
+    result = subprocess.run(
+        [*base, 'exec', '-T', 'db', 'sh', '-c', script, 'backup-tool', *args],
+        cwd=ROOT,
+        stdin=stdin,
+        stdout=stdout,
+        stderr=subprocess.PIPE,
+    )
     if result.returncode:
         # Provider/container output may contain connection details; do not print it.
-        raise RuntimeError('PostgreSQL backup/check command failed. Check the db service and configuration.')
+        raise RuntimeError(
+            'PostgreSQL backup/check command failed. Check the db service and configuration.'
+        )
     return result.stdout
 
 
@@ -41,11 +49,23 @@ def restore_check(base, archive):
         created = True
         # A schema-filtered dump includes CREATE SCHEMA public. Only remove the
         # empty default schema in the new database that this invocation owns.
-        pg(base, 'exec psql -U "$POSTGRES_USER" -d "$1" -v ON_ERROR_STOP=1 -c "DROP SCHEMA public"', database)
+        pg(
+            base,
+            'exec psql -U "$POSTGRES_USER" -d "$1" -v ON_ERROR_STOP=1 -c "DROP SCHEMA public"',
+            database,
+        )
         with archive.open('rb') as source:
-            pg(base, 'exec pg_restore -U "$POSTGRES_USER" --exit-on-error --no-owner --no-privileges -d "$1"',
-               database, stdin=source)
-        head = pg(base, 'exec psql -U "$POSTGRES_USER" -d "$1" -At -c "SELECT version_num FROM public.alembic_version"', database)
+            pg(
+                base,
+                'exec pg_restore -U "$POSTGRES_USER" --exit-on-error --no-owner --no-privileges -d "$1"',
+                database,
+                stdin=source,
+            )
+        head = pg(
+            base,
+            'exec psql -U "$POSTGRES_USER" -d "$1" -At -c "SELECT version_num FROM public.alembic_version"',
+            database,
+        )
         if not re.fullmatch(rb'[a-zA-Z0-9_]{1,64}\s*', head):
             raise RuntimeError('Restored migration version could not be verified.')
     finally:
@@ -66,7 +86,11 @@ def backup(compose_file, env_file, project=None, *, verify_restore=False, direct
     pending = Path(filename)
     try:
         with os.fdopen(descriptor, 'wb') as output:
-            pg(base, 'exec pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" --schema=public -Fc', stdout=output)
+            pg(
+                base,
+                'exec pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" --schema=public -Fc',
+                stdout=output,
+            )
         with pending.open('rb') as source:
             pg(base, 'exec pg_restore --list', stdin=source)
         # Keep a valid backup even if the optional restore check subsequently fails.
@@ -79,20 +103,28 @@ def backup(compose_file, env_file, project=None, *, verify_restore=False, direct
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Veritabanını yedekle; isteğe bağlı yeni geçici veritabanına geri yükleyip kontrol et.')
+    parser = argparse.ArgumentParser(
+        description='Veritabanını yedekle; isteğe bağlı yeni geçici veritabanına geri yükleyip kontrol et.'
+    )
     parser.add_argument('--compose-file', type=Path, default=ROOT / 'compose.yaml')
     parser.add_argument('--env-file', type=Path, default=ROOT / '.env')
     parser.add_argument('--project')
     parser.add_argument('--verify-restore', action='store_true')
     args = parser.parse_args()
     try:
-        archive = backup(args.compose_file, args.env_file, args.project, verify_restore=args.verify_restore)
+        archive = backup(
+            args.compose_file, args.env_file, args.project, verify_restore=args.verify_restore
+        )
     except (OSError, ValueError, RuntimeError):
-        print('Yedekleme veya geri yükleme kontrolü tamamlanamadı. Kaynak veritabanının üzerine yazılmadı; work/backups klasörünü kontrol et.')
+        print(
+            'Yedekleme veya geri yükleme kontrolü tamamlanamadı. Kaynak veritabanının üzerine yazılmadı; work/backups klasörünü kontrol et.'
+        )
         return 1
     print(f'Özel yedek hazır: work/backups/{archive.name} ({archive.stat().st_size} bayt).')
     if args.verify_restore:
-        print('Yeni geçici veritabanına geri yükleme ve migration kontrolü geçti; geçici veritabanı kaldırıldı.')
+        print(
+            'Yeni geçici veritabanına geri yükleme ve migration kontrolü geçti; geçici veritabanı kaldırıldı.'
+        )
     return 0
 
 

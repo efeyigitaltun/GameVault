@@ -1,4 +1,5 @@
 """Standard age (X25519) file encryption. Recovery identity stays local."""
+
 import argparse
 from datetime import datetime, timezone
 import hashlib
@@ -11,8 +12,12 @@ import pyrage
 from pyrage import x25519
 
 ROOT = Path(__file__).resolve().parents[1]
-KEY_DIRECTORY = (Path(os.environ.get('LOCALAPPDATA', str(Path.home() / 'AppData/Local'))) / 'GameVault/BackupRecovery'
-                 if os.name == 'nt' else Path.home() / '.local/share/gamevault/backup-recovery')
+KEY_DIRECTORY = (
+    Path(os.environ.get('LOCALAPPDATA', str(Path.home() / 'AppData/Local')))
+    / 'GameVault/BackupRecovery'
+    if os.name == 'nt'
+    else Path.home() / '.local/share/gamevault/backup-recovery'
+)
 PRIVATE_KEY = KEY_DIRECTORY / 'gamevault-backup-identity.key'
 PUBLIC_KEY = KEY_DIRECTORY / 'gamevault-backup-recipient.txt'
 
@@ -34,7 +39,9 @@ def prepare_keys(directory=None):
         # A surviving public key without its identity might indicate key loss.
         # Never silently replace it and strand previously encrypted archives.
         if public.exists():
-            raise ValueError('Recovery identity is missing; do not generate a replacement over the existing recipient.')
+            raise ValueError(
+                'Recovery identity is missing; do not generate a replacement over the existing recipient.'
+            )
         identity = x25519.Identity.generate()
         private_write(private, str(identity) + '\n')
     recipient = str(identity.to_public())
@@ -72,9 +79,13 @@ def encrypt_archive(archive, directory, recipient_text):
             if source.read(22) != b'age-encryption.org/v1\n':
                 raise ValueError('Unexpected age output format.')
         os.replace(pending, destination)
-        metadata = {'format':'age-v1', 'created_at':datetime.now(timezone.utc).isoformat(),
-                    'ciphertext':destination.name, 'bytes':destination.stat().st_size,
-                    'sha256':sha256_file(destination)}
+        metadata = {
+            'format': 'age-v1',
+            'created_at': datetime.now(timezone.utc).isoformat(),
+            'ciphertext': destination.name,
+            'bytes': destination.stat().st_size,
+            'sha256': sha256_file(destination),
+        }
         private_write(manifest, json.dumps(metadata, indent=2) + '\n')
     finally:
         pending.unlink(missing_ok=True)
@@ -87,7 +98,9 @@ def decrypt_archive(archive, destination, identity_file):
         raise FileExistsError('Refusing to overwrite the recovery destination.')
     identity = x25519.Identity.from_str(identity_file.read_text(encoding='utf-8').strip())
     destination.parent.mkdir(parents=True, exist_ok=True)
-    descriptor, filename = tempfile.mkstemp(prefix='decrypt-', suffix='.partial', dir=destination.parent)
+    descriptor, filename = tempfile.mkstemp(
+        prefix='decrypt-', suffix='.partial', dir=destination.parent
+    )
     pending = Path(filename)
     os.close(descriptor)
     try:
@@ -100,7 +113,9 @@ def decrypt_archive(archive, destination, identity_file):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Yedek şifrelemesi için yerel age anahtarını hazırla veya yedek çöz.')
+    parser = argparse.ArgumentParser(
+        description='Yedek şifrelemesi için yerel age anahtarını hazırla veya yedek çöz.'
+    )
     commands = parser.add_subparsers(dest='command', required=True)
     commands.add_parser('prepare')
     decrypt = commands.add_parser('decrypt')
@@ -113,12 +128,16 @@ def main():
             prepare_keys()
             print('Yerel açma anahtarı ve açık alıcı anahtarı hazır. Gizli değerler yazdırılmadı.')
             print('Açma anahtarı klasörü:', KEY_DIRECTORY)
-            print('Açma anahtarı GameVault uygulama verisinde, proje/OneDrive dışında tutulur; GitHub’a yükleme.')
+            print(
+                'Açma anahtarı GameVault uygulama verisinde, proje/OneDrive dışında tutulur; GitHub’a yükleme.'
+            )
         else:
             decrypt_archive(args.archive, args.destination, args.identity)
             print('Yedek yerel dosyaya çözüldü. Veritabanına geri yükleme yapılmadı.')
     except Exception as error:
-        print(f'Şifreleme işlemi tamamlanamadı ({type(error).__name__}); anahtar ve veri ayrıntıları yazdırılmadı.')
+        print(
+            f'Şifreleme işlemi tamamlanamadı ({type(error).__name__}); anahtar ve veri ayrıntıları yazdırılmadı.'
+        )
         return 1
     return 0
 

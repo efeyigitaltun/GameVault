@@ -1,4 +1,5 @@
 """Migrate then start a single hosted instance, without seeding or admin grants."""
+
 import os
 import re
 from ipaddress import ip_network
@@ -20,8 +21,13 @@ def configure_hosted_origin(environment):
     if not public and environment.get('RENDER') == 'true':
         external = environment.get('RENDER_EXTERNAL_URL', '').strip()
         parsed = urlsplit(external)
-        if (parsed.scheme != 'https' or not re.fullmatch(r'[a-z0-9][a-z0-9-]*\.onrender\.com', parsed.netloc)
-                or parsed.path not in ('', '/') or parsed.query or parsed.fragment):
+        if (
+            parsed.scheme != 'https'
+            or not re.fullmatch(r'[a-z0-9][a-z0-9-]*\.onrender\.com', parsed.netloc)
+            or parsed.path not in ('', '/')
+            or parsed.query
+            or parsed.fragment
+        ):
             raise ValueError('Render did not provide a valid HTTPS service origin.')
         public = external.rstrip('/')
         environment['PUBLIC_APP_URL'] = public
@@ -48,7 +54,9 @@ def main():
         port = int(os.environ.get('PORT', '10000'))
         if not 1 <= port <= 65535:
             raise ValueError('Invalid port.')
-        application = create_hosted_app(Path(__file__).resolve().parents[2] / 'frontend-dist', render_edge=render_edge)
+        application = create_hosted_app(
+            Path(__file__).resolve().parents[2] / 'frontend-dist', render_edge=render_edge
+        )
         config = Config(str(Path(__file__).resolve().parents[1] / 'alembic.ini'))
         with get_engine().begin() as connection:
             # Serialise overlapping starts on the same PostgreSQL database.
@@ -57,13 +65,23 @@ def main():
             config.attributes['connection'] = connection
             command.upgrade(config, 'head')
     except Exception as error:
-        print(f'Hosted startup could not complete ({type(error).__name__}). Check private settings/database.', flush=True)
+        print(
+            f'Hosted startup could not complete ({type(error).__name__}). Check private settings/database.',
+            flush=True,
+        )
         return 1
     # The platform terminates HTTPS; auth uses the fixed PUBLIC_APP_URL. No raw
     # access log is emitted here, including OAuth callback query parameters.
     # On Render our middleware must see the original socket peer, before any
     # forwarded-header processing. Other hosts retain their explicit proxy list.
-    uvicorn.run(application, host='0.0.0.0', port=port, proxy_headers=bool(proxies) and not render_edge, forwarded_allow_ips=proxies, access_log=False)
+    uvicorn.run(
+        application,
+        host='0.0.0.0',
+        port=port,
+        proxy_headers=bool(proxies) and not render_edge,
+        forwarded_allow_ips=proxies,
+        access_log=False,
+    )
     return 0
 
 

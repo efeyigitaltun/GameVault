@@ -8,10 +8,26 @@ import { PublicLinks } from '../components/PublicLinks';
 import styles from './HomePage.module.css';
 
 const sections = [
-  { title: 'Keşfet', path: '/kesfet', description: 'Yeni oyunları, öne çıkanları ve oyuncu incelemelerini keşfet.' },
-  { title: 'Kütüphanem', path: '/kutuphanem', description: 'Sahip olduğun oyunlar ve koleksiyonların burada.' },
-  { title: 'Oyuncu Karakterim', path: '/karakterim', description: 'Oyun puanlarından yola çıkarak oyun zevkini ve tercihlerini keşfet.' },
-  { title: 'Profil', path: '/profil', description: 'Hesap bilgilerin, profil görselin ve ayarların.' },
+  {
+    title: 'Keşfet',
+    path: '/kesfet',
+    description: 'Yeni oyunları, öne çıkanları ve oyuncu incelemelerini keşfet.',
+  },
+  {
+    title: 'Kütüphanem',
+    path: '/kutuphanem',
+    description: 'Sahip olduğun oyunlar ve koleksiyonların burada.',
+  },
+  {
+    title: 'Oyuncu Karakterim',
+    path: '/karakterim',
+    description: 'Oyun puanlarından yola çıkarak oyun zevkini ve tercihlerini keşfet.',
+  },
+  {
+    title: 'Profil',
+    path: '/profil',
+    description: 'Hesap bilgilerin, profil görselin ve ayarların.',
+  },
 ];
 
 export function HomePage() {
@@ -19,57 +35,213 @@ export function HomePage() {
   const [selected, setSelected] = useState(0);
   const [lockedNotice, setLockedNotice] = useState(false);
   const firstItem = useRef<HTMLAnchorElement>(null);
-  const items = auth.user?.role === 'admin' ? [...sections, { title: 'Yönetim', path: '/yonetim', description: 'Oyun kataloğunu ve haftanın keşfini yönet.' }] : sections;
+  const items =
+    auth.user?.role === 'admin'
+      ? [
+          ...sections,
+          {
+            title: 'Yönetim',
+            path: '/yonetim',
+            description: 'Oyun kataloğunu ve haftanın keşfini yönet.',
+          },
+        ]
+      : sections;
   const activeIndex = selected < items.length ? selected : 0;
   const current = items[activeIndex];
   const locked = !auth.user && activeIndex > 0;
-  useEffect(() => { document.title = 'GameVault · Ana Ekran'; }, []);
-  useEffect(() => { if (!auth.loading && !auth.error) firstItem.current?.focus({ preventScroll: true }); }, [auth.loading, auth.error]);
-  const choose = (index: number) => { setSelected(index); setLockedNotice(false); };
+  useEffect(() => {
+    document.title = 'GameVault · Ana Ekran';
+  }, []);
+  useEffect(() => {
+    if (!auth.loading && !auth.error) firstItem.current?.focus({ preventScroll: true });
+  }, [auth.loading, auth.error]);
+  const choose = (index: number) => {
+    setSelected(index);
+    setLockedNotice(false);
+  };
 
-  if (auth.loading) return <div className={styles.loading}><RequestState title="OYUN EVRENİN HAZIRLANIYOR…" /></div>;
-  if (auth.error) return <div className={styles.loading}><RequestState error retry={() => { void auth.refresh(); }} /><ActionLink to="/kesfet">KONUK OLARAK KEŞFET</ActionLink></div>;
-  return <main className={styles.home}>
-    <div className={styles.wordmark} aria-hidden="true">GAMEVAULT</div>
-    <header className={styles.header}>
-      <h1 className={styles.brand}>GAMEVAULT<span className="sr-only"> Ana Ekran</span></h1>
-      <div className={styles.welcome}><span>{auth.user ? 'HOŞ GELDİN' : 'OYUN EVRENİNE HOŞ GELDİN'}</span><strong>{auth.user?.username ?? 'KONUK OYUNCU'}</strong></div>
-      {!auth.user && <Link className={styles.signIn} to="/giris">GİRİŞ YAP ↗</Link>}
-    </header>
-    <div className={styles.content}>
-      <div className={styles.player}>
-        <div className={styles.avatarStage}>
-          <div className={styles.avatarWaves} aria-hidden="true"><span /><span /><span /></div>
-          <div className={styles.portrait}>{auth.user ? <UserAvatar user={auth.user} responsive /> : <img src="/assets/home-guest-avatar.svg" width="280" height="280" alt="Konuk oyuncu avatarı" />}</div>
+  if (auth.loading)
+    return (
+      <div className={styles.loading}>
+        <RequestState title="OYUN EVRENİN HAZIRLANIYOR…" />
+      </div>
+    );
+  if (auth.error)
+    return (
+      <div className={styles.loading}>
+        <RequestState
+          error
+          retry={() => {
+            void auth.refresh();
+          }}
+        />
+        <ActionLink to="/kesfet">KONUK OLARAK KEŞFET</ActionLink>
+      </div>
+    );
+  return (
+    <main className={styles.home}>
+      <div className={styles.wordmark} aria-hidden="true">
+        GAMEVAULT
+      </div>
+      <header className={styles.header}>
+        <h1 className={styles.brand}>
+          GAMEVAULT<span className="sr-only"> Ana Ekran</span>
+        </h1>
+        <div className={styles.welcome}>
+          <span>{auth.user ? 'HOŞ GELDİN' : 'OYUN EVRENİNE HOŞ GELDİN'}</span>
+          <strong>{auth.user?.username ?? 'KONUK OYUNCU'}</strong>
         </div>
-        <p>{auth.user ? `@${auth.user.username}` : 'BİR SONRAKİ OYUNUNU BUL.'}</p>
-        <span>{auth.user ? 'OYUN EVRENİN SENİ BEKLİYOR' : 'Keşfetmek için bir hesap şart değil.'}</span>
+        {!auth.user && (
+          <Link className={styles.signIn} to="/giris">
+            GİRİŞ YAP ↗
+          </Link>
+        )}
+      </header>
+      <div className={styles.content}>
+        <div className={styles.player}>
+          <div className={styles.avatarStage}>
+            <div className={styles.avatarWaves} aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </div>
+            <div className={styles.portrait}>
+              {auth.user ? (
+                <UserAvatar user={auth.user} responsive />
+              ) : (
+                <img
+                  src="/assets/home-guest-avatar.svg"
+                  width="280"
+                  height="280"
+                  alt="Konuk oyuncu avatarı"
+                />
+              )}
+            </div>
+          </div>
+          <p>{auth.user ? `@${auth.user.username}` : 'BİR SONRAKİ OYUNUNU BUL.'}</p>
+          <span>
+            {auth.user ? 'OYUN EVRENİN SENİ BEKLİYOR' : 'Keşfetmek için bir hesap şart değil.'}
+          </span>
+        </div>
+        <nav
+          className={styles.menu}
+          aria-label="Oyun menüsü"
+          onKeyDown={(event) => {
+            if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+            event.preventDefault();
+            const controls = Array.from(
+              event.currentTarget.querySelectorAll<HTMLElement>('a, button'),
+            );
+            const index = controls.indexOf(document.activeElement as HTMLElement);
+            const next =
+              event.key === 'Home'
+                ? 0
+                : event.key === 'End'
+                  ? controls.length - 1
+                  : (index + (event.key === 'ArrowDown' ? 1 : -1) + controls.length) %
+                    controls.length;
+            controls[next]?.focus();
+          }}
+        >
+          {items.map((item, index) => {
+            const shared = {
+              className: `${styles.menuItem} ${activeIndex === index ? styles.selected : ''}`,
+              onMouseEnter: () => choose(index),
+              onFocus: () => choose(index),
+            };
+            return auth.user || index === 0 ? (
+              <Link
+                key={item.path}
+                {...shared}
+                ref={index === 0 ? firstItem : undefined}
+                to={auth.user ? item.path : '/giris?sonraki=%2Fkesfet'}
+              >
+                {item.title}
+                <span aria-hidden="true" className={styles.arrow}>
+                  ↗
+                </span>
+              </Link>
+            ) : (
+              <button
+                key={item.path}
+                {...shared}
+                aria-label={`${item.title} (giriş gerekli)`}
+                onClick={() => {
+                  setSelected(index);
+                  setLockedNotice(true);
+                }}
+              >
+                <s>{item.title}</s>
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  aria-hidden="true"
+                >
+                  <rect x="5" y="10" width="14" height="11" rx="2" />
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" />
+                </svg>
+              </button>
+            );
+          })}
+        </nav>
       </div>
-      <nav className={styles.menu} aria-label="Oyun menüsü" onKeyDown={(event) => {
-        if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
-        event.preventDefault();
-        const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('a, button'));
-        const index = controls.indexOf(document.activeElement as HTMLElement);
-        const next = event.key === 'Home' ? 0 : event.key === 'End' ? controls.length - 1 : (index + (event.key === 'ArrowDown' ? 1 : -1) + controls.length) % controls.length;
-        controls[next]?.focus();
-      }}>
-        {items.map((item, index) => {
-          const shared = { className: `${styles.menuItem} ${activeIndex === index ? styles.selected : ''}`, onMouseEnter: () => choose(index), onFocus: () => choose(index) };
-          return auth.user || index === 0
-            ? <Link key={item.path} {...shared} ref={index === 0 ? firstItem : undefined} to={auth.user ? item.path : '/giris?sonraki=%2Fkesfet'}>{item.title}<span aria-hidden="true" className={styles.arrow}>↗</span></Link>
-            : <button key={item.path} {...shared} aria-label={`${item.title} (giriş gerekli)`} onClick={() => { setSelected(index); setLockedNotice(true); }}><s>{item.title}</s><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" /></svg></button>;
-        })}
-      </nav>
-    </div>
-    <footer className={styles.footer}>
-      <section className={`${styles.selection} ${lockedNotice ? styles.warning : ''}`} aria-label="Seçili bölüm" role="status" aria-live="polite" aria-atomic="true">
-        <p className={styles.eyebrow}>{locked ? 'GİRİŞ GEREKLİ' : 'SEÇİLİ BÖLÜM'}</p><h2>{current.title}</h2><p>{locked ? 'Bu bölümü kullanmak için önce giriş yapmalısın.' : current.description}</p>
-        {locked && <Link to={`/giris?sonraki=${encodeURIComponent(current.path)}`}>GİRİŞ YAP →</Link>}
-      </section>
-      <div className={styles.footerAside}>
-        <p className={styles.keyboard}><span><kbd>↑</kbd><kbd>↓</kbd> Seç</span><span><kbd>Enter ↵</kbd> Onayla</span></p>
-        <PublicLinks />
-      </div>
-    </footer>
-  </main>;
+      <footer className={styles.footer}>
+        <div className={styles.selectionSlot}>
+          {/* Açıklama değişirken menü bağlantıları fare imlecinin altından kaymasın. */}
+          <div className={styles.selectionMeasure} aria-hidden="true">
+            {items.map((item, index) => {
+              const isLocked = !auth.user && index > 0;
+              return (
+                <div
+                  key={item.path}
+                  className={`${styles.selection} ${isLocked ? styles.warning : ''}`}
+                >
+                  <p className={styles.eyebrow}>{isLocked ? 'GİRİŞ GEREKLİ' : 'SEÇİLİ BÖLÜM'}</p>
+                  <h2>{item.title}</h2>
+                  <p>
+                    {isLocked
+                      ? 'Bu bölümü kullanmak için önce giriş yapmalısın.'
+                      : item.description}
+                  </p>
+                  {isLocked && <span className={styles.selectionLinkSpace} />}
+                </div>
+              );
+            })}
+          </div>
+          <section
+            className={`${styles.selection} ${lockedNotice ? styles.warning : ''}`}
+            aria-label="Seçili bölüm"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <p className={styles.eyebrow}>{locked ? 'GİRİŞ GEREKLİ' : 'SEÇİLİ BÖLÜM'}</p>
+            <h2>{current.title}</h2>
+            <p>
+              {locked ? 'Bu bölümü kullanmak için önce giriş yapmalısın.' : current.description}
+            </p>
+            {locked && (
+              <Link to={`/giris?sonraki=${encodeURIComponent(current.path)}`}>GİRİŞ YAP →</Link>
+            )}
+          </section>
+        </div>
+        <div className={styles.footerAside}>
+          <p className={styles.keyboard}>
+            <span>
+              <kbd>↑</kbd>
+              <kbd>↓</kbd> Seç
+            </span>
+            <span>
+              <kbd>Enter ↵</kbd> Onayla
+            </span>
+          </p>
+          <PublicLinks />
+        </div>
+      </footer>
+    </main>
+  );
 }

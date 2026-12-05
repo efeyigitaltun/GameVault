@@ -1,4 +1,5 @@
 """Serve the built React UI and existing API from one origin on managed hosts."""
+
 from pathlib import Path, PurePosixPath
 
 from starlette.exceptions import HTTPException
@@ -8,9 +9,11 @@ from starlette.staticfiles import StaticFiles
 from app.main import create_app
 from app.render_proxy import RenderClientAddress
 
-CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
-       "img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; "
-       "base-uri 'self'; frame-ancestors 'none'; form-action 'self'")
+CSP = (
+    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+    "img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; "
+    "base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+)
 
 
 class BrowserHeaders:
@@ -28,6 +31,7 @@ class BrowserHeaders:
                 if scope['path'] == '/api' or scope['path'].startswith('/api/'):
                     headers.setdefault('Cache-Control', 'no-store')
             await send(message)
+
         await self.app(scope, receive, secured)
 
 
@@ -41,10 +45,16 @@ class ReactFiles(StaticFiles):
             response = await super().get_response(path, scope)
         except HTTPException as error:
             screen = len(parts) == 2 and parts[0] in ('oyun', 'oyuncu')
-            if error.status_code != 404 or (parts and parts[0] == 'assets') or (PurePosixPath(normalized).suffix and not screen):
+            if (
+                error.status_code != 404
+                or (parts and parts[0] == 'assets')
+                or (PurePosixPath(normalized).suffix and not screen)
+            ):
                 raise
             response = await super().get_response('index.html', scope)
-        response.headers['Cache-Control'] = 'no-cache' if response.media_type == 'text/html' else 'public, max-age=3600'
+        response.headers['Cache-Control'] = (
+            'no-cache' if response.media_type == 'text/html' else 'public, max-age=3600'
+        )
         return response
 
 

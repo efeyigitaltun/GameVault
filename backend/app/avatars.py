@@ -28,12 +28,17 @@ def normalize_photo(raw: bytes) -> bytes:
         with Image.open(BytesIO(raw), formats=['JPEG', 'PNG', 'WEBP']) as source:
             width, height = source.size
             if width * height > MAX_PIXELS or max(width, height) > 8192:
-                raise HTTPException(422, 'Fotoğraf en fazla 16 megapiksel ve 8192 piksel kenar uzunluğunda olabilir.')
+                raise HTTPException(
+                    422,
+                    'Fotoğraf en fazla 16 megapiksel ve 8192 piksel kenar uzunluğunda olabilir.',
+                )
             if getattr(source, 'is_animated', False):
                 raise HTTPException(422, 'Hareketsiz bir fotoğraf seç.')
             source.load()
             oriented = ImageOps.exif_transpose(source)
-            cropped = ImageOps.fit(oriented.convert('RGBA'), (512, 512), method=Image.Resampling.LANCZOS)
+            cropped = ImageOps.fit(
+                oriented.convert('RGBA'), (512, 512), method=Image.Resampling.LANCZOS
+            )
             # New pixels remove EXIF, GPS and arbitrary original metadata.
             clean = Image.new('RGBA', (512, 512))
             clean.paste(cropped)
@@ -41,7 +46,9 @@ def normalize_photo(raw: bytes) -> bytes:
             clean.save(output, 'WEBP', quality=85, method=4)
             return output.getvalue()
     except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError):
-        raise HTTPException(422, 'Fotoğraf açılamadı. Geçerli bir JPG, PNG veya WebP dosyası seç.') from None
+        raise HTTPException(
+            422, 'Fotoğraf açılamadı. Geçerli bir JPG, PNG veya WebP dosyası seç.'
+        ) from None
 
 
 @router.get('/avatars')
@@ -81,7 +88,11 @@ def save_photo(raw, db, owner):
 
 @router.post('/account/avatar/upload', response_model=Account)
 async def upload_photo(request: Request, db: Database, owner: Writer):
-    if request.headers.get('content-type', '').split(';')[0].lower() not in ('image/jpeg', 'image/png', 'image/webp'):
+    if request.headers.get('content-type', '').split(';')[0].lower() not in (
+        'image/jpeg',
+        'image/png',
+        'image/webp',
+    ):
         raise HTTPException(415, 'JPG, PNG veya WebP dosyası seç.')
     raw = bytearray()
     async for chunk in request.stream():
@@ -96,7 +107,12 @@ def own_photo(owner: Owner):
     profile = owner.user.profile
     if profile.avatar_key != 'upload' or not profile.avatar_image:
         raise HTTPException(404, 'Profil fotoğrafı bulunamadı.')
-    return Response(content=profile.avatar_image, media_type='image/webp', headers={
-        'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff',
-        'Content-Security-Policy': "default-src 'none'; sandbox",
-    })
+    return Response(
+        content=profile.avatar_image,
+        media_type='image/webp',
+        headers={
+            'Cache-Control': 'private, no-store',
+            'X-Content-Type-Options': 'nosniff',
+            'Content-Security-Policy': "default-src 'none'; sandbox",
+        },
+    )

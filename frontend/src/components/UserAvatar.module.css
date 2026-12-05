@@ -1,1 +1,13 @@
-.avatar { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: 50%; object-fit: cover; border: 2px solid var(--color-border-strong); background: var(--color-cyan); color: var(--color-deep); font-weight: 900; box-shadow: var(--shadow-card); }
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--color-border-strong);
+  background: var(--color-cyan);
+  color: var(--color-deep);
+  font-weight: 900;
+  box-shadow: var(--shadow-card);
+}

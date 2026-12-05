@@ -2,6 +2,10 @@
 
 29 Kasım 2026
 
+## 5 Aralık 2026 güncel durum
+
+Canlı `gamevault-e.me` ayrı **GameVault Production** projesini kullanıyor ve Google yayın durumu **In production**. Yeni istemciyle mevcut Awake0 hesabına giriş doğrulandı. Yerel istemci ve `.env` korundu; eski istemciden canlı site adresleri çıkarıldı. Ayrıntılar ve güncel adresler [üretim geçişi kaydında](Google_Uretim_Gecisi.md). Aşağıdaki 29 Kasım/4 Aralık notları önceki kurulum adımlarını anlatır; artık canlı kurulumu eski `campus-479407` istemcisine yönlendirmez.
+
 Uygulama ve testler hazır. Kullanıcı Google Cloud istemcisini oluşturdu ve bilgileri yerel `.env` dosyasına kaydetti. API yeniden başlatıldı; yerel yapılandırmada Google girişi etkin. Kullanıcı Google adımını denedi ve başarılı olduğunu bildirdi. Mevcut e-posta/şifre girişi çalışmaya devam eder.
 
 ## 4 Aralık 2026 Google yayın durumu kontrolü

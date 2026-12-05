@@ -36,8 +36,15 @@ class PublicPlayer(ApiModel):
 
 
 def public_user(db, username):
-    user = db.scalar(select(User).join(Profile).where(Profile.username_key == username.lower(),
-        User.is_active.is_(True), Profile.is_public.is_(True)))
+    user = db.scalar(
+        select(User)
+        .join(Profile)
+        .where(
+            Profile.username_key == username.lower(),
+            User.is_active.is_(True),
+            Profile.is_public.is_(True),
+        )
+    )
     if user is None:
         raise HTTPException(404, 'Profil görüntülenemiyor.', headers=NO_CACHE)
     return user
@@ -56,18 +63,31 @@ def save_privacy(data: PrivacyInput, db: Database, owner: Writer):
 def player(username: Username, db: Database):
     user = public_user(db, username)
     profile = user.profile
-    return PublicPlayer(username=profile.username, display_name=profile.display_name, bio=profile.bio,
-        avatar=avatar_info(profile, profile.username), library_is_public=profile.library_is_public)
+    return PublicPlayer(
+        username=profile.username,
+        display_name=profile.display_name,
+        bio=profile.bio,
+        avatar=avatar_info(profile, profile.username),
+        library_is_public=profile.library_is_public,
+    )
 
 
 @router.get('/players/{username}/library', response_model=LibraryList)
-def public_library(username: Username, db: Database, q: Annotated[str, Query(max_length=100)] = '',
-                   status: Status | None = None, sort: Literal['newest', 'name'] = 'newest',
-                   limit: Annotated[int, Query(ge=1, le=100)] = 24, offset: Annotated[int, Query(ge=0)] = 0):
+def public_library(
+    username: Username,
+    db: Database,
+    q: Annotated[str, Query(max_length=100)] = '',
+    status: Status | None = None,
+    sort: Literal['newest', 'name'] = 'newest',
+    limit: Annotated[int, Query(ge=1, le=100)] = 24,
+    offset: Annotated[int, Query(ge=0)] = 0,
+):
     user = public_user(db, username)
     if not user.profile.library_is_public:
         raise HTTPException(403, 'Bu kütüphane gizli.', headers=NO_CACHE)
-    return library_data(db, user.id, q=q, status=status, sort=sort, limit=limit, offset=offset, public=True)
+    return library_data(
+        db, user.id, q=q, status=status, sort=sort, limit=limit, offset=offset, public=True
+    )
 
 
 @router.get('/players/{username}/avatar')
@@ -75,7 +95,12 @@ def public_avatar(username: Username, db: Database):
     profile = public_user(db, username).profile
     if profile.avatar_key != 'upload' or not profile.avatar_image:
         raise HTTPException(404, 'Görsel görüntülenemiyor.', headers=NO_CACHE)
-    return Response(content=profile.avatar_image, media_type='image/webp', headers={
-        'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff',
-        'Content-Security-Policy': "default-src 'none'; sandbox",
-    })
+    return Response(
+        content=profile.avatar_image,
+        media_type='image/webp',
+        headers={
+            'Cache-Control': 'no-store',
+            'X-Content-Type-Options': 'nosniff',
+            'Content-Security-Policy': "default-src 'none'; sandbox",
+        },
+    )

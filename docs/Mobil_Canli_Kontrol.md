@@ -36,4 +36,4 @@ Yayın sonrasında canlı oyun detayı, keşfet, kütüphane, karakter, profil v
 - Yerel önizleme yalnızca canlı API'nin okuma uçlarını kullandı; yerel backend veya Docker başlatılmadı. Geçici önizleme durduruldu, yapılandırması ve bağımlılık bağlantısı kaldırıldı.
 - Asıl proje klasöründeki önceden bulunan kod düzenlemeleri korundu. Düzeltme bu klasöre de uygulandı; gizli ortam ayarları değiştirilmedi.
 
-İçerik notu: Şu anda seçili bir “haftanın keşfi” yok; keşfet sayfası bu bölümü göstermiyor. Yönetim panelinden gerçek bir oyun seçilmesi ayrı bir içerik kararıdır.
+İçerik güncellemesi (5 Aralık): Kontrol sırasında boş olan Haftanın Keşfi, sonraki adımda kullanıcının isteğiyle Grand Theft Auto VI olarak ayarlandı. Oyun yönetici panelinden eklendi; resmî Rockstar kapak görseli yüklendi. Keşfet kartı, 390 piksel mobil görünüm ve oyun detayına geçiş doğrulandı. Kaynaklar: [Rockstar](https://www.rockstargames.com/VI), [Rockstar görselleri](https://www.rockstargames.com/VI/media), [PlayStation](https://www.playstation.com/en-us/games/grand-theft-auto-vi/).

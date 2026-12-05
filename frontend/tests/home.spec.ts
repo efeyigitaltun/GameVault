@@ -58,6 +58,27 @@ test('avatar waves move automatically without a button for either motion prefere
   }
 });
 
+test('home links navigate on the first click after changing the selected section', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'tablet', 'Checks pointer navigation across several viewport sizes.');
+  const login = await page.request.post('/api/auth/login', {
+    headers: { Origin: 'http://127.0.0.1:5174' },
+    data: { email: 'catalog-admin@example.com', password: 'Disposable admin test passphrase!' },
+  });
+  expect(login.status()).toBe(200);
+  for (const [width, height] of [[768, 1024], [390, 844], [320, 640], [1280, 560]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    const menu = page.getByRole('navigation', { name: 'Oyun menüsü', exact: true });
+    await expect(menu.getByRole('link', { name: 'Yönetim', exact: true })).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    await menu.getByRole('link', { name: 'Oyuncu Karakterim', exact: true }).hover();
+    await expect(page.getByRole('status').getByRole('heading')).toHaveText('Oyuncu Karakterim');
+    await menu.getByRole('link', { name: 'Profil', exact: true }).click();
+    await expect(page).toHaveURL(/\/profil$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('PROFİL');
+  }
+});
+
 test('home fits common viewport heights for guests and administrators without hiding controls', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'This test covers desktop and mobile sizes in one matrix.');
   test.setTimeout(60000);
