@@ -1,0 +1,31 @@
+# Kapaklar, oyun detayı ve inceleme yanıtları
+
+5 Aralık 2026
+
+## Değişiklikler
+
+- Kapaklar kartlarda, oyun detayında, haftanın keşfinde ve yönetici önizlemesinde oranı korunarak gösterilir. Görselin başlığı veya kenarları kesilmez. Farklı oranlarda koyu boşluk kalabilir; görsel genişletilerek yapay biçimde netleştirilmez.
+- Kullanıcının gösterdiği Balatro, Celeste ve Ghost of Tsushima kapakları canlı yönetici panelinden yenilendi. Eski 460×215 yerine resmî Steam sayfalarındaki 616×353 kapaklar yüklendi; canlıdan geri okunarak boyutları doğrulandı. Oyun puanları ve bilgileri değiştirilmedi. Diğer kapakların kaynak çözünürlüğü bu işlemle artmaz. Yeni yüklemeler için 1280×720 veya daha büyük yatay görsel önerisi forma eklendi.
+- Genel bakış ve İncelemeler artık klavye ile de kullanılabilen gerçek sekmelerdir. Seçili sekme adresin `#about` / `#reviews` bölümünde kalır. Hakkında metni, etiketler ve oyun bilgileri ayrı kartlara yerleştirildi; incelemeler başlık, tarih, yıldız ve yanıt alanıyla gösterilir.
+- Puanlar **0,5–5 aralığında, yarım yıldız adımlarıyla** seçilir. Yarım yıldızlar görsel olarak da gösterilir. Kütüphane, ortalama puan, temel tercih özeti ve Gemini girdisi bu değerleri korur. Gemini yorum metni/girdi sürümü güncellendiğinden eski raporlar gerektiğinde güncel değil olarak işaretlenir.
+- Üyeler gerçek yazılı incelemelere yanıt verebilir. Yanıtlar herkese açıktır; kullanıcı yalnız kendi yanıtını düzenleyebilir veya silebilir. 2000 karakter sınırı, CSRF/kaynak kontrolü, spoiler gizleme ve hesap başına 15 dakikada 30 yeni yanıt sınırı bulunur. Konuklar okuyabilir; yazmak için giriş gerekir.
+- Yanıtlar 20'şer yüklenir. İlk sürüm tek seviyeli yanıtları destekler. Arşivlenmiş oyunlara yeni yanıt/düzenleme yapılamaz; kullanıcı kendi yanıtını silebilir. Sadece puan içeren, yazısı olmayan bir kayıt tartışmaya açılmaz. İncelemenin silinmesi altındaki yanıtları da kaldırır; silme penceresinde bu belirtilir.
+- Ana menüde seçim değiştikçe kısa, düşük sesli bir ton üretilir. Harici ses dosyası/servisi kullanılmaz. Tarayıcının ses kuralları nedeniyle ilk tıklama veya klavye etkileşimi gerekir. Ses düğmesiyle kapatma tercihi tarayıcıda saklanır. Aynı bölüme tekrar odaklanmak çift ses çıkarmaz.
+- Seçili menünün beyaz zemini soldan sağa saydamlaşır; kırmızı alt çizgi korunur. Ses düğmesi küçük ekranlarda mevcut alt satırda yer alır.
+
+## Veritabanı
+
+`0011_review_discussions` geçişi eski tam sayı puanları koruyarak `numeric(2,1)` alanına taşır; aralık/adım kontrollerini ve `review_replies` tablosunu ekler. Hesap, kütüphane ve inceleme kayıtları silinmez. Başlangıçtaki Alembic geçişi yayın sırasında otomatik uygulanır. Yarım puanlar veya yanıtlar oluşmuşsa veri kaybına yol açacak downgrade durdurulur; önce veri aktarımı/uyumlu geri dönüş planı gerekir.
+
+## Kontroller
+
+Gerçek Neon veya yerel kullanıcı verileri yerine ayrı geçici PostgreSQL 18/Mailpit ortamı kullanıldı. Gerçek Google, Gemini ve e-posta anahtarları testlere verilmedi.
+
+- **245 Python testi geçti.** Eski puanların migration sonrasında korunması, yarım puanların uçtan uca taşınması, yanıt sahipliği, konuk/CSRF koruması, sayfalama, arşiv ve hız sınırı kontrol edildi.
+- **84 tarayıcı testi geçti; 7 test ekran matrisi nedeniyle planlı atlandı.** Yeni akış masaüstü, 390 ve 320 piksel ekranlarda; menü sesi dört ekran projesinde sınandı. İlk 320×640 yerleşim sorunu düzeltilip paket yeniden çalıştırıldı.
+- Son derleme ve biçim kontrolü başarılı. Lint hatası yok; önceki 5 uyarı sürüyor. Kullanılmayan eski yıldız/inceleme CSS kuralları temizlendi.
+- Geçici konteynerler temizlendi ve Docker Desktop kapatıldı. Fiziksel cihazda sesin duyumu ve farklı tarayıcıların ses izinleri kullanıcı tarafından ayrıca denenebilir.
+
+## Kapak kaynakları
+
+[Balatro](https://store.steampowered.com/app/2379780/Balatro/), [Celeste](https://store.steampowered.com/app/504230/Celeste/), [Ghost of Tsushima DIRECTOR'S CUT](https://store.steampowered.com/app/2215430/Ghost_of_Tsushima_DIRECTORS_CUT/). Kaynak görseller çalışma alanında tutulur; görsel hakları ilgili sahiplerine aittir.

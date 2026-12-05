@@ -19,6 +19,8 @@
 .game img {
   flex-shrink: 0;
   border-radius: 4px;
+  object-fit: contain;
+  background: #071629;
 }
 .game h3 {
   font-size: 22px;
@@ -28,54 +30,10 @@
   font-size: 13px;
   margin-top: 6px;
 }
-.rating {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  min-width: 0;
-}
-.rating legend,
 .field {
   font-size: 14px;
   font-weight: 700;
   color: var(--color-cyan);
-}
-.stars {
-  display: flex;
-  gap: 12px;
-  margin: 8px 0;
-}
-.stars label {
-  position: relative;
-  flex: 0 0 44px;
-  height: 44px;
-}
-.stars input {
-  position: absolute;
-  opacity: 0;
-  inset: 0;
-  margin: 0;
-  width: 44px;
-  height: 44px;
-  cursor: pointer;
-}
-.stars span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 44px;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background: var(--color-panel);
-  color: var(--color-cyan);
-  font-size: 26px;
-}
-.stars input:checked + span {
-  border: 2px solid var(--color-cyan);
-}
-.stars input:focus-visible + span {
-  outline: 3px solid var(--color-cyan);
-  outline-offset: 3px;
 }
 .form textarea,
 .select {
@@ -153,9 +111,6 @@
   color: var(--color-deep);
 }
 @media (max-width: 599px) {
-  .stars {
-    gap: 4px;
-  }
   .game h3 {
     font-size: 18px;
   }

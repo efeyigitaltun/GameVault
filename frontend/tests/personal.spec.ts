@@ -38,7 +38,7 @@ for (const [name, width, height] of [['desktop', 1440, 1080], ['tablet', 768, 10
     await page.getByRole('button', { name: width >= 900 ? 'İNCELEME YAZ' : 'PUAN VER VE İNCELE', exact: true }).click();
     const dialog = page.getByRole('dialog');
     await dialog.getByRole('button', { name: 'PUANI VE İNCELEMEYİ KAYDET', exact: true }).click();
-    await expect(dialog.getByRole('alert')).toHaveText('Önce 1–5 yıldız seç.');
+    await expect(dialog.getByRole('alert')).toHaveText('Önce 0,5–5 arasında bir puan seç.');
     await dialog.getByRole('radio', { name: '5 yıldız', exact: true }).check();
     await dialog.getByRole('textbox', { name: 'İncelemen · İsteğe bağlı', exact: true }).fill(review);
     await dialog.getByRole('checkbox').check();

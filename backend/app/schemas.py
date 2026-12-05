@@ -18,7 +18,7 @@ class Artwork(ApiModel):
 
 class ReviewPreview(ApiModel):
     author: str
-    rating: int
+    rating: float
     text: str
 
 
@@ -39,6 +39,7 @@ class CommunityReview(ReviewPreview):
     id: int
     is_spoiler: bool
     updated_at: datetime
+    reply_count: int = 0
 
 
 class GameDetail(GameSummary):

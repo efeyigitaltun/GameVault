@@ -98,12 +98,13 @@ export function CharacterPage() {
               <p>
                 En az {result.minimumRatings} farklı oyuna verdiğin puan kullanılır. Yorumlar, 4–5
                 yıldız verdiğin oyunların tür, tema ve etiketlerine dayanır. Sıralamada 5 yıldız 2,
-                4 yıldız 1 ağırlık taşır. Bir oyun aynı başlığa yalnızca bir kez katkı verir.
+                4,5 yıldız 1,5, 4 yıldız 1 ağırlık taşır. Bir oyun aynı başlığa yalnızca bir kez
+                katkı verir.
               </p>
               <p>
-                1–3 yıldız verdiğin oyunlardan sevdiğin özellikler hakkında çıkarım yapılmaz. Tek
-                oyun ilk ipucu, iki veya daha fazla oyun ortak tercih olarak gösterilir. Bunlar oyun
-                zevkine ilişkin ipuçlarıdır; kişilik testi değildir.
+                4 yıldızın altında puan verdiğin oyunlardan sevdiğin özellikler hakkında çıkarım
+                yapılmaz. Tek oyun ilk ipucu, iki veya daha fazla oyun ortak tercih olarak
+                gösterilir. Bunlar oyun zevkine ilişkin ipuçlarıdır; kişilik testi değildir.
               </p>
               <p>
                 Puanlarını değiştirip bu sayfaya döndüğünde veya yeniden hesapladığında sonuç

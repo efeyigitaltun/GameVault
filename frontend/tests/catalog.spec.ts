@@ -11,6 +11,7 @@ test('all cards and the weekly feature open their own game; deep links survive r
     await page.getByRole('link', { name: `${title} oyununu incele`, exact: true }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title.toUpperCase());
     await expect(page.getByRole('img', { name: `${title} kapak görseli` })).toBeVisible();
+    await expect(page.getByRole('img', { name: `${title} kapak görseli` })).toHaveCSS('object-fit', 'contain');
     await page.reload();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title.toUpperCase());
     await page.getByRole('link', { name: /Keşfet'e dön/ }).click();

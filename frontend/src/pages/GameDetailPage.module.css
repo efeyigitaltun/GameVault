@@ -30,8 +30,9 @@
 .cover img {
   width: 100%;
   height: auto;
-  aspect-ratio: 304 / 200;
-  object-fit: cover;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #071629;
 }
 .info {
   display: flex;
@@ -69,17 +70,6 @@
   width: auto;
   max-width: 100%;
 }
-.review p {
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-}
-.review summary {
-  cursor: pointer;
-  min-height: 44px;
-  padding: 12px 0;
-  color: var(--color-cyan);
-  font-size: 14px;
-}
 .description {
   font-size: 16px;
   line-height: 1.45;
@@ -92,7 +82,7 @@
   gap: 16px;
 }
 .statusButton,
-.sectionLinks a {
+.readReviews {
   min-height: 44px;
   padding: 12px 16px;
   border: 1px solid var(--color-border);
@@ -110,23 +100,149 @@
 }
 .sectionLinks {
   display: flex;
-  gap: 28px;
-  padding-top: 28px;
-  border-top: 1px solid #c2f0fc33;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: #07162940;
+  box-shadow: var(--shadow-control);
 }
-.sectionLinks a:first-child {
+.sectionLinks button {
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-cyan);
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+.sectionLinks button[aria-selected='true'] {
   background: var(--color-white);
   color: var(--color-deep);
   box-shadow: var(--shadow-button);
+  border-bottom: 3px solid var(--color-warning-accent);
 }
-.details {
+.sectionLinks button span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  margin-left: 8px;
+  padding: 3px 6px;
+  background: #71a8e333;
+  border-radius: 4px;
+  font-size: 12px;
+}
+.sectionLinks button:hover {
+  border-color: var(--color-border);
+}
+.contentPanel {
   display: grid;
-  grid-template-columns: minmax(0, 496px) minmax(0, 1fr);
-  gap: 32px;
-  align-items: start;
+  gap: 24px;
 }
-.about,
-.review {
+.overviewGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 24px;
+}
+.facts {
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: #07162940;
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+.facts h2 {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+.facts dl {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+}
+.facts dl > div {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 12px;
+  border-bottom: 1px solid #c2f0fc1c;
+  padding-bottom: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.facts dt {
+  color: var(--color-muted);
+}
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--color-cyan);
+}
+.readReviews {
+  margin-top: 20px;
+  text-align: left;
+  cursor: pointer;
+}
+.eyebrow {
+  color: var(--color-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+.tagList {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.tagList span {
+  padding: 7px 10px;
+  border: 1px solid #c2f0fc33;
+  border-radius: 5px;
+  color: var(--color-cyan);
+  font-size: 11px;
+}
+.reviewSubtitle {
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+.emptyReviews {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 16px;
+  padding: 36px 24px;
+  border: 1px dashed var(--color-border);
+  border-radius: 12px;
+  background: #07162933;
+}
+.emptyReviews > span {
+  font-size: 32px;
+  color: var(--color-cyan);
+}
+.emptyReviews p {
+  max-width: 420px;
+  color: var(--color-muted);
+  line-height: 1.6;
+  font-size: 14px;
+}
+.previewReview {
+  padding: 24px;
+  display: grid;
+  gap: 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 10px;
+  color: var(--color-cyan);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.about {
   border: 1px solid var(--color-border);
   border-radius: 8px;
   background: var(--surface-card);
@@ -151,23 +267,6 @@
   line-height: 1.45;
   color: var(--color-cyan);
 }
-.about dl {
-  display: grid;
-  gap: 12px;
-  margin: 0;
-  color: var(--color-muted);
-  font-size: 13px;
-}
-.about dl div {
-  display: flex;
-  gap: 16px;
-}
-.about dt {
-  min-width: 64px;
-}
-.about dd {
-  margin: 0;
-}
 .reviews {
   display: flex;
   flex-direction: column;
@@ -181,36 +280,7 @@
   justify-content: space-between;
   min-height: 48px;
 }
-.desktopReview > button {
-  min-width: 200px;
-}
-.review {
-  padding: 18px 20px;
-}
-.review > div {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  min-height: 44px;
-  margin-bottom: 10px;
-}
-.review h3 {
-  font-size: 14px;
-  overflow-wrap: anywhere;
-  min-width: 0;
-}
-.review span {
-  color: var(--color-cyan);
-  font-size: 13px;
-}
-.review p {
-  color: var(--color-cyan);
-  font-size: 14px;
-  line-height: 1.45;
-}
-.mobileSave,
-.mobileReview {
+.mobileSave {
   display: none;
 }
 .missing {
@@ -230,10 +300,6 @@
   }
   .info h1 {
     font-size: 36px;
-  }
-  .details {
-    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
-    gap: 24px;
   }
   .reviewHeading {
     flex-wrap: wrap;
@@ -268,22 +334,17 @@
     flex-direction: column;
     gap: 20px;
   }
-  .actions > button,
-  .mobileReview,
-  .mobileReview > button {
+  .actions > button {
     width: 100%;
   }
   .memberStatus {
     width: 100%;
   }
-  .mobileSave,
-  .mobileReview {
+  .mobileSave {
     display: block;
   }
   .desktopSave,
-  .desktopReview,
   .statusButton,
-  .sectionLinks,
   .tags,
   .breadcrumb {
     display: none;
@@ -302,23 +363,31 @@
   .about p {
     font-size: 14px;
   }
-  .review {
-    padding: 16px;
-  }
-  .review > div {
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-  .review h3 {
-    font-size: 13px;
-  }
   .reviewHeading {
     min-height: 0;
   }
 }
 @media (max-width: 599px) {
-  .summary,
-  .details {
+  .overviewGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .facts {
+    padding: 20px;
+  }
+  .sectionLinks {
+    gap: 4px;
+    padding: 5px;
+  }
+  .sectionLinks button {
+    flex: 1;
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+  .sectionLinks button span {
+    margin-left: 4px;
+  }
+  .summary {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }

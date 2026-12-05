@@ -300,8 +300,9 @@ export function AdminGameEditor({
               />
             </label>
             <p id="cover-file-hint" className={styles.hint}>
-              JPG, PNG veya WebP · En fazla 5 MB · En az 320 × 180 piksel. Yatay bir görsel
-              önerilir. Görsel, oyunu kaydettiğinde uygulanır.
+              JPG, PNG veya WebP · En fazla 5 MB · En az 320 × 180 piksel. Net görüntü için 1280 ×
+              720 veya daha büyük yatay bir görsel önerilir. Kapak kırpılmadan gösterilir. Görsel,
+              oyunu kaydettiğinde uygulanır.
             </p>
             {coverFile && (
               <div className={styles.coverDraft}>

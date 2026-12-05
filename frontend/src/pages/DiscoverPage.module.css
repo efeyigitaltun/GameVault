@@ -68,6 +68,8 @@
   height: 240px;
   border-radius: 6px;
   box-shadow: var(--shadow-card);
+  object-fit: contain;
+  background: #071629;
 }
 .mobileFeatureCover {
   display: none;
@@ -316,6 +318,8 @@
     border-radius: 6px;
     width: 140px;
     height: auto;
+    object-fit: contain;
+    background: #071629;
   }
   .featureInfo > a {
     align-self: stretch;

@@ -5,6 +5,7 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     Integer,
+    Numeric,
     String,
     Text,
     UniqueConstraint,
@@ -36,14 +37,29 @@ class Review(Base):
     __tablename__ = 'reviews'
     __table_args__ = (
         UniqueConstraint('user_id', 'game_id', name='uq_reviews_user_game'),
-        CheckConstraint('rating >= 1 AND rating <= 5', name='ck_reviews_rating'),
+        CheckConstraint('rating >= 0.5 AND rating <= 5', name='ck_reviews_rating'),
+        CheckConstraint('mod(rating * 2, 1) = 0', name='ck_reviews_rating_step'),
         CheckConstraint('char_length(text) <= 5000', name='ck_reviews_text_length'),
     )
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey('users.id', ondelete='CASCADE'), index=True)
     game_id: Mapped[int] = mapped_column(ForeignKey('games.id', ondelete='RESTRICT'), index=True)
-    rating: Mapped[int] = mapped_column(Integer)
+    rating: Mapped[float] = mapped_column(Numeric(2, 1, asdecimal=False))
     text: Mapped[str] = mapped_column(Text, default='', server_default='')
+    is_spoiler: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class ReviewReply(Base):
+    __tablename__ = 'review_replies'
+    __table_args__ = (
+        CheckConstraint('char_length(btrim(text)) BETWEEN 1 AND 2000', name='ck_reply_text_length'),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    review_id: Mapped[int] = mapped_column(ForeignKey('reviews.id', ondelete='CASCADE'), index=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey('users.id', ondelete='CASCADE'), index=True)
+    text: Mapped[str] = mapped_column(Text)
     is_spoiler: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

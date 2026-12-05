@@ -44,6 +44,33 @@ test('home session check has a retry state instead of showing authenticated link
   await expect(page.getByRole('navigation', { name: 'Oyun menüsü', exact: true })).toBeVisible();
 });
 
+test('menu sound starts only after interaction, changes with selection and remembers mute', async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = AudioContext.prototype.createOscillator;
+    (window as unknown as { menuTones: number }).menuTones = 0;
+    AudioContext.prototype.createOscillator = function () {
+      (window as unknown as { menuTones: number }).menuTones++;
+      return original.call(this);
+    };
+  });
+  const tones = () => page.evaluate(() => (window as unknown as { menuTones: number }).menuTones);
+  await page.goto('/');
+  const discover = page.getByRole('navigation', { name: 'Oyun menüsü' }).getByRole('link', { name: 'Keşfet', exact: true });
+  await expect(discover).toBeFocused();
+  expect(await tones()).toBe(0);
+  await discover.press('ArrowDown');
+  await expect.poll(tones).toBe(1);
+  const sound = page.getByRole('button', { name: 'Menü sesi', exact: true });
+  await sound.click();
+  await expect(sound).toHaveAttribute('aria-pressed', 'false');
+  await discover.press('ArrowDown');
+  expect(await tones()).toBe(1);
+  await page.reload();
+  await expect(sound).toHaveAttribute('aria-pressed', 'false');
+  await discover.press('ArrowDown');
+  expect(await tones()).toBe(0);
+});
+
 test('avatar waves move automatically without a button for either motion preference', async ({ page }) => {
   for (const reducedMotion of ['no-preference', 'reduce'] as const) {
     await page.emulateMedia({ reducedMotion });

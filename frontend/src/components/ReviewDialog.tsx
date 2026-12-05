@@ -5,6 +5,7 @@ import { ApiError, mutateJson } from '../api/client';
 import type { GameSummary, OwnReview } from '../types/catalog';
 import { Modal } from './Modal';
 import { Action } from './Action';
+import { RatingPicker } from './RatingStars';
 import styles from './Personal.module.css';
 
 export function ReviewDialog({
@@ -28,7 +29,7 @@ export function ReviewDialog({
   async function save(event: FormEvent) {
     event.preventDefault();
     if (!rating) {
-      setError('Önce 1–5 yıldız seç.');
+      setError('Önce 0,5–5 arasında bir puan seç.');
       return;
     }
     await write('PUT');
@@ -75,7 +76,7 @@ export function ReviewDialog({
       )}
       {confirmDelete ? (
         <div className={styles.form}>
-          <p>Bu oyuna verdiğin puan ve yazdığın inceleme kaldırılacak.</p>
+          <p>Bu oyuna verdiğin puan, incelemen ve incelemene yazılan yanıtlar kaldırılacak.</p>
           <Action
             disabled={busy}
             onClick={() => {
@@ -103,28 +104,14 @@ export function ReviewDialog({
               </p>
             </div>
           </div>
-          <fieldset className={styles.rating}>
-            <legend>Puanın</legend>
-            <div className={styles.stars}>
-              {[1, 2, 3, 4, 5].map((star) => (
-                <label key={star}>
-                  <input
-                    type="radio"
-                    name="rating"
-                    aria-label={`${star} yıldız`}
-                    checked={rating === star}
-                    onChange={() => {
-                      setRating(star);
-                      setError('');
-                    }}
-                    disabled={busy}
-                  />
-                  <span aria-hidden="true">{star <= rating ? '★' : '☆'}</span>
-                </label>
-              ))}
-            </div>
-            <p>{rating ? `${rating} / 5` : 'Henüz puan vermedin'}</p>
-          </fieldset>
+          <RatingPicker
+            value={rating}
+            disabled={busy}
+            onChange={(value) => {
+              setRating(value);
+              setError('');
+            }}
+          />
           <label className={styles.field} htmlFor="review-text">
             İncelemen · İsteğe bağlı
           </label>

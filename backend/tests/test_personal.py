@@ -91,7 +91,7 @@ def test_private_requests_require_session_origin_and_csrf(catalog, players):
 
 def test_invalid_ratings_and_status_never_write(players):
     a, headers, _, _, _ = players
-    for rating in (0, 6, 2.5, '3', True):
+    for rating in (0, 6, 2.25, 0.25, '3', True):
         assert a.put('/api/me/reviews/echoes-of-eden', json={'rating': rating}, headers=headers).status_code == 422
     assert a.put('/api/me/reviews/echoes-of-eden', json={'rating': 3, 'text': 'x' * 5001}, headers=headers).status_code == 422
     assert a.put('/api/me/library/echoes-of-eden', json={'status': 'invalid'}, headers=headers).status_code == 422

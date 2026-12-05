@@ -1,0 +1,192 @@
+.card {
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 24px;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+.header,
+.author,
+.replyHeader,
+.replyActions,
+.formActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.header {
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #c2f0fc24;
+}
+.initial {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #c2f0fc1c;
+  border: 1px solid var(--color-border);
+  color: var(--color-cyan);
+  font-weight: 800;
+}
+.author {
+  min-width: 0;
+}
+.author > div {
+  min-width: 0;
+}
+.author h3 {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  margin-bottom: 4px;
+}
+.card time,
+.hint {
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--color-cyan);
+  font-size: 14px;
+  line-height: 1.75;
+}
+.card summary {
+  min-height: 44px;
+  cursor: pointer;
+  padding: 12px 0;
+  color: var(--color-cyan);
+  font-size: 13px;
+}
+.toggle,
+.replyActions button,
+.formActions button,
+.confirm button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-cyan);
+  background: #07162933;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.toggle {
+  margin-top: 16px;
+}
+.toggle span {
+  margin-right: 6px;
+}
+.discussion {
+  margin-top: 16px;
+  padding-left: 20px;
+  border-left: 2px solid #c2f0fc33;
+  display: grid;
+  gap: 16px;
+}
+.reply {
+  padding: 16px;
+  border-radius: 8px;
+  background: #07162933;
+  border: 1px solid #c2f0fc20;
+  min-width: 0;
+}
+.replyHeader {
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.replyActions {
+  margin-top: 8px;
+}
+.replyActions button {
+  border: 0;
+  background: transparent;
+  padding-left: 0;
+}
+.form {
+  display: grid;
+  gap: 10px;
+}
+.form > label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-cyan);
+}
+.form textarea {
+  width: 100%;
+  min-width: 0;
+  resize: vertical;
+  min-height: 90px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-deep);
+  color: var(--color-white);
+  font: inherit;
+  font-size: 14px;
+}
+.form textarea::placeholder {
+  color: var(--color-muted);
+}
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.checkbox input {
+  width: 18px;
+  height: 18px;
+}
+.formActions {
+  justify-content: flex-end;
+}
+.formActions .submit {
+  background: var(--color-white);
+  color: var(--color-deep);
+  border-bottom: 3px solid var(--color-warning-accent);
+}
+.feedback,
+.confirm {
+  padding: 12px;
+  background: var(--color-white);
+  color: var(--color-deep);
+  border-bottom: 3px solid var(--color-warning-accent);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.confirm button {
+  color: var(--color-deep);
+  background: #0716290d;
+  margin: 8px 8px 0 0;
+}
+.card button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+@media (max-width: 599px) {
+  .card {
+    padding: 16px;
+  }
+  .discussion {
+    padding-left: 10px;
+  }
+  .reply {
+    padding: 12px;
+  }
+  .initial {
+    width: 32px;
+    height: 32px;
+  }
+}

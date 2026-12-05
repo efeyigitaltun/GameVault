@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation, useParams } from 'react-router';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { Action, ActionLink } from '../components/Action';
 import { RequestState } from '../components/RequestState';
 import { ReviewDialog } from '../components/ReviewDialog';
+import { ReviewThread } from '../components/ReviewThread';
+import { RatingStars } from '../components/RatingStars';
 import { useApi } from '../hooks/useApi';
 import { ApiError, mutateJson } from '../api/client';
 import { statusLabels } from '../types/catalog';
@@ -20,6 +22,14 @@ function Detail({ slug, requireLogin }: { slug: string; requireLogin: (section: 
   const auth = useAuth();
   const { refresh } = auth;
   const location = useLocation();
+  const navigate = useNavigate();
+  const activeTab = location.hash === '#reviews' ? 'reviews' : 'about';
+  function selectTab(tab: 'about' | 'reviews') {
+    void navigate(
+      { pathname: location.pathname, search: location.search, hash: `#${tab}` },
+      { replace: true, preventScrollReset: true },
+    );
+  }
   const request = useApi<Game>(`/api/games/${encodeURIComponent(slug)}`);
   const personal = useApi<PersonalGame>(
     `/api/me/games/${encodeURIComponent(slug)}`,
@@ -190,9 +200,16 @@ function Detail({ slug, requireLogin }: { slug: string; requireLogin: (section: 
                       : 'KÜTÜPHANEME EKLE'}
               </span>
             </Action>
-            <div className={styles.mobileReview}>
+            <div>
               <Action disabled={auth.loading || disabled} onClick={openReview}>
-                {own?.review ? 'İNCELEMEMİ DÜZENLE' : 'PUAN VER VE İNCELE'}
+                {own?.review ? (
+                  'İNCELEMEMİ DÜZENLE'
+                ) : (
+                  <>
+                    <span className={styles.desktopSave}>İNCELEME YAZ</span>
+                    <span className={styles.mobileSave}>PUAN VER VE İNCELE</span>
+                  </>
+                )}
               </Action>
             </div>
           </div>
@@ -200,77 +217,143 @@ function Detail({ slug, requireLogin }: { slug: string; requireLogin: (section: 
           {own?.review && <p className={styles.metadata}>Senin puanın: {own.review.rating} / 5</p>}
         </div>
       </section>
-      <nav className={styles.sectionLinks} aria-label="Oyun detay bölümleri">
-        <a href="#about">Genel bakış</a>
-        <a href="#reviews">İncelemeler ({game.reviewCount})</a>
-      </nav>
-      <div className={styles.details}>
-        <section id="about" className={styles.about} aria-labelledby="about-title">
-          <h2 id="about-title">OYUN HAKKINDA</h2>
-          <p>{game.about}</p>
-          <dl>
-            <div>
-              <dt>Platform</dt>
-              <dd>{game.platforms.join(' · ')}</dd>
-            </div>
-            <div>
-              <dt>Dil</dt>
-              <dd>{game.languages.join(' · ')}</dd>
-            </div>
-          </dl>
-        </section>
-        <section id="reviews" className={styles.reviews} aria-labelledby="reviews-title">
-          <div className={styles.reviewHeading}>
-            <h2 id="reviews-title">OYUNCULAR NE DİYOR?</h2>
-            <div className={styles.desktopReview}>
-              <Action disabled={auth.loading || disabled} onClick={openReview}>
-                {own?.review ? 'İNCELEMEMİ DÜZENLE' : 'İNCELEME YAZ'}
-              </Action>
-            </div>
-          </div>
-          {!game.reviews.length && (
-            <p className={styles.description}>
-              Henüz oyuncu incelemesi yok. İlk incelemeyi sen yaz.
-            </p>
-          )}
-          {game.reviews.map((review) => (
-            <article key={review.id} className={styles.review}>
-              <div>
-                <h3>
-                  <Link to={`/oyuncu/${encodeURIComponent(review.author)}`}>{review.author}</Link>
-                </h3>
-                <span aria-label={`${review.rating} / 5 yıldız`}>
-                  {'★'.repeat(review.rating)}
-                  {'☆'.repeat(5 - review.rating)}
-                </span>
+      <div className={styles.contentPanel}>
+        <div
+          className={styles.sectionLinks}
+          role="tablist"
+          aria-label="Oyun detay bölümleri"
+          onKeyDown={(event) => {
+            if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+            event.preventDefault();
+            const tabs = Array.from(
+              event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]'),
+            );
+            const next =
+              event.key === 'Home' ? 0 : event.key === 'End' ? 1 : activeTab === 'about' ? 1 : 0;
+            tabs[next]?.focus();
+            selectTab(next === 0 ? 'about' : 'reviews');
+          }}
+        >
+          <button
+            id="tab-about"
+            role="tab"
+            aria-selected={activeTab === 'about'}
+            aria-controls="panel-about"
+            tabIndex={activeTab === 'about' ? 0 : -1}
+            onClick={() => selectTab('about')}
+          >
+            Genel bakış
+          </button>
+          <button
+            id="tab-reviews"
+            role="tab"
+            aria-selected={activeTab === 'reviews'}
+            aria-controls="panel-reviews"
+            tabIndex={activeTab === 'reviews' ? 0 : -1}
+            onClick={() => selectTab('reviews')}
+          >
+            İncelemeler <span>{game.reviewCount}</span>
+          </button>
+        </div>
+        <section
+          id="panel-about"
+          role="tabpanel"
+          aria-labelledby="tab-about"
+          hidden={activeTab !== 'about'}
+          tabIndex={0}
+        >
+          <div className={styles.overviewGrid}>
+            <div className={styles.about}>
+              <p className={styles.eyebrow}>OYUN DÜNYASINA YAKINDAN BAK</p>
+              <h2>OYUN HAKKINDA</h2>
+              <p>{game.about}</p>
+              <div className={styles.tagList}>
+                {game.tags.map((tag) => (
+                  <span key={tag}>{tag}</span>
+                ))}
               </div>
-              {review.isSpoiler ? (
-                <details>
-                  <summary>Spoiler — incelemeyi göster</summary>
-                  <p>{review.text}</p>
-                </details>
-              ) : (
-                <p>{review.text}</p>
-              )}
-            </article>
-          ))}
-          {game.reviewCount > game.reviews.length && (
-            <p className={styles.tags}>Son {game.reviews.length} inceleme gösteriliyor.</p>
-          )}
-          {!game.reviews.length && game.previewReviews.length > 0 && (
-            <>
-              <p className={styles.tags}>ÖRNEK İNCELEMELER · TASARIM ÖNİZLEMESİ</p>
-              {game.previewReviews.map((review) => (
-                <article key={review.author} className={styles.review}>
-                  <div>
+            </div>
+            <aside className={styles.facts} aria-label="Oyun bilgileri">
+              <h2>BİR BAKIŞTA</h2>
+              <dl>
+                <div>
+                  <dt>Platform</dt>
+                  <dd>{game.platforms.join(' · ')}</dd>
+                </div>
+                <div>
+                  <dt>Oynanış</dt>
+                  <dd>{game.mode}</dd>
+                </div>
+                <div>
+                  <dt>Tema</dt>
+                  <dd>{game.theme}</dd>
+                </div>
+                <div>
+                  <dt>Dil</dt>
+                  <dd>{game.languages.join(' · ')}</dd>
+                </div>
+              </dl>
+              <button className={styles.readReviews} onClick={() => selectTab('reviews')}>
+                Oyuncu incelemelerine bak →
+              </button>
+            </aside>
+          </div>
+        </section>
+        <section
+          id="panel-reviews"
+          role="tabpanel"
+          aria-labelledby="tab-reviews"
+          hidden={activeTab !== 'reviews'}
+          tabIndex={0}
+        >
+          <div className={styles.reviews}>
+            <div className={styles.reviewHeading}>
+              <div>
+                <p className={styles.eyebrow}>TOPLULUKTAN</p>
+                <h2>OYUNCULAR NE DİYOR?</h2>
+                <p className={styles.reviewSubtitle}>
+                  {game.reviewCount} inceleme · {game.ratingCount} oyuncu puanı
+                </p>
+              </div>
+              <RatingStars rating={game.rating} />
+            </div>
+            {!game.reviews.length && (
+              <div className={styles.emptyReviews}>
+                <span aria-hidden="true">✎</span>
+                <h3>İlk sözü sen söyle.</h3>
+                <p>Oyun deneyimini paylaş, diğer oyuncuların seçim yapmasına yardımcı ol.</p>
+                <Action disabled={auth.loading || disabled} onClick={openReview}>
+                  İLK İNCELEMEYİ YAZ
+                </Action>
+              </div>
+            )}
+            {game.reviews.map((review) => (
+              <ReviewThread
+                key={review.id}
+                review={review}
+                slug={slug}
+                archived={game.isArchived}
+                requireLogin={requireLogin}
+              />
+            ))}
+            {game.reviewCount > game.reviews.length && (
+              <p className={styles.reviewSubtitle}>
+                Son {game.reviews.length} inceleme gösteriliyor.
+              </p>
+            )}
+            {!game.reviews.length && game.previewReviews.length > 0 && (
+              <>
+                <p className={styles.reviewSubtitle}>ÖRNEK İNCELEMELER · TASARIM ÖNİZLEMESİ</p>
+                {game.previewReviews.map((review) => (
+                  <article key={review.author} className={styles.previewReview}>
                     <h3>{review.author} · Örnek</h3>
-                    <span>{'★'.repeat(review.rating)}</span>
-                  </div>
-                  <p>{review.text}</p>
-                </article>
-              ))}
-            </>
-          )}
+                    <RatingStars rating={review.rating} />
+                    <p>{review.text}</p>
+                  </article>
+                ))}
+              </>
+            )}
+          </div>
         </section>
       </div>
       {reviewOpen && (
@@ -281,6 +364,7 @@ function Detail({ slug, requireLogin }: { slug: string; requireLogin: (section: 
           onSaved={() => {
             setReviewOpen(false);
             setNotice('Puan ve inceleme bilgilerin güncellendi.');
+            selectTab('reviews');
             personal.retry();
             request.retry();
           }}

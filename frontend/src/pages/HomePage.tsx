@@ -5,6 +5,7 @@ import { ActionLink } from '../components/Action';
 import { RequestState } from '../components/RequestState';
 import { UserAvatar } from '../components/UserAvatar';
 import { PublicLinks } from '../components/PublicLinks';
+import { useMenuSound } from '../hooks/useMenuSound';
 import styles from './HomePage.module.css';
 
 const sections = [
@@ -35,6 +36,8 @@ export function HomePage() {
   const [selected, setSelected] = useState(0);
   const [lockedNotice, setLockedNotice] = useState(false);
   const firstItem = useRef<HTMLAnchorElement>(null);
+  const sound = useMenuSound();
+  const lastSelection = useRef(0);
   const items =
     auth.user?.role === 'admin'
       ? [
@@ -56,6 +59,8 @@ export function HomePage() {
     if (!auth.loading && !auth.error) firstItem.current?.focus({ preventScroll: true });
   }, [auth.loading, auth.error]);
   const choose = (index: number) => {
+    if (lastSelection.current !== index) sound.play();
+    lastSelection.current = index;
     setSelected(index);
     setLockedNotice(false);
   };
@@ -79,7 +84,11 @@ export function HomePage() {
       </div>
     );
   return (
-    <main className={styles.home}>
+    <main
+      className={styles.home}
+      onPointerDownCapture={sound.activate}
+      onKeyDownCapture={sound.activate}
+    >
       <div className={styles.wordmark} aria-hidden="true">
         GAMEVAULT
       </div>
@@ -239,7 +248,34 @@ export function HomePage() {
               <kbd>Enter ↵</kbd> Onayla
             </span>
           </p>
-          <PublicLinks />
+          <div className={styles.footerLinks}>
+            <button
+              className={styles.soundToggle}
+              type="button"
+              onClick={sound.toggle}
+              aria-pressed={!sound.muted}
+              aria-label="Menü sesi"
+              title={sound.muted ? 'Menü sesini aç' : 'Menü sesini kapat'}
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                aria-hidden="true"
+              >
+                <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+                {sound.muted ? (
+                  <path d="m16 9 6 6m0-6-6 6" />
+                ) : (
+                  <path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" />
+                )}
+              </svg>
+            </button>
+            <PublicLinks />
+          </div>
         </div>
       </footer>
     </main>

@@ -33,7 +33,7 @@ class StatusInput(ApiModel):
 
 class ReviewInput(ApiModel):
     model_config = ConfigDict(extra='forbid')
-    rating: int = Field(ge=1, le=5, strict=True)
+    rating: float = Field(ge=0.5, le=5, multiple_of=0.5, strict=True, allow_inf_nan=False)
     text: str = Field(default='', max_length=5000)
     is_spoiler: bool = False
 
@@ -51,7 +51,7 @@ class PersonalGame(ApiModel):
 class LibraryItem(ApiModel):
     game: GameSummary
     status: Status
-    my_rating: int | None
+    my_rating: float | None
 
 
 class LibraryList(ApiModel):

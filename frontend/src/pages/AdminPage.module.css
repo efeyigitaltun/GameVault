@@ -85,7 +85,8 @@
 .card > img {
   width: 152px;
   height: 100px;
-  object-fit: cover;
+  object-fit: contain;
+  background: #071629;
   border-radius: 4px;
 }
 .info {
@@ -168,7 +169,8 @@
 .coverPicker img {
   width: 120px;
   height: 80px;
-  object-fit: cover;
+  object-fit: contain;
+  background: #071629;
   border-radius: 4px;
 }
 .coverPicker > label {

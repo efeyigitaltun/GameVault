@@ -79,14 +79,14 @@ RULES = (
 class RatedGame:
     slug: str
     title: str
-    rating: int
+    rating: float
     markers: tuple[str, ...]
 
 
 class Evidence(ApiModel):
     slug: str
     title: str
-    rating: int
+    rating: float
 
 
 class Preference(ApiModel):
