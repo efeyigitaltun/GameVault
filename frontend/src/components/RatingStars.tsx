@@ -1,3 +1,4 @@
+import type { PointerEvent } from 'react';
 import styles from './RatingStars.module.css';
 
 export function RatingStars({ rating }: { rating: number }) {
@@ -23,10 +24,33 @@ export function RatingPicker({
   disabled: boolean;
   onChange: (rating: number) => void;
 }) {
+  function selectAtPointer(event: PointerEvent<HTMLInputElement>) {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const position = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+    onChange(Math.max(0.5, Math.ceil(position * 10) / 2));
+  }
+
   return (
     <fieldset className={styles.picker}>
       <legend>Puanın</legend>
-      <div className={styles.slider}>
+      <div className={styles.starControl}>
+        <div className={styles.starRow} aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((index) => (
+            <svg key={index} viewBox="0 0 24 24" fill="none">
+              <path
+                className={styles.emptyStar}
+                d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9Z"
+              />
+              <path
+                className={styles.filledStar}
+                d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9Z"
+                style={{
+                  clipPath: `inset(0 ${(1 - Math.max(0, Math.min(1, value - index))) * 100}% 0 0)`,
+                }}
+              />
+            </svg>
+          ))}
+        </div>
         <input
           type="range"
           min="0.5"
@@ -38,24 +62,38 @@ export function RatingPicker({
             value ? `${value.toLocaleString('tr-TR')} / 5 yıldız` : 'Henüz puan vermedin'
           }
           onChange={(event) => onChange(Number(event.target.value))}
+          onPointerDown={(event) => {
+            if (disabled || event.button !== 0 || !event.isPrimary) return;
+            event.preventDefault();
+            event.currentTarget.focus({ preventScroll: true });
+            event.currentTarget.setPointerCapture(event.pointerId);
+            selectAtPointer(event);
+          }}
+          onPointerMove={(event) => {
+            if (!disabled && event.currentTarget.hasPointerCapture(event.pointerId))
+              selectAtPointer(event);
+          }}
           onPointerUp={(event) => {
-            if (!disabled) onChange(Number(event.currentTarget.value));
+            if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+              if (!disabled) selectAtPointer(event);
+              event.currentTarget.releasePointerCapture(event.pointerId);
+            }
+          }}
+          onPointerCancel={(event) => {
+            if (event.currentTarget.hasPointerCapture(event.pointerId))
+              event.currentTarget.releasePointerCapture(event.pointerId);
           }}
           onKeyDown={(event) => {
             if (!value && ['ArrowLeft', 'ArrowDown', 'Home'].includes(event.key)) onChange(0.5);
           }}
           disabled={disabled}
         />
-        <div className={styles.ends} aria-hidden="true">
-          <span>0,5</span>
-          <span>5</span>
-        </div>
       </div>
       <div className={styles.value} aria-live="polite" aria-atomic="true">
-        {value ? <RatingStars rating={value} /> : <p>Henüz puan vermedin</p>}
+        {value ? <strong>{value.toLocaleString('tr-TR')} / 5</strong> : <p>Henüz puan vermedin</p>}
       </div>
       <p className={styles.hint}>
-        Kaydırarak puan ver. Ok tuşlarıyla yarım yıldız artırıp azaltabilirsin.
+        Yıldızların üzerinde sürükleyerek puan ver. Yarım yıldız da seçebilirsin.
       </p>
     </fieldset>
   );

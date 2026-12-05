@@ -70,7 +70,7 @@ test('guest keyboard fallback respects locked sections and normal footer control
   await expect(page).toHaveURL(/\/giris\?sonraki=%2Fkesfet$/);
 });
 
-test('rating slider drags, moves by half stars, persists and retains drafts after failure', async ({ page, ui }, testInfo) => {
+test('stars fill while dragging, support touch and half scores, persist and retain failed drafts', async ({ page, ui }, testInfo) => {
   await page.goto('/oyun/wide-game');
   await page.getByRole('button', { name: /^(İNCELEME YAZ|PUAN VER VE İNCELE)$/ }).click();
   const dialog = page.getByRole('dialog');
@@ -78,14 +78,28 @@ test('rating slider drags, moves by half stars, persists and retains drafts afte
   await expect(dialog.getByRole('radio')).toHaveCount(0);
   const box = (await slider.boundingBox())!;
   await page.mouse.move(box.x + 8, box.y + box.height / 2);
+  await expect(slider).toHaveAttribute('aria-valuetext', 'Henüz puan vermedin');
   await page.mouse.down();
+  await page.mouse.move(box.x + box.width * .45, box.y + box.height / 2, { steps: 6 });
+  await expect(slider).toHaveValue('2.5');
   await page.mouse.move(box.x + box.width - 8, box.y + box.height / 2, { steps: 12 });
   await page.mouse.up();
   await expect(slider).toHaveValue('5');
+  await page.mouse.click(box.x + box.width * .09, box.y + box.height / 2);
+  await expect(slider).toHaveValue('0.5');
+  await page.mouse.click(box.x + box.width * .11, box.y + box.height / 2);
+  await expect(slider).toHaveValue('1');
   if (testInfo.project.use.hasTouch) {
     const touchBox = (await slider.boundingBox())!;
     await page.touchscreen.tap(touchBox.x + 8, touchBox.y + touchBox.height / 2);
     await expect(slider).toHaveValue('0.5');
+    const touch = await page.context().newCDPSession(page);
+    try {
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: touchBox.x + 8, y: touchBox.y + touchBox.height / 2 }] });
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: touchBox.x + touchBox.width * .85, y: touchBox.y + touchBox.height / 2 }] });
+      await expect(slider).toHaveValue('4.5');
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    } finally { await touch.detach(); }
   }
   await slider.press('Home');
   await expect(slider).toHaveValue('0.5');
@@ -93,6 +107,9 @@ test('rating slider drags, moves by half stars, persists and retains drafts afte
   await slider.press('ArrowLeft');
   await expect(slider).toHaveValue('4.5');
   await expect(slider).toHaveAttribute('aria-valuetext', '4,5 / 5 yıldız');
+  await dialog.locator('legend').click();
+  await dialog.getByRole('group', { name: 'Puanın', exact: true }).screenshot({ path: `test-results/ui/star-control-${testInfo.project.name}.png` });
+  await page.screenshot({ path: `test-results/ui/stars-${testInfo.project.name}.png` });
   ui.failSave = true;
   await dialog.getByRole('button', { name: 'PUANI VE İNCELEMEYİ KAYDET', exact: true }).click();
   await expect(dialog.getByRole('alert')).toHaveText('Kaydedilemedi.');

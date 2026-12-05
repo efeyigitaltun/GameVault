@@ -51,3 +51,10 @@ Mobilde yatay taşma görülmedi (390 piksel pencere / 375 piksel kullanılabili
 Arayüz düzeltmesinin yayını: Kullanıcının açık onayıyla **`ed3f3541675537fe89c62ed276405f05e417b92d`** main'e alındı. Render **`dep-dca6m65g1s2s73ao6g90`**, 5 Aralık 2026 **22:50:48 Türkiye saati** başlangıcıyla **55,5 saniyede başarılı / Live** oldu. Asıl proje de main dalında eşitlendi; özel ayarlar ve diğer dosyalar korundu.
 
 Canlı kontrol: Apex, ARK, Age of Empires ve diğer 460×215 kapaklar 258,6×120,86 piksel; 616×353 Balatro kapağı 258,6×148,19 piksel olarak doğal oranında görüntülendi. Apex puan penceresinde sürgü fareyle 5'e taşındı ve ok tuşuyla 4,5 seçildi; kaydetmeden vazgeçildi ve mevcut 4 puan korundu. Ana ekranın boş alanına tıklandığında aktif elemanın BODY olduğu doğrulandı; aşağı tuşu Kütüphanem'i seçti. Yeniden boş alana tıklayıp Enter'a basınca Kütüphanem'e geçildi. Canlı kullanıcı verisi yazılmadı; konsol hatası görülmedi. Ana ekran açık bırakıldı, Docker kapalı.
+
+
+## Yıldızların üzerinden puan seçimi
+
+Kullanıcının sonraki isteğiyle görünen sürgü çizgisi kaldırıldı. Puan, beş büyük yıldızın üzerinde tıklama veya sürükleme ile seçilir; fare/parmak ilerledikçe yıldızlar yarım puan adımlarıyla dolar. Sayısal karşılık altında gösterilir. Başka yerde yalnızca fareyi gezdirmek puanı değiştirmez. Kontrolün odağı ve yarım puanlık klavye desteği korunur. Puan kaydetme API'si ve mevcut kayıtlar değişmedi.
+
+Dört ekran boyutunda **16 izole arayüz testi geçti**. Yarım yıldız sınırları, fare basılıyken dolma, mobilde gerçek dokunma hareketi, klavye, kayıt/yeniden açma ve hata sonrası taslak korunması kontrol edildi. Derleme ve biçim kontrolü başarılı; lint hatası yok, önceki 5 uyarı sürüyor. Docker açılmadı. Önizleme, yerel örnek oyun verileriyle alındı.
