@@ -29,3 +29,11 @@ Gerçek Neon veya yerel kullanıcı verileri yerine ayrı geçici PostgreSQL 18/
 ## Kapak kaynakları
 
 [Balatro](https://store.steampowered.com/app/2379780/Balatro/), [Celeste](https://store.steampowered.com/app/504230/Celeste/), [Ghost of Tsushima DIRECTOR'S CUT](https://store.steampowered.com/app/2215430/Ghost_of_Tsushima_DIRECTORS_CUT/). Kaynak görseller çalışma alanında tutulur; görsel hakları ilgili sahiplerine aittir.
+
+## Canlı yayın
+
+Kullanıcının açık onayıyla **`9a52fcc3dc2f210004e980421ca26c52f0e525bf`** main dalına alındı ve Render'da özellikle bu commit seçildi. **`dep-dca69jjrjlhs738uhpn0`** dağıtımı 5 Aralık 2026 saat **22:23:58 Türkiye saati** başlangıcıyla **40,7 saniyede başarılı / Live** oldu. Asıl bilgisayar projesi de main dalında bu sürüme getirildi; özel ayarlar ve diğer dosyaların korunduğu kontrol edildi.
+
+Canlı Celeste sayfasında mevcut 1 oyuncu puanı ve 1 inceleme korundu. Kapak 616×353 olarak, `contain` yerleşimiyle yüklendi. Genel bakış/İncelemeler sekmeleri ve yanıt listesinin yüklenmesi doğrulandı; yanıt kutusu kullanılabilir durumda. Masaüstü ve 390×844 görünümünde 4,5 yıldız seçildi ve **kaydetmeden vazgeçildi**. Yeni puan, inceleme veya yanıt gönderilmedi.
+
+Mobilde yatay taşma görülmedi (390 piksel pencere / 375 piksel kullanılabilir alan / 375 piksel içerik). 1280×720 ana ekranda klavye seçimi, ses kontrolü ve soldan sağa saydamlaşan beyaz zemin doğrulandı; tarayıcı konsolunda hata görülmedi. Sesin gerçek cihazdaki duyumu ayrıca kullanıcı tarafından denenebilir. Ekran ölçüsü geçici kontrolün ardından varsayılana döndürüldü. Bu yayın için Docker açılmadı.
