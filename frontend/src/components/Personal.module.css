@@ -17,6 +17,8 @@
   min-width: 0;
 }
 .game img {
+  width: 104px;
+  height: auto;
   flex-shrink: 0;
   border-radius: 4px;
   object-fit: contain;

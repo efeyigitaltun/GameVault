@@ -4,7 +4,7 @@
 
 ## Değişiklikler
 
-- Kapaklar kartlarda, oyun detayında, haftanın keşfinde ve yönetici önizlemesinde oranı korunarak gösterilir. Görselin başlığı veya kenarları kesilmez. Farklı oranlarda koyu boşluk kalabilir; görsel genişletilerek yapay biçimde netleştirilmez.
+- Kapaklar kartlarda, oyun detayında, haftanın keşfinde ve yönetici önizlemesinde kendi en-boy oranlarıyla gösterilir. Sabit görüntü yüksekliği zorlanmaz; görselin başlığı/kenarları kesilmez ve kutunun içinde siyah şerit oluşmaz. Görsel genişletilerek yapay biçimde netleştirilmez.
 - Kullanıcının gösterdiği Balatro, Celeste ve Ghost of Tsushima kapakları canlı yönetici panelinden yenilendi. Eski 460×215 yerine resmî Steam sayfalarındaki 616×353 kapaklar yüklendi; canlıdan geri okunarak boyutları doğrulandı. Oyun puanları ve bilgileri değiştirilmedi. Diğer kapakların kaynak çözünürlüğü bu işlemle artmaz. Yeni yüklemeler için 1280×720 veya daha büyük yatay görsel önerisi forma eklendi.
 - Genel bakış ve İncelemeler artık klavye ile de kullanılabilen gerçek sekmelerdir. Seçili sekme adresin `#about` / `#reviews` bölümünde kalır. Hakkında metni, etiketler ve oyun bilgileri ayrı kartlara yerleştirildi; incelemeler başlık, tarih, yıldız ve yanıt alanıyla gösterilir.
 - Puanlar **0,5–5 aralığında, yarım yıldız adımlarıyla** seçilir. Yarım yıldızlar görsel olarak da gösterilir. Kütüphane, ortalama puan, temel tercih özeti ve Gemini girdisi bu değerleri korur. Gemini yorum metni/girdi sürümü güncellendiğinden eski raporlar gerektiğinde güncel değil olarak işaretlenir.
@@ -37,3 +37,12 @@ Kullanıcının açık onayıyla **`9a52fcc3dc2f210004e980421ca26c52f0e525bf`** 
 Canlı Celeste sayfasında mevcut 1 oyuncu puanı ve 1 inceleme korundu. Kapak 616×353 olarak, `contain` yerleşimiyle yüklendi. Genel bakış/İncelemeler sekmeleri ve yanıt listesinin yüklenmesi doğrulandı; yanıt kutusu kullanılabilir durumda. Masaüstü ve 390×844 görünümünde 4,5 yıldız seçildi ve **kaydetmeden vazgeçildi**. Yeni puan, inceleme veya yanıt gönderilmedi.
 
 Mobilde yatay taşma görülmedi (390 piksel pencere / 375 piksel kullanılabilir alan / 375 piksel içerik). 1280×720 ana ekranda klavye seçimi, ses kontrolü ve soldan sağa saydamlaşan beyaz zemin doğrulandı; tarayıcı konsolunda hata görülmedi. Sesin gerçek cihazdaki duyumu ayrıca kullanıcı tarafından denenebilir. Ekran ölçüsü geçici kontrolün ardından varsayılana döndürüldü. Bu yayın için Docker açılmadı.
+
+
+## Kullanıcı geri bildirimi sonrası arayüz düzeltmesi
+
+- Puan düğmeleri kaldırıldı. Yerel `range` sürgüsü fare, dokunma ve klavye ile 0,5 aralıklı puan seçer. Yıldız ve sayı anında güncellenir. İlk seçimde puan önizlemesinin boyu değişip sürüklemeyi kesmesin diye önizleme alanı sabit yer ayırır.
+- Ana ekranın ok, Home/End ve Enter kontrolü artık sadece menü odağına bağlı değildir. Boş alana tıklandıktan sonra son seçili bölümden devam edilir. Odaklanmış diğer bağlantı/düğmelerin Enter davranışı korunur; form alanlarının tuşlarına ve tarayıcı kısayollarına müdahale edilmez. Dinleyici ana ekrandan ayrılınca kaldırılır.
+- Önceki sabit 16:9 alan, 460×215 kapaklara siyah şerit ekliyordu. Kartlar ve oyun detayında doğal oran; haftanın keşfi, inceleme penceresi ve yönetici önizlemelerinde otomatik yükseklik kullanıldı.
+- Bu turda yalnız arayüz değişti; API ve veritabanı geçişi yok. Docker açılmadı. Yeni `npm run test:ui` komutu yerel örnek API yanıtlarıyla üretim derlemesini test eder. Gerçek hesap, e-posta veya canlı veri kullanmaz.
+- Dört ekran boyutunda **16 arayüz testi geçti**: ilk girişte klavye, boş alana tıklama ve fareyle seçim sonrası ok/Enter, konuk kilitleri, alt satır düğmelerinin normal Enter davranışı, sürükleme, mobil dokunma, yarım puan kaydı/yeniden açma, hata sonrası taslağı koruma ve farklı kapak oranları. Derleme/biçim kontrolü başarılı; lint hatası yok, önceki 5 uyarı sürüyor. Önceki 245 Python ve 84 tarayıcı sonucu önceki özellik paketine aittir; bu turda yeniden çalıştırılmadı.

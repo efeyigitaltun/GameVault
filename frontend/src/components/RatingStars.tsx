@@ -26,23 +26,37 @@ export function RatingPicker({
   return (
     <fieldset className={styles.picker}>
       <legend>Puanın</legend>
-      <div className={styles.options}>
-        {Array.from({ length: 10 }, (_, i) => (i + 1) / 2).map((rating) => (
-          <label key={rating}>
-            <input
-              type="radio"
-              name="rating"
-              aria-label={`${rating.toLocaleString('tr-TR')} yıldız`}
-              checked={value === rating}
-              onChange={() => onChange(rating)}
-              disabled={disabled}
-            />
-            <span aria-hidden="true">{rating.toLocaleString('tr-TR')} ★</span>
-          </label>
-        ))}
+      <div className={styles.slider}>
+        <input
+          type="range"
+          min="0.5"
+          max="5"
+          step="0.5"
+          value={value || 0.5}
+          aria-label="Puanın"
+          aria-valuetext={
+            value ? `${value.toLocaleString('tr-TR')} / 5 yıldız` : 'Henüz puan vermedin'
+          }
+          onChange={(event) => onChange(Number(event.target.value))}
+          onPointerUp={(event) => {
+            if (!disabled) onChange(Number(event.currentTarget.value));
+          }}
+          onKeyDown={(event) => {
+            if (!value && ['ArrowLeft', 'ArrowDown', 'Home'].includes(event.key)) onChange(0.5);
+          }}
+          disabled={disabled}
+        />
+        <div className={styles.ends} aria-hidden="true">
+          <span>0,5</span>
+          <span>5</span>
+        </div>
       </div>
-      {value ? <RatingStars rating={value} /> : <p>Henüz puan vermedin</p>}
-      <p className={styles.hint}>Yarım yıldız aralıklarıyla 0,5–5 puan seçebilirsin.</p>
+      <div className={styles.value} aria-live="polite" aria-atomic="true">
+        {value ? <RatingStars rating={value} /> : <p>Henüz puan vermedin</p>}
+      </div>
+      <p className={styles.hint}>
+        Kaydırarak puan ver. Ok tuşlarıyla yarım yıldız artırıp azaltabilirsin.
+      </p>
     </fieldset>
   );
 }

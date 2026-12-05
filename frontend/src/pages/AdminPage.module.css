@@ -84,7 +84,7 @@
 }
 .card > img {
   width: 152px;
-  height: 100px;
+  height: auto;
   object-fit: contain;
   background: #071629;
   border-radius: 4px;
@@ -168,7 +168,7 @@
 }
 .coverPicker img {
   width: 120px;
-  height: 80px;
+  height: auto;
   object-fit: contain;
   background: #071629;
   border-radius: 4px;
@@ -267,7 +267,7 @@
   }
   .card > img {
     width: 100px;
-    height: 70px;
+    height: auto;
   }
   .cardActions {
     width: 100%;
@@ -290,7 +290,7 @@
   .coverPicker img {
     align-self: center;
     width: 180px;
-    height: 120px;
+    height: auto;
   }
   .actions {
     align-items: stretch;
@@ -304,7 +304,7 @@
   }
   .card > img {
     width: 80px;
-    height: 60px;
+    height: auto;
   }
   .info h2 {
     font-size: 18px;

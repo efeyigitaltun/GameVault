@@ -10,7 +10,8 @@
     "format": "prettier --write src",
     "format:check": "prettier --check src",
     "preview": "vite preview",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:ui": "npm run build && playwright test --config playwright.ui.config.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.0",

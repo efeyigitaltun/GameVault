@@ -65,7 +65,7 @@
 .featureCover {
   flex-shrink: 0;
   width: 364.8px;
-  height: 240px;
+  height: auto;
   border-radius: 6px;
   box-shadow: var(--shadow-card);
   object-fit: contain;
@@ -262,7 +262,7 @@
   }
   .featureCover {
     width: 304px;
-    height: 200px;
+    height: auto;
   }
   .catalog {
     gap: 24px;

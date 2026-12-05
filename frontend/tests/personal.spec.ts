@@ -39,7 +39,7 @@ for (const [name, width, height] of [['desktop', 1440, 1080], ['tablet', 768, 10
     const dialog = page.getByRole('dialog');
     await dialog.getByRole('button', { name: 'PUANI VE İNCELEMEYİ KAYDET', exact: true }).click();
     await expect(dialog.getByRole('alert')).toHaveText('Önce 0,5–5 arasında bir puan seç.');
-    await dialog.getByRole('radio', { name: '5 yıldız', exact: true }).check();
+    await dialog.getByRole('slider', { name: 'Puanın', exact: true }).press('End');
     await dialog.getByRole('textbox', { name: 'İncelemen · İsteğe bağlı', exact: true }).fill(review);
     await dialog.getByRole('checkbox').check();
     expect(await dialog.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
@@ -58,14 +58,16 @@ for (const [name, width, height] of [['desktop', 1440, 1080], ['tablet', 768, 10
     await expect(ownArticle.getByText(review, { exact: true })).toBeVisible();
     await page.reload();
     await page.getByRole('button', { name: 'İNCELEMEMİ DÜZENLE', exact: true }).click();
-    await expect(dialog.getByRole('radio', { name: '5 yıldız', exact: true })).toBeChecked();
+    await expect(dialog.getByRole('slider', { name: 'Puanın', exact: true })).toHaveValue('5');
     await expect(dialog.getByRole('textbox')).toHaveValue(review);
     await dialog.getByRole('textbox').fill('Kaydedilmeyecek taslak');
     await page.keyboard.press('Escape');
     await expect(dialog).not.toBeVisible();
     await page.getByRole('button', { name: 'İNCELEMEMİ DÜZENLE', exact: true }).click();
     await expect(dialog.getByRole('textbox')).toHaveValue(review);
-    await dialog.getByRole('radio', { name: '4 yıldız', exact: true }).check();
+    await dialog.getByRole('slider', { name: 'Puanın', exact: true }).press('End');
+    await dialog.getByRole('slider', { name: 'Puanın', exact: true }).press('ArrowLeft');
+    await dialog.getByRole('slider', { name: 'Puanın', exact: true }).press('ArrowLeft');
     await dialog.getByRole('textbox').fill(`${review} düzenlendi`);
     await dialog.getByRole('button', { name: 'PUANI VE İNCELEMEYİ KAYDET', exact: true }).click();
     await expect(dialog).not.toBeVisible();

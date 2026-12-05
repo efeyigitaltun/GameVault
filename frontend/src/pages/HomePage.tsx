@@ -36,6 +36,7 @@ export function HomePage() {
   const [selected, setSelected] = useState(0);
   const [lockedNotice, setLockedNotice] = useState(false);
   const firstItem = useRef<HTMLAnchorElement>(null);
+  const menu = useRef<HTMLElement>(null);
   const sound = useMenuSound();
   const lastSelection = useRef(0);
   const items =
@@ -58,6 +59,46 @@ export function HomePage() {
   useEffect(() => {
     if (!auth.loading && !auth.error) firstItem.current?.focus({ preventScroll: true });
   }, [auth.loading, auth.error]);
+  useEffect(() => {
+    if (auth.loading || auth.error) return;
+    function handleKey(event: KeyboardEvent) {
+      if (
+        event.defaultPrevented ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey
+      )
+        return;
+      const target = event.target instanceof HTMLElement ? event.target : null;
+      if (target?.isContentEditable || target?.closest('input, textarea, select, [role="dialog"]'))
+        return;
+      const controls = Array.from(menu.current?.querySelectorAll<HTMLElement>('a, button') ?? []);
+      if (!controls.length) return;
+      if (event.key === 'Enter') {
+        // Focused links and buttons keep their normal Enter action.
+        if (target?.closest('a, button')) return;
+        event.preventDefault();
+        sound.activate();
+        controls[Math.min(lastSelection.current, controls.length - 1)]?.click();
+        return;
+      }
+      if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      sound.activate();
+      const focused = controls.indexOf(document.activeElement as HTMLElement);
+      const index = focused >= 0 ? focused : Math.min(lastSelection.current, controls.length - 1);
+      const next =
+        event.key === 'Home'
+          ? 0
+          : event.key === 'End'
+            ? controls.length - 1
+            : (index + (event.key === 'ArrowDown' ? 1 : -1) + controls.length) % controls.length;
+      controls[next]?.focus({ preventScroll: true });
+    }
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [auth.loading, auth.error, sound]);
   const choose = (index: number) => {
     if (lastSelection.current !== index) sound.play();
     lastSelection.current = index;
@@ -84,11 +125,7 @@ export function HomePage() {
       </div>
     );
   return (
-    <main
-      className={styles.home}
-      onPointerDownCapture={sound.activate}
-      onKeyDownCapture={sound.activate}
-    >
+    <main className={styles.home} onPointerDownCapture={sound.activate}>
       <div className={styles.wordmark} aria-hidden="true">
         GAMEVAULT
       </div>
@@ -132,26 +169,7 @@ export function HomePage() {
             {auth.user ? 'OYUN EVRENİN SENİ BEKLİYOR' : 'Keşfetmek için bir hesap şart değil.'}
           </span>
         </div>
-        <nav
-          className={styles.menu}
-          aria-label="Oyun menüsü"
-          onKeyDown={(event) => {
-            if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
-            event.preventDefault();
-            const controls = Array.from(
-              event.currentTarget.querySelectorAll<HTMLElement>('a, button'),
-            );
-            const index = controls.indexOf(document.activeElement as HTMLElement);
-            const next =
-              event.key === 'Home'
-                ? 0
-                : event.key === 'End'
-                  ? controls.length - 1
-                  : (index + (event.key === 'ArrowDown' ? 1 : -1) + controls.length) %
-                    controls.length;
-            controls[next]?.focus();
-          }}
-        >
+        <nav ref={menu} className={styles.menu} aria-label="Oyun menüsü">
           {items.map((item, index) => {
             const shared = {
               className: `${styles.menuItem} ${activeIndex === index ? styles.selected : ''}`,

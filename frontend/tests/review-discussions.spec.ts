@@ -23,7 +23,8 @@ test('tabs, half-star ratings and editable spoiler replies work on desktop and p
     await expect(about).toHaveAttribute('aria-selected', 'true');
     await page.getByRole('button', { name: width >= 900 ? 'İNCELEME YAZ' : 'PUAN VER VE İNCELE', exact: true }).click();
     const dialog = page.getByRole('dialog');
-    await dialog.getByRole('radio', { name: '4,5 yıldız', exact: true }).check();
+    await dialog.getByRole('slider', { name: 'Puanın', exact: true }).press('End');
+    await dialog.getByRole('slider', { name: 'Puanın', exact: true }).press('ArrowLeft');
     await dialog.getByRole('textbox').fill('Yarım puanla değerlendirdiğim bir oyun.');
     await dialog.getByRole('button', { name: 'PUANI VE İNCELEMEYİ KAYDET', exact: true }).click();
     await expect(dialog).not.toBeVisible();
