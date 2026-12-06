@@ -1,6 +1,6 @@
 # Mavi tema ve topluluk düzenlemeleri
 
-6 Aralık 2026. Bu değişiklikler inceleme sürümüdür; henüz canlıya alınmadı.
+Canlı: 6 Aralık 2026. Uygulama sürümü `8e40c73`, adres: https://gamevault-e.me. Render dağıtımı `dep-dcabs8p7lnhs73b073cg`, Türkiye saatiyle 04:45:07 başlangıcıyla 48,5 saniyede başarılı / Live oldu. Kullanıcının açık canlıya alma talebiyle yayımlandı.
 
 ## Görünüm ve davranış
 
@@ -44,4 +44,13 @@ Kaynaklar oyun başına JSON içinde kaydedildi. Sürüm ayrımları ve yeni kon
 - Derleme, kaynak biçimi ve değişen Python dosyalarının Ruff kontrolü geçti. Lint hatası yok; önceden var olan beş uyarı sürüyor.
 - Ayrı geçici PostgreSQL ve Mailpit kullanıldı. Canlı kullanıcı verisi değiştirilmedi; test konteynerleri temizlendi ve Docker Desktop kapatıldı.
 
-Görsel önizlemeler çalışma klasöründeki `work/community-polish/ui/` altındadır. Yeni ortam değişkeni gerekmez. Yayına geçildiğinde mevcut başlangıç işlemi iki Alembic geçişini uygular; canlıya alma bu inceleme aşamasına dahil değildir.
+Görsel önizlemeler çalışma klasöründeki `work/community-polish/ui/` altındadır. Yeni ortam değişkeni gerekmez. Yayın başlangıcında mevcut işlem iki Alembic geçişini uyguladı. Canlı API üzerinden yeni yorum tabloları ve konsol ilişkileri doğrulandı.
+
+
+## Canlı doğrulama
+
+Render’da seçilen tam kaynak commit `8e40c73e9fb71d1957684075b3cded7fccac3f42`; otomatik yayın kapalı kaldı. Ana sayfanın yüklediği dosyalar `index-DCjgLmLG.css` ve `index-BNDTikh2.js`. Sağlık API’si PostgreSQL için başarılı döndü; 62 oyun korunuyor. Hazırlanan 56 oyunun konsol ilişkileri tek tek kontrol edildi. Nintendo Switch 2 filtresi 17 oyun döndürdü.
+
+GTA VI kapağı canlıda 600 × 1067 olarak yüklendi; gömülü kenarlığı kırpan %7,5 ölçek doğrulandı. Mavi görünüm ve 12 px düğme köşeleri görüldü. Apex incelemesinde mevcut oyuncu avatarı yüklendi; spoiler açıldığında beğeni ve yanıt kontrolleri göründü. Mevcut açık listede boş yorum durumu, yorum formu ve spoiler seçeneği açıldı; tarayıcı hata kaydı yoktu. Beğeni, yorum, puan, liste veya hesap kaydı oluşturulmadı; e-posta ve Gemini isteği gönderilmedi. Yazma akışları yayından önce ayrı test veritabanında doğrulanmıştı.
+
+GitHub main ve bilgisayardaki asıl proje klasörü kaynak sürümle eşitlendi. Özel ayarlar ve mevcut belgelerden oluşan 20 dosya hash kontrolüyle korundu. Bu yayın sırasında Docker açılmadı. Bu kaydı ekleyen belge commit’i yeni uygulama dağıtımı gerektirmez.

@@ -1,6 +1,6 @@
 # Oyuncu listeleri ve katalog görünümü
 
-Sonraki inceleme sürümü liste yorumlarını ve liste sahibi moderasyonunu ekler. Henüz canlıya alınmadı; [güncel çalışma kaydı](Topluluk_ve_Mavi_Tema.md).
+6 Aralık 2026 tarihli `8e40c73` sürümü liste yorumlarını ve liste sahibi moderasyonunu canlıya aldı. [Güncel yayın kaydı](Topluluk_ve_Mavi_Tema.md). Aşağıdaki bölüm önceki sürümün tarihsel kaydıdır.
 
 Canlı: 6 Aralık 2026. Uygulama sürümü `2afe79f`, adres: https://gamevault-e.me. Render dağıtımı `dep-dcaahvek1f9s739b331g`, Türkiye saatiyle 03:14:53 başlangıcıyla 38 saniyede başarılı / Live oldu. Kullanıcı bu sürümün canlıya alınmasını açıkça istedi.
 

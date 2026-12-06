@@ -1,6 +1,6 @@
 # Oyun detayı ve topluluk istatistikleri
 
-Sonraki inceleme sürümünde mavi tema geri getirildi; açık istatistik/yorum kartları, avatarlar, beğeniler ve konsol bilgileri eklendi. Henüz yayında olmayan bu düzenlemeler için [güncel çalışma kaydı](Topluluk_ve_Mavi_Tema.md).
+6 Aralık 2026 tarihli `8e40c73` sürümünde mavi tema geri getirildi; açık istatistik/yorum kartları, avatarlar, beğeniler ve konsol bilgileri canlıya alındı. [Güncel yayın kaydı](Topluluk_ve_Mavi_Tema.md). Aşağıdaki bölüm önceki sürümün tarihsel kaydıdır.
 
 Canlı: 6 Aralık 2026. Uygulama sürümü `2f72636`, adres: https://gamevault-e.me. Render dağıtımı `dep-dcab4eojo6nc73aov7e0`, Türkiye saatiyle 03:54:19 başlangıcıyla 38,9 saniyede başarılı / Live oldu. Kullanıcının açık canlıya alma talebiyle yayımlandı.
 
