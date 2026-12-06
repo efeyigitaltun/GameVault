@@ -18,7 +18,11 @@ export function GameCover({
         <img className={styles.backdrop} src={game.artwork.card} alt="" loading="lazy" />
       )}
       <img
-        className={portrait ? styles.portrait : styles.fallback}
+        className={
+          portrait
+            ? `${styles.portrait} ${game.slug === 'grand-theft-auto-vi' ? styles.trimmed : ''}`
+            : styles.fallback
+        }
         src={portrait ?? game.artwork.card}
         alt={alt}
         width="600"

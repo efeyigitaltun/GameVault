@@ -2,7 +2,7 @@
   position: relative;
   isolation: isolate;
   min-height: calc(100svh - 96px);
-  background: #17191f;
+  background: linear-gradient(180deg, #0d147e 0 590px, #142a94 1100px, #0d147e 100%);
 }
 .banner {
   position: absolute;
@@ -24,8 +24,8 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, #14161d30 0%, #17191f24 28%, #17191fbe 68%, #17191f 100%),
-    linear-gradient(90deg, #17191f66, transparent 70%);
+    linear-gradient(180deg, #0b207e20 0%, #0d147e35 28%, #0d147ed9 68%, #0d147e 100%),
+    linear-gradient(90deg, #0d147e70, transparent 70%);
 }
 .content {
   max-width: calc(var(--content-width) + 2 * var(--page-gutter));
@@ -95,9 +95,9 @@
 }
 .platforms span {
   border: 1px solid #737c8a;
-  border-radius: 5px;
-  background: #1d2028c9;
-  color: #e2e7ef;
+  border-radius: 11px;
+  background: #f5f8fdee;
+  color: #223353;
   padding: 5px 10px;
   font-size: 11px;
   line-height: 1.4;
@@ -120,16 +120,16 @@
 .memberStatus {
   width: auto;
   max-width: 100%;
-  background: #252a34;
+  background: #f5f8fd;
 }
 .statusButton,
 .readReviews {
   min-height: 44px;
   padding: 12px 16px;
   border: 1px solid #596273;
-  border-radius: 5px;
-  background: #252a34;
-  color: #e2e7ef;
+  border-radius: 11px;
+  background: #f5f8fd;
+  color: #223353;
   font-size: 12px;
   font-weight: 650;
 }
@@ -160,10 +160,10 @@
 }
 .sectionLinks button[aria-selected='true'] {
   border-bottom-color: #f38b66;
-  background: #262b35;
-  color: white;
+  background: #edf4ff;
+  color: #0d2479;
 }
-.sectionLinks button:hover {
+.sectionLinks button:not([aria-selected='true']):hover {
   color: white;
   background: #ffffff08;
 }
@@ -188,7 +188,7 @@
   border: 1px solid #414652;
   border-radius: 9px;
   padding: 26px;
-  background: #23262f;
+  background: var(--surface-card);
   box-shadow: 0 6px 18px #0002;
   min-width: 0;
 }
@@ -252,7 +252,7 @@
 }
 .tagList span {
   border: 1px solid #535b69;
-  border-radius: 5px;
+  border-radius: 11px;
   color: #d4dae5;
   font-size: 11px;
   padding: 7px 10px;
@@ -283,7 +283,8 @@
   padding: 40px 24px;
   border: 1px dashed #596273;
   border-radius: 10px;
-  background: #22262f;
+  background: #eaf1fc;
+  color: #163169;
 }
 .emptyReviews > span {
   font-size: 32px;
@@ -291,7 +292,7 @@
 }
 .emptyReviews p {
   max-width: 440px;
-  color: #bfc7d4;
+  color: #536580;
   line-height: 1.7;
   font-size: 14px;
 }
@@ -299,11 +300,11 @@
   padding: 24px;
   border: 1px dashed #596273;
   border-radius: 9px;
-  background: #22262f;
+  background: #eaf1fc;
   display: grid;
   gap: 12px;
   line-height: 1.7;
-  color: #d4dae5;
+  color: #223353;
   font-size: 14px;
 }
 .mobileSave {

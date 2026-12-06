@@ -1,6 +1,7 @@
+from datetime import datetime
+
 from pydantic import BaseModel, ConfigDict
 from pydantic.alias_generators import to_camel
-from datetime import datetime
 
 
 class ApiModel(BaseModel):
@@ -35,11 +36,18 @@ class GameSummary(ApiModel):
     is_archived: bool = False
 
 
+class PublicAvatar(ApiModel):
+    key: str
+    url: str
+
+
 class CommunityReview(ReviewPreview):
     id: int
     is_spoiler: bool
     updated_at: datetime
     reply_count: int = 0
+    like_count: int = 0
+    author_avatar: PublicAvatar | None = None
 
 
 class RatingBin(ApiModel):

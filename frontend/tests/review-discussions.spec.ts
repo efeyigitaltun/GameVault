@@ -8,6 +8,7 @@ test('tabs, half-star ratings and editable spoiler replies work on desktop and p
   expect(login.ok()).toBe(true);
   const { csrfToken } = await login.json();
   const headers = { Origin: 'http://127.0.0.1:5174', 'X-CSRF-Token': csrfToken };
+  expect((await page.request.put('/api/account/avatar', { headers, data: { key: 'robot' } })).ok()).toBe(true);
   for (const [width, height] of [[1440, 1080], [390, 844], [320, 780]]) {
     await page.setViewportSize({ width, height });
     await page.goto('/oyun/ashen-crown');
@@ -25,12 +26,17 @@ test('tabs, half-star ratings and editable spoiler replies work on desktop and p
     const dialog = page.getByRole('dialog');
     await dialog.getByRole('slider', { name: 'Puanın', exact: true }).press('End');
     await dialog.getByRole('slider', { name: 'Puanın', exact: true }).press('ArrowLeft');
-    await dialog.getByRole('textbox').fill('Yarım puanla değerlendirdiğim bir oyun.');
+    await dialog.getByRole('textbox').fill('Yarım puanla değerlendirdiğim bir oyun. '.repeat(25));
     await dialog.getByRole('button', { name: 'PUANI VE İNCELEMEYİ KAYDET', exact: true }).click();
     await expect(dialog).not.toBeVisible();
     await expect(reviews).toHaveAttribute('aria-selected', 'true');
     const thread = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'CatalogAdmin', exact: true }) });
     await expect(thread.getByLabel('4.5 / 5 yıldız', { exact: true })).toBeVisible();
+    await expect(thread.getByRole('img', { name: 'CatalogAdmin profil fotoğrafı' })).toHaveAttribute('src', '/assets/avatars/robot.svg');
+    await thread.getByRole('button', { name: 'Devamını oku' }).click();
+    await thread.getByRole('button', { name: 'Daha az göster' }).click();
+    await thread.getByRole('button', { name: 'İncelemeyi beğen (0)', exact: true }).click();
+    await expect(thread.getByRole('button', { name: 'Beğeniyi geri al (1)', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await thread.getByRole('button', { name: /Yanıtlar/ }).click();
     await thread.getByRole('textbox', { name: 'Bir yanıt yaz', exact: true }).fill('Yanıt testi: son bölüm sürprizli.');
     await thread.getByRole('checkbox').check();
@@ -52,6 +58,7 @@ test('tabs, half-star ratings and editable spoiler replies work on desktop and p
     await expect(thread.getByText('Düzenlenmiş yanıt.', { exact: true })).toBeVisible();
     await page.reload();
     await expect(reviews).toHaveAttribute('aria-selected', 'true');
+    await expect(thread.getByRole('button', { name: 'Beğeniyi geri al (1)', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await thread.getByRole('button', { name: /Yanıtlar/ }).click();
     await expect(thread.getByText('Düzenlenmiş yanıt.', { exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);

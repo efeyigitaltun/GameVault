@@ -1,0 +1,33 @@
+.wrapper {
+  min-width: 0;
+}
+.text {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+  font-size: 14px;
+  color: inherit;
+}
+.clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  margin-top: 8px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: #254cb2;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.more:hover {
+  text-decoration: underline;
+}

@@ -5,6 +5,8 @@ import { useAuth } from '../auth/AuthContext';
 import { ApiError, getJson, mutateJson } from '../api/client';
 import type { Game } from '../types/catalog';
 import { RatingStars } from './RatingStars';
+import { UserAvatar } from './UserAvatar';
+import { TextExcerpt } from './TextExcerpt';
 import styles from './ReviewThread.module.css';
 
 interface Reply {
@@ -13,6 +15,7 @@ interface Reply {
   text: string;
   isSpoiler: boolean;
   updatedAt: string;
+  authorAvatar?: { key: string; url: string } | null;
 }
 interface ReplyPage {
   items: Reply[];
@@ -25,11 +28,13 @@ export function ReviewThread({
   review,
   slug,
   archived,
+  liked = false,
   requireLogin,
 }: {
   review: Game['reviews'][number];
   slug: string;
   archived: boolean;
+  liked?: boolean;
   requireLogin: (section: string) => void;
 }) {
   const auth = useAuth();
@@ -45,6 +50,35 @@ export function ReviewThread({
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [deleting, setDeleting] = useState<number | null>(null);
+  const [likeState, setLikeState] = useState<{ liked: boolean; likeCount: number } | null>(null);
+  const [likeBusy, setLikeBusy] = useState(false);
+  const [likeError, setLikeError] = useState('');
+  const currentLike = likeState ?? { liked, likeCount: review.likeCount ?? 0 };
+
+  async function toggleLike() {
+    if (!auth.user) {
+      requireLogin('İncelemeyi beğenmek');
+      return;
+    }
+    setLikeBusy(true);
+    setLikeError('');
+    try {
+      const result = await mutateJson<{ liked: boolean; likeCount: number }>(
+        `/api/me/reviews/${review.id}/like`,
+        currentLike.liked ? 'DELETE' : 'PUT',
+        undefined,
+        auth.csrfToken,
+      );
+      setLikeState(result);
+    } catch (failure) {
+      setLikeError(
+        failure instanceof ApiError ? failure.message : 'Beğeni kaydedilemedi. Tekrar dene.',
+      );
+      if (failure instanceof ApiError && [401, 403].includes(failure.status)) void auth.refresh();
+    } finally {
+      setLikeBusy(false);
+    }
+  }
 
   function fail(error: unknown) {
     setError(error instanceof ApiError ? error.message : 'İşlem tamamlanamadı. Tekrar dene.');
@@ -129,15 +163,34 @@ export function ReviewThread({
 
   const discussion = (
     <>
-      <p className={styles.text}>{review.text}</p>
-      <button
-        className={styles.toggle}
-        aria-expanded={open}
-        aria-controls={`replies-${review.id}`}
-        onClick={toggle}
-      >
-        <span aria-hidden="true">↳</span> Yanıtlar ({total}) {open ? '−' : '+'}
-      </button>
+      <TextExcerpt text={review.text} />
+      <div className={styles.toolbar}>
+        <button
+          className={styles.like}
+          aria-pressed={currentLike.liked}
+          aria-label={`${currentLike.liked ? 'Beğeniyi geri al' : 'İncelemeyi beğen'} (${currentLike.likeCount})`}
+          disabled={auth.loading || likeBusy || (archived && !currentLike.liked)}
+          onClick={() => {
+            void toggleLike();
+          }}
+        >
+          <span aria-hidden="true">{currentLike.liked ? '♥' : '♡'}</span>{' '}
+          {currentLike.liked ? 'Beğendin' : 'Beğen'} <span>{currentLike.likeCount}</span>
+        </button>
+        <button
+          className={styles.toggle}
+          aria-expanded={open}
+          aria-controls={`replies-${review.id}`}
+          onClick={toggle}
+        >
+          <span aria-hidden="true">↳</span> Yanıtlar ({total}) {open ? '−' : '+'}
+        </button>
+      </div>
+      {likeError && (
+        <p role="alert" className={styles.feedback}>
+          {likeError}
+        </p>
+      )}
       {open && (
         <div id={`replies-${review.id}`} className={styles.discussion}>
           {loading && <p role="status">Yanıtlar yükleniyor…</p>}
@@ -154,6 +207,15 @@ export function ReviewThread({
           {replies.map((reply) => (
             <div className={styles.reply} key={reply.id}>
               <div className={styles.replyHeader}>
+                <UserAvatar
+                  user={
+                    auth.user?.username === reply.author
+                      ? auth.user
+                      : { displayName: reply.author, avatar: reply.authorAvatar ?? null }
+                  }
+                  size={30}
+                  label={`${reply.author} profil fotoğrafı`}
+                />
                 <Link to={`/oyuncu/${encodeURIComponent(reply.author)}`}>{reply.author}</Link>
                 <time dateTime={reply.updatedAt}>
                   {new Date(reply.updatedAt).toLocaleDateString('tr-TR')}
@@ -162,10 +224,10 @@ export function ReviewThread({
               {reply.isSpoiler ? (
                 <details>
                   <summary>Spoiler — yanıtı göster</summary>
-                  <p className={styles.text}>{reply.text}</p>
+                  <TextExcerpt text={reply.text} />
                 </details>
               ) : (
-                <p className={styles.text}>{reply.text}</p>
+                <TextExcerpt text={reply.text} />
               )}
               {auth.user?.username === reply.author && (
                 <div className={styles.replyActions}>
@@ -270,9 +332,15 @@ export function ReviewThread({
     <article className={styles.card}>
       <header className={styles.header}>
         <div className={styles.author}>
-          <span className={styles.initial} aria-hidden="true">
-            {review.author.slice(0, 1).toUpperCase()}
-          </span>
+          <UserAvatar
+            user={
+              auth.user?.username === review.author
+                ? auth.user
+                : { displayName: review.author, avatar: review.authorAvatar ?? null }
+            }
+            size={44}
+            label={`${review.author} profil fotoğrafı`}
+          />
           <div>
             <h3>
               <Link to={`/oyuncu/${encodeURIComponent(review.author)}`}>{review.author}</Link>
@@ -282,7 +350,7 @@ export function ReviewThread({
             </time>
           </div>
         </div>
-        <RatingStars rating={review.rating} />
+        <RatingStars rating={review.rating} badge />
       </header>
       {review.isSpoiler ? (
         <details>

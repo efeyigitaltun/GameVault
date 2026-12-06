@@ -4,6 +4,7 @@ import { useAuth } from '../auth/AuthContext';
 import { ApiError, mutateJson } from '../api/client';
 import { Action, ActionLink } from '../components/Action';
 import { GameCard } from '../components/GameCard';
+import { GameStatusSelect } from '../components/GameStatusSelect';
 import { Modal } from '../components/Modal';
 import { RequestState } from '../components/RequestState';
 import { useApi } from '../hooks/useApi';
@@ -170,24 +171,14 @@ export function LibraryPage() {
                     {item.myRating !== null && (
                       <p className={styles.myRating}>Senin puanın: ★ {item.myRating} / 5</p>
                     )}
-                    <select
-                      className={personalStyles.select}
-                      aria-label={`${item.game.title} oyun durumu`}
+                    <GameStatusSelect
+                      label={`${item.game.title} oyun durumu`}
                       value={item.status}
                       disabled={busy || item.game.isArchived}
-                      onChange={(event) => {
-                        void updateGame(item, {
-                          type: 'status',
-                          status: event.target.value as LibraryStatus,
-                        });
+                      onChange={(status) => {
+                        void updateGame(item, { type: 'status', status });
                       }}
-                    >
-                      {Object.entries(statusLabels).map(([value, label]) => (
-                        <option key={value} value={value}>
-                          {label}
-                        </option>
-                      ))}
-                    </select>
+                    />
                     <button
                       disabled={busy}
                       className={personalStyles.secondary}

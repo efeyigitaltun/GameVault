@@ -1,10 +1,10 @@
 from datetime import datetime
+
 from sqlalchemy import (
     Boolean,
     CheckConstraint,
     DateTime,
     ForeignKey,
-    Integer,
     Numeric,
     String,
     Text,
@@ -13,6 +13,7 @@ from sqlalchemy import (
     func,
 )
 from sqlalchemy.orm import Mapped, mapped_column
+
 from app.database import Base
 
 
@@ -63,3 +64,13 @@ class ReviewReply(Base):
     is_spoiler: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class ReviewLike(Base):
+    __tablename__ = 'review_likes'
+    review_id: Mapped[int] = mapped_column(
+        ForeignKey('reviews.id', ondelete='CASCADE'), primary_key=True
+    )
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey('users.id', ondelete='CASCADE'), primary_key=True
+    )

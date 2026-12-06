@@ -9,10 +9,11 @@ from sqlalchemy import func, select
 
 from app.auth import AuthSession, current_session, throttle
 from app.auth_models import Profile
+from app.avatar_options import avatar_info
 from app.models import Game
 from app.personal import Database, Writer, no_cache
 from app.personal_models import LibraryEntry, Review, ReviewReply
-from app.schemas import ApiModel
+from app.schemas import ApiModel, PublicAvatar
 
 router = APIRouter(tags=['Review replies'], dependencies=[Depends(no_cache)])
 
@@ -29,6 +30,7 @@ class ReplyView(ApiModel):
     text: str
     is_spoiler: bool
     updated_at: datetime
+    author_avatar: PublicAvatar | None = None
 
 
 class ReplyList(ApiModel):
@@ -53,9 +55,11 @@ def check_writable(game):
 
 
 def reply_view(db, reply):
+    profile = db.get(Profile, reply.user_id)
     return {
         'id': reply.id,
-        'author': db.scalar(select(Profile.username).where(Profile.user_id == reply.user_id)),
+        'author': profile.username,
+        'author_avatar': avatar_info(profile, profile.username) if profile.is_public else None,
         'text': reply.text,
         'is_spoiler': reply.is_spoiler,
         'updated_at': reply.updated_at,
@@ -92,7 +96,7 @@ def list_replies(
         select(func.count()).select_from(ReviewReply).where(ReviewReply.review_id == review.id)
     )
     rows = db.execute(
-        select(ReviewReply, Profile.username)
+        select(ReviewReply, Profile)
         .join(Profile, Profile.user_id == ReviewReply.user_id)
         .where(ReviewReply.review_id == review.id)
         .order_by(ReviewReply.id)
@@ -101,10 +105,17 @@ def list_replies(
     ).all()
     return {
         'items': [
-            dict(
-                id=r.id, author=name, text=r.text, is_spoiler=r.is_spoiler, updated_at=r.updated_at
-            )
-            for r, name in rows
+            {
+                'id': r.id,
+                'author': profile.username,
+                'author_avatar': avatar_info(profile, profile.username)
+                if profile.is_public
+                else None,
+                'text': r.text,
+                'is_spoiler': r.is_spoiler,
+                'updated_at': r.updated_at,
+            }
+            for r, profile in rows
         ],
         'total': total,
         'limit': limit,

@@ -1,9 +1,12 @@
 import type { PointerEvent } from 'react';
 import styles from './RatingStars.module.css';
 
-export function RatingStars({ rating }: { rating: number }) {
+export function RatingStars({ rating, badge = false }: { rating: number; badge?: boolean }) {
   return (
-    <span className={styles.rating} aria-label={`${rating} / 5 yıldız`}>
+    <span
+      className={`${styles.rating} ${badge ? styles.badge : ''}`}
+      aria-label={`${rating} / 5 yıldız`}
+    >
       <span className={styles.track} aria-hidden="true">
         ☆☆☆☆☆
         <span className={styles.fill} style={{ width: `${rating * 20}%` }}>

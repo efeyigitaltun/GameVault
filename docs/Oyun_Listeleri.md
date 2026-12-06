@@ -1,5 +1,7 @@
 # Oyuncu listeleri ve katalog görünümü
 
+Sonraki inceleme sürümü liste yorumlarını ve liste sahibi moderasyonunu ekler. Henüz canlıya alınmadı; [güncel çalışma kaydı](Topluluk_ve_Mavi_Tema.md).
+
 Canlı: 6 Aralık 2026. Uygulama sürümü `2afe79f`, adres: https://gamevault-e.me. Render dağıtımı `dep-dcaahvek1f9s739b331g`, Türkiye saatiyle 03:14:53 başlangıcıyla 38 saniyede başarılı / Live oldu. Kullanıcı bu sürümün canlıya alınmasını açıkça istedi.
 
 - Keşfet sayfasında topluluk listeleri ve tüm listelere bağlantı bulunur. Kütüphanem içindeki “Oyun listelerim” bağlantısı kişisel listelere gider.

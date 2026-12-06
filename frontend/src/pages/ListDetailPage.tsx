@@ -5,6 +5,7 @@ import { ApiError, getJson, mutateJson } from '../api/client';
 import { Action, ActionLink } from '../components/Action';
 import { GameCard } from '../components/GameCard';
 import { ListEditor } from '../components/ListEditor';
+import { ListComments } from '../components/ListComments';
 import { Modal } from '../components/Modal';
 import { RatingPicker, RatingStars } from '../components/RatingStars';
 import { RequestState } from '../components/RequestState';
@@ -180,6 +181,11 @@ export function ListDetailPage() {
           <p>Bu listedeki oyunlar şu anda katalogda görünmüyor.</p>
         </div>
       )}
+      <ListComments
+        key={`${list.id}-${auth.user?.id ?? 'guest'}`}
+        listId={list.id}
+        isOwner={list.isOwner}
+      />
       {editing && (
         <ListEditor
           list={list}
@@ -195,8 +201,8 @@ export function ListDetailPage() {
         <Modal title="LİSTEYİ SİL?" locked={busy} onClose={() => setDeleting(false)}>
           <div className={styles.panel}>
             <p>
-              “{list.title}” ve bu listeye verilen puanlar silinecek. Oyunların, oyun puanların ve
-              kütüphanen korunur.
+              “{list.title}”, liste yorumları ve listeye verilen puanlar silinecek. Oyunların, oyun
+              puanların ve kütüphanen korunur.
             </p>
             {error && <p role="alert">{error}</p>}
             <div className={styles.actions}>

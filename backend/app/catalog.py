@@ -1,10 +1,11 @@
 from sqlalchemy import case, func, select
-from app.models import Game
+
 from app.auth_models import Profile
-from app.personal_models import Review, ReviewReply
+from app.avatar_options import avatar_info
 from app.game_covers import artwork_for
 from app.game_statistics import game_statistics
-
+from app.models import Game
+from app.personal_models import Review, ReviewLike, ReviewReply
 
 rating_totals = (
     select(
@@ -64,12 +65,17 @@ def _recent_reviews(db, game_id):
     query = (
         select(
             Review,
-            Profile.username,
+            Profile,
             select(func.count(ReviewReply.id))
             .where(ReviewReply.review_id == Review.id)
             .correlate(Review)
             .scalar_subquery()
             .label('reply_count'),
+            select(func.count(ReviewLike.user_id))
+            .where(ReviewLike.review_id == Review.id)
+            .correlate(Review)
+            .scalar_subquery()
+            .label('like_count'),
         )
         .join(Profile, Profile.user_id == Review.user_id)
         .where(Review.game_id == game_id, Review.text != '')
@@ -79,12 +85,14 @@ def _recent_reviews(db, game_id):
     return [
         {
             'id': review.id,
-            'author': username,
+            'author': profile.username,
+            'author_avatar': avatar_info(profile, profile.username) if profile.is_public else None,
+            'like_count': like_count,
             'rating': review.rating,
             'text': review.text,
             'is_spoiler': review.is_spoiler,
             'updated_at': review.updated_at,
             'reply_count': reply_count,
         }
-        for review, username, reply_count in db.execute(query).all()
+        for review, profile, reply_count, like_count in db.execute(query).all()
     ]

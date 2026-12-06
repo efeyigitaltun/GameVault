@@ -1,0 +1,94 @@
+.control {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  position: relative;
+  width: 100%;
+  max-width: 250px;
+  color: #223353;
+}
+.control select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 38px 12px 36px;
+  border: 1px solid #cbd6e5;
+  border-radius: 13px;
+  background: #f5f8fd;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  appearance: none;
+  box-shadow: 0 3px 10px #0716291a;
+  cursor: pointer;
+}
+.control select:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.control select:focus-visible {
+  outline: 3px solid #9fcaff;
+  outline-offset: 3px;
+}
+.dot {
+  position: absolute;
+  z-index: 1;
+  left: 16px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #5176bd;
+  pointer-events: none;
+}
+.control[data-status='playing'] .dot {
+  background: #29946a;
+}
+.control[data-status='completed'] .dot {
+  background: #7253b8;
+}
+.control[data-status='paused'] .dot {
+  background: #c58b26;
+}
+.control[data-status='dropped'] .dot {
+  background: #a16b71;
+}
+.control > svg {
+  position: absolute;
+  right: 14px;
+  pointer-events: none;
+}
+.control option {
+  background: #f5f8fd;
+  color: #223353;
+}
+@supports (appearance: base-select) {
+  .control select,
+  .control select::picker(select) {
+    appearance: base-select;
+  }
+  .control select::picker-icon {
+    display: none;
+  }
+  .control select::picker(select) {
+    margin-top: 6px;
+    border: 1px solid #cbd6e5;
+    border-radius: 13px;
+    background: #f5f8fd;
+    color: #223353;
+    box-shadow: 0 12px 30px #07162930;
+    padding: 5px;
+  }
+  .control option {
+    padding: 11px 14px;
+    border-radius: 8px;
+  }
+  .control option:hover,
+  .control option:focus {
+    background: #e6eefb;
+  }
+  .control option:checked {
+    background: #dbe8ff;
+    color: #183d8e;
+  }
+}

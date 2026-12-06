@@ -93,3 +93,16 @@
   font-size: 12px;
   color: var(--color-muted);
 }
+
+.badge {
+  padding: 7px 11px;
+  background: #3159ab;
+  border-radius: 12px;
+  color: white;
+}
+.badge .track {
+  color: #ffffff6b;
+}
+.badge .fill {
+  color: white;
+}

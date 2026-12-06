@@ -20,6 +20,11 @@
 .fallback {
   object-fit: contain;
 }
+.trimmed {
+  /* The official phone artwork includes a thin purple frame. */
+  transform: scale(1.075);
+  transform-origin: center;
+}
 .cover > .backdrop {
   object-fit: cover;
   filter: blur(18px) brightness(0.6);

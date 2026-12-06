@@ -11,13 +11,13 @@
 .grid article {
   min-width: 0;
   padding: 22px;
-  border: 1px solid #414652;
+  border: 1px solid #c9d7ee;
   border-radius: 9px;
-  background: linear-gradient(155deg, #2c303b, #22252e);
+  background: linear-gradient(155deg, #f9fbff, #eaf1fc);
   box-shadow: 0 8px 24px #0002;
 }
 .grid h2 {
-  color: #bcc2ce;
+  color: #536580;
   font-size: 13px;
   line-height: 1.5;
   font-weight: 600;
@@ -27,11 +27,11 @@
   font-weight: 800;
   line-height: 1.2;
   margin: 12px 0 18px;
-  color: white;
+  color: #163169;
 }
 .score small {
   font-size: 14px;
-  color: #aeb6c4;
+  color: #576982;
   font-weight: 500;
 }
 .chart {
@@ -51,7 +51,7 @@
 .chart i {
   width: 100%;
   display: block;
-  background: #f2f3f7;
+  background: #3e68c7;
   border-radius: 4px 4px 0 0;
 }
 .chart > span:hover i {
@@ -60,17 +60,20 @@
 .axis {
   display: flex;
   justify-content: space-between;
-  color: #aeb6c4;
+  color: #576982;
   font-size: 10px;
   padding-top: 6px;
 }
 .note {
   font-size: 12px;
-  color: #aeb6c4;
+  color: #576982;
   line-height: 1.6;
 }
 .average .note {
   margin-top: 12px;
+}
+.section > .note {
+  color: #d5e8ff;
 }
 .activity h2 {
   display: flex;
@@ -79,7 +82,7 @@
   padding-bottom: 10px;
 }
 .activity h2 strong {
-  color: white;
+  color: #163169;
   font-size: 16px;
 }
 .activity dl {
@@ -91,17 +94,17 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  border-top: 1px solid #ffffff12;
+  border-top: 1px solid #c9d7ee;
   padding: 11px 0;
   font-size: 13px;
   line-height: 1.5;
 }
 .activity dt {
-  color: #d2d7e0;
+  color: #415675;
 }
 .activity dd {
   margin: 0;
-  color: white;
+  color: #163169;
   font-weight: 750;
 }
 .totals {
@@ -118,7 +121,7 @@
 }
 .totals strong {
   font-size: 28px;
-  color: white;
+  color: #163169;
 }
 .totals article > span {
   color: #e7a38d;

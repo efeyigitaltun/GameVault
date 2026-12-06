@@ -30,7 +30,7 @@ test('wide backdrop, portrait and community statistics work with accessible revi
   await page.screenshot({ path: `test-results/ui/game-detail-${testInfo.project.name}.png`, fullPage: true });
 });
 
-test('GTA VI has a full-height official portrait and newer uploads keep priority', async ({ page }) => {
+test('GTA VI has a full-height official portrait and newer uploads keep priority', async ({ page }, testInfo) => {
   let updated = false;
   const game = { ...games[0], slug: 'grand-theft-auto-vi', title: 'Grand Theft Auto VI', artwork: { ...games[0].artwork, card: '/api/games/grand-theft-auto-vi/cover/ad1a62eb1c51783821a14b8e25ca46bd6a1749485c9d86f9cbd88e6268cd7a6a.webp' } };
   await page.route('**/api/games?**', route => route.fulfill({ json: { items: [{ ...game, artwork: { ...game.artwork, card: updated ? '/ui-covers/wide.svg' : game.artwork.card } }], total: 1, offset: 0, limit: 24 } }));
@@ -42,6 +42,8 @@ test('GTA VI has a full-height official portrait and newer uploads keep priority
   const frame = await card.boundingBox();
   expect(Math.abs(frame!.height/frame!.width-1.5)).toBeLessThan(.03);
   await expect(card.locator('img')).toHaveCSS('object-position','50% 0%');
+  await expect(card.locator('img')).toHaveCSS('transform', 'matrix(1.075, 0, 0, 1.075, 0, 0)');
+  await card.screenshot({ path: `test-results/ui/gta-vi-${testInfo.project.name}.png` });
   updated = true;
   await page.reload();
   await expect(card.locator('img')).toHaveCount(2);

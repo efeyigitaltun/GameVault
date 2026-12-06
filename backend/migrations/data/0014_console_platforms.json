@@ -1,0 +1,619 @@
+{
+  "checkedOn": "2026-12-06",
+  "policy": "Add native console releases for the catalog edition. Cloud-only and unconfirmed future ports are excluded. Preserve existing administrator platforms.",
+  "games": [
+    {
+      "slug": "7-days-to-die",
+      "title": "7 Days to Die",
+      "addPlatforms": [
+        "PlayStation 5",
+        "Xbox Series X|S"
+      ],
+      "source": "https://en.wikipedia.org/wiki/7_Days_to_Die"
+    },
+    {
+      "slug": "age-of-empires-2-definitive-edition",
+      "title": "Age of Empires II: Definitive Edition",
+      "addPlatforms": [
+        "Xbox One",
+        "Xbox Series X|S",
+        "PlayStation 5"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Age_of_Empires_II%3A_Definitive_Edition",
+      "additionalSource": "https://www.ageofempires.com/games/aoeiide/"
+    },
+    {
+      "slug": "apex-legends",
+      "title": "Apex Legends",
+      "addPlatforms": [
+        "PlayStation 4",
+        "PlayStation 5",
+        "Xbox One",
+        "Xbox Series X|S",
+        "Nintendo Switch 2"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Apex_Legends"
+    },
+    {
+      "slug": "ark-survival-ascended",
+      "title": "ARK: Survival Ascended",
+      "addPlatforms": [
+        "Xbox Series X|S",
+        "PlayStation 5"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Ark%3A_Survival_Ascended"
+    },
+    {
+      "slug": "balatro",
+      "title": "Balatro",
+      "addPlatforms": [
+        "Nintendo Switch",
+        "Nintendo Switch 2",
+        "PlayStation 4",
+        "PlayStation 5",
+        "Xbox One",
+        "Xbox Series X|S"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Balatro"
+    },
+    {
+      "slug": "baldurs-gate-3",
+      "title": "Baldur's Gate 3",
+      "addPlatforms": [
+        "PlayStation 5",
+        "Xbox Series X|S"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Baldur%27s_Gate_3"
+    },
+    {
+      "slug": "celeste",
+      "title": "Celeste",
+      "addPlatforms": [
+        "Nintendo Switch",
+        "PlayStation 4",
+        "Xbox One"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Celeste_%28video_game%29"
+    },
+    {
+      "slug": "civilization-6",
+      "title": "Sid Meier’s Civilization VI",
+      "addPlatforms": [
+        "Nintendo Switch",
+        "PlayStation 4",
+        "Xbox One"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Civilization_VI"
+    },
+    {
+      "slug": "cyberpunk-2077",
+      "title": "Cyberpunk 2077",
+      "addPlatforms": [
+        "PlayStation 4",
+        "Xbox One",
+        "PlayStation 5",
+        "Xbox Series X|S",
+        "Nintendo Switch 2"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Cyberpunk_2077"
+    },
+    {
+      "slug": "danganronpa-trigger-happy-havoc",
+      "title": "Danganronpa: Trigger Happy Havoc",
+      "addPlatforms": [
+        "PlayStation Portable",
+        "PlayStation Vita",
+        "PlayStation 4",
+        "Xbox One",
+        "Nintendo Switch"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Danganronpa%3A_Trigger_Happy_Havoc"
+    },
+    {
+      "slug": "dave-the-diver",
+      "title": "DAVE THE DIVER",
+      "addPlatforms": [
+        "Nintendo Switch",
+        "PlayStation 4",
+        "PlayStation 5",
+        "Nintendo Switch 2",
+        "Xbox One",
+        "Xbox Series X|S"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Dave_the_Diver"
+    },
+    {
+      "slug": "dead-cells",
+      "title": "Dead Cells",
+      "addPlatforms": [
+        "Nintendo Switch",
+        "PlayStation 4",
+        "Xbox One",
+        "PlayStation 5"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Dead_Cells"
+    },
+    {
+      "slug": "death-stranding-directors-cut",
+      "title": "DEATH STRANDING DIRECTOR'S CUT",
+      "addPlatforms": [
+        "PlayStation 5",
+        "Xbox Series X|S"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Death_Stranding",
+      "additionalSource": "https://www.kojimaproductions.jp/en/death-stranding-directors-cut-beginners-guide"
+    },
+    {
+      "slug": "deep-rock-galactic",
+      "title": "Deep Rock Galactic",
+      "addPlatforms": [
+        "Xbox One",
+        "PlayStation 4",
+        "PlayStation 5",
+        "Xbox Series X|S"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Deep_Rock_Galactic"
+    },
+    {
+      "slug": "detroit-become-human",
+      "title": "Detroit: Become Human",
+      "addPlatforms": [
+        "PlayStation 4"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Detroit%3A_Become_Human"
+    },
+    {
+      "slug": "disco-elysium-the-final-cut",
+      "title": "Disco Elysium - The Final Cut",
+      "addPlatforms": [
+        "PlayStation 4",
+        "PlayStation 5",
+        "Nintendo Switch",
+        "Xbox One",
+        "Xbox Series X|S"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Disco_Elysium"
+    },
+    {
+      "slug": "doom-eternal",
+      "title": "DOOM Eternal",
+      "addPlatforms": [
+        "PlayStation 4",
+        "Xbox One",
+        "Nintendo Switch",
+        "PlayStation 5",
+        "Xbox Series X|S"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Doom_Eternal"
+    },
+    {
+      "slug": "dredge",
+      "title": "DREDGE",
+      "addPlatforms": [
+        "Nintendo Switch",
+        "PlayStation 4",
+        "PlayStation 5",
+        "Xbox One",
+        "Xbox Series X|S"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Dredge_%28video_game%29"
+    },
+    {
+      "slug": "dying-light",
+      "title": "Dying Light",
+      "addPlatforms": [
+        "PlayStation 4",
+        "Xbox One",
+        "Nintendo Switch",
+        "PlayStation 5",
+        "Xbox Series X|S"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Dying_Light"
+    },
+    {
+      "slug": "elden-ring",
+      "title": "ELDEN RING",
+      "addPlatforms": [
+        "PlayStation 4",
+        "PlayStation 5",
+        "Xbox One",
+        "Xbox Series X|S"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Elden_Ring"
+    },
+    {
+      "slug": "factorio",
+      "title": "Factorio",
+      "addPlatforms": [
+        "Nintendo Switch",
+        "Nintendo Switch 2"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Factorio"
+    },
+    {
+      "slug": "forza-horizon-5",
+      "title": "Forza Horizon 5",
+      "addPlatforms": [
+        "Xbox One",
+        "Xbox Series X|S",
+        "PlayStation 5"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Forza_Horizon_5",
+      "additionalSource": "https://www.playstation.com/en-us/games/forza-horizon-5/"
+    },
+    {
+      "slug": "ghost-of-tsushima-directors-cut",
+      "title": "Ghost of Tsushima DIRECTOR'S CUT",
+      "addPlatforms": [
+        "PlayStation 4",
+        "PlayStation 5"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Ghost_of_Tsushima"
+    },
+    {
+      "slug": "hades",
+      "title": "Hades",
+      "addPlatforms": [
+        "Nintendo Switch",
+        "PlayStation 4",
+        "PlayStation 5",
+        "Xbox One",
+        "Xbox Series X|S"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Hades_%28video_game%29"
+    },
+    {
+      "slug": "hitman-world-of-assassination",
+      "title": "HITMAN World of Assassination",
+      "addPlatforms": [
+        "PlayStation 4",
+        "PlayStation 5",
+        "Xbox One",
+        "Xbox Series X|S",
+        "Nintendo Switch 2"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Hitman_3",
+      "additionalSource": "https://ioi.dk/hitman"
+    },
+    {
+      "slug": "hogwarts-legacy",
+      "title": "Hogwarts Legacy",
+      "addPlatforms": [
+        "PlayStation 5",
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "Xbox One",
+        "Nintendo Switch",
+        "Nintendo Switch 2"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Hogwarts_Legacy"
+    },
+    {
+      "slug": "hollow-knight",
+      "title": "Hollow Knight",
+      "addPlatforms": [
+        "Nintendo Switch",
+        "PlayStation 4",
+        "Xbox One",
+        "Nintendo Switch 2",
+        "PlayStation 5",
+        "Xbox Series X|S"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Hollow_Knight"
+    },
+    {
+      "slug": "it-takes-two",
+      "title": "It Takes Two",
+      "addPlatforms": [
+        "PlayStation 4",
+        "PlayStation 5",
+        "Xbox One",
+        "Xbox Series X|S",
+        "Nintendo Switch",
+        "Nintendo Switch 2"
+      ],
+      "source": "https://en.wikipedia.org/wiki/It_Takes_Two_%28video_game%29"
+    },
+    {
+      "slug": "marvels-spider-man-remastered",
+      "title": "Marvel’s Spider-Man Remastered",
+      "addPlatforms": [
+        "PlayStation 5"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Marvel%27s_Spider-Man_%28video_game%29",
+      "additionalSource": "https://www.playstation.com/en-us/games/marvels-spider-man-remastered/"
+    },
+    {
+      "slug": "naraka-bladepoint",
+      "title": "NARAKA: BLADEPOINT",
+      "addPlatforms": [
+        "Xbox Series X|S",
+        "Xbox One",
+        "PlayStation 5"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Naraka%3A_Bladepoint"
+    },
+    {
+      "slug": "no-mans-sky",
+      "title": "No Man's Sky",
+      "addPlatforms": [
+        "Nintendo Switch",
+        "Nintendo Switch 2",
+        "PlayStation 4",
+        "PlayStation 5",
+        "Xbox One",
+        "Xbox Series X|S"
+      ],
+      "source": "https://en.wikipedia.org/wiki/No_Man%27s_Sky"
+    },
+    {
+      "slug": "ori-and-the-will-of-the-wisps",
+      "title": "Ori and the Will of the Wisps",
+      "addPlatforms": [
+        "Xbox One",
+        "Nintendo Switch",
+        "Xbox Series X|S"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Ori_and_the_Will_of_the_Wisps"
+    },
+    {
+      "slug": "outer-wilds",
+      "title": "Outer Wilds",
+      "addPlatforms": [
+        "Xbox One",
+        "PlayStation 4",
+        "PlayStation 5",
+        "Xbox Series X|S",
+        "Nintendo Switch"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Outer_Wilds"
+    },
+    {
+      "slug": "phasmophobia",
+      "title": "Phasmophobia",
+      "addPlatforms": [
+        "PlayStation 5",
+        "Xbox Series X|S"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Phasmophobia_%28video_game%29"
+    },
+    {
+      "slug": "portal-2",
+      "title": "Portal 2",
+      "addPlatforms": [
+        "PlayStation 3",
+        "Xbox 360",
+        "Nintendo Switch"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Portal_2"
+    },
+    {
+      "slug": "red-dead-redemption-2",
+      "title": "Red Dead Redemption 2",
+      "addPlatforms": [
+        "PlayStation 4",
+        "Xbox One"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Red_Dead_Redemption_2"
+    },
+    {
+      "slug": "resident-evil-4",
+      "title": "Resident Evil 4",
+      "addPlatforms": [
+        "PlayStation 4",
+        "PlayStation 5",
+        "Xbox Series X|S",
+        "Nintendo Switch 2"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Resident_Evil_4_%282023_video_game%29"
+    },
+    {
+      "slug": "rimworld",
+      "title": "RimWorld",
+      "addPlatforms": [
+        "PlayStation 4",
+        "Xbox One"
+      ],
+      "source": "https://en.wikipedia.org/wiki/RimWorld"
+    },
+    {
+      "slug": "satisfactory",
+      "title": "Satisfactory",
+      "addPlatforms": [
+        "PlayStation 5",
+        "Xbox Series X|S"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Satisfactory"
+    },
+    {
+      "slug": "slay-the-spire",
+      "title": "Slay the Spire",
+      "addPlatforms": [
+        "Nintendo Switch",
+        "PlayStation 4",
+        "Xbox One"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Slay_the_Spire"
+    },
+    {
+      "slug": "stardew-valley",
+      "title": "Stardew Valley",
+      "addPlatforms": [
+        "PlayStation 4",
+        "Xbox One",
+        "Nintendo Switch",
+        "PlayStation Vita",
+        "Nintendo Switch 2"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Stardew_Valley"
+    },
+    {
+      "slug": "stray",
+      "title": "Stray",
+      "addPlatforms": [
+        "PlayStation 4",
+        "PlayStation 5",
+        "Xbox One",
+        "Xbox Series X|S",
+        "Nintendo Switch",
+        "Nintendo Switch 2"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Stray_%28video_game%29"
+    },
+    {
+      "slug": "subnautica",
+      "title": "Subnautica",
+      "addPlatforms": [
+        "PlayStation 4",
+        "Xbox One",
+        "Nintendo Switch",
+        "PlayStation 5",
+        "Xbox Series X|S",
+        "Nintendo Switch 2"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Subnautica"
+    },
+    {
+      "slug": "team-fortress-2",
+      "title": "Team Fortress 2",
+      "addPlatforms": [
+        "Xbox 360",
+        "PlayStation 3"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Team_Fortress_2"
+    },
+    {
+      "slug": "terraria",
+      "title": "Terraria",
+      "addPlatforms": [
+        "PlayStation 3",
+        "Xbox 360",
+        "PlayStation Vita",
+        "PlayStation 4",
+        "Xbox One",
+        "Nintendo 3DS",
+        "Wii U",
+        "Nintendo Switch"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Terraria"
+    },
+    {
+      "slug": "the-binding-of-isaac-rebirth",
+      "title": "The Binding of Isaac: Rebirth",
+      "addPlatforms": [
+        "PlayStation 4",
+        "PlayStation Vita",
+        "New Nintendo 3DS",
+        "Wii U",
+        "Xbox One",
+        "Nintendo Switch",
+        "Nintendo Switch 2",
+        "PlayStation 5",
+        "Xbox Series X|S"
+      ],
+      "source": "https://en.wikipedia.org/wiki/The_Binding_of_Isaac%3A_Rebirth"
+    },
+    {
+      "slug": "the-witcher-3-wild-hunt",
+      "title": "The Witcher 3: Wild Hunt",
+      "addPlatforms": [
+        "PlayStation 4",
+        "Xbox One",
+        "Nintendo Switch",
+        "PlayStation 5",
+        "Xbox Series X|S",
+        "Nintendo Switch 2"
+      ],
+      "source": "https://en.wikipedia.org/wiki/The_Witcher_3%3A_Wild_Hunt"
+    },
+    {
+      "slug": "undertale",
+      "title": "Undertale",
+      "addPlatforms": [
+        "PlayStation 4",
+        "PlayStation Vita",
+        "Xbox One",
+        "Xbox Series X|S",
+        "Nintendo Switch"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Undertale"
+    },
+    {
+      "slug": "v-rising",
+      "title": "V Rising",
+      "addPlatforms": [
+        "PlayStation 5"
+      ],
+      "source": "https://en.wikipedia.org/wiki/V_Rising"
+    },
+    {
+      "slug": "valheim",
+      "title": "Valheim",
+      "addPlatforms": [
+        "Xbox One",
+        "Xbox Series X|S",
+        "PlayStation 5",
+        "Nintendo Switch 2"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Valheim",
+      "additionalSource": "https://valheim.com/faq/"
+    },
+    {
+      "slug": "vampire-survivors",
+      "title": "Vampire Survivors",
+      "addPlatforms": [
+        "Xbox One",
+        "Xbox Series X|S",
+        "Nintendo Switch",
+        "PlayStation 4",
+        "PlayStation 5"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Vampire_Survivors"
+    },
+    {
+      "slug": "battlefield-5",
+      "title": "Battlefield V",
+      "addPlatforms": [
+        "PlayStation 4",
+        "Xbox One"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Battlefield_V"
+    },
+    {
+      "slug": "dark-souls-3",
+      "title": "DARK SOULS III",
+      "addPlatforms": [
+        "PlayStation 4",
+        "Xbox One"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Dark_Souls_III"
+    },
+    {
+      "slug": "horizon-forbidden-west",
+      "title": "Horizon Forbidden West Complete Edition",
+      "addPlatforms": [
+        "PlayStation 5"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Horizon_Forbidden_West",
+      "additionalSource": "https://www.playstation.com/en-us/games/horizon-forbidden-west/"
+    },
+    {
+      "slug": "sekiro-shadows-die-twice",
+      "title": "Sekiro: Shadows Die Twice - GOTY Edition",
+      "addPlatforms": [
+        "PlayStation 4",
+        "Xbox One"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Sekiro%3A_Shadows_Die_Twice"
+    },
+    {
+      "slug": "grand-theft-auto-vi",
+      "title": "Grand Theft Auto VI",
+      "addPlatforms": [
+        "PlayStation 5",
+        "Xbox Series X|S"
+      ],
+      "source": "https://www.rockstargames.com/VI/out-now"
+    }
+  ]
+}

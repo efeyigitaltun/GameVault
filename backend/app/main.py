@@ -25,6 +25,7 @@ from app.google_login import GoogleCallbackPrivacy, router as google_router
 from app.game_covers import router as game_covers_router
 from app.review_replies import router as review_replies_router
 from app.game_lists import router as game_lists_router
+from app.community import router as community_router
 from app.personal_models import LibraryEntry, Review
 from app.catalog import game_data, rating_stats, rating_totals
 
@@ -48,6 +49,7 @@ def create_app() -> FastAPI:
     application.include_router(game_covers_router)
     application.include_router(review_replies_router)
     application.include_router(game_lists_router)
+    application.include_router(community_router)
 
     @application.exception_handler(RequestValidationError)
     async def invalid_request(_request, error):

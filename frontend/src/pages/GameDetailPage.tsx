@@ -10,7 +10,7 @@ import { GameStatistics } from '../components/GameStatistics';
 import { backdropCover } from '../lib/portraitCovers';
 import { useApi } from '../hooks/useApi';
 import { ApiError, mutateJson } from '../api/client';
-import { statusLabels } from '../types/catalog';
+import { GameStatusSelect } from '../components/GameStatusSelect';
 import type { Game, LibraryStatus, PersonalGame } from '../types/catalog';
 import { useAuth } from '../auth/AuthContext';
 import personalStyles from '../components/Personal.module.css';
@@ -36,6 +36,11 @@ function Detail({ slug, requireLogin }: { slug: string; requireLogin: (section: 
   const request = useApi<Game>(`/api/games/${encodeURIComponent(slug)}`);
   const personal = useApi<PersonalGame>(
     `/api/me/games/${encodeURIComponent(slug)}`,
+    0,
+    Boolean(auth.user),
+  );
+  const likes = useApi<{ reviewIds: number[] }>(
+    `/api/me/review-likes?game=${encodeURIComponent(slug)}`,
     0,
     Boolean(auth.user),
   );
@@ -154,19 +159,7 @@ function Detail({ slug, requireLogin }: { slug: string; requireLogin: (section: 
             </div>
             <div className={styles.actions}>
               {auth.user ? (
-                <select
-                  className={`${styles.memberStatus} ${personalStyles.select}`}
-                  aria-label="Oyun durumu"
-                  value={status}
-                  disabled={disabled}
-                  onChange={(event) => setDraftStatus(event.target.value as LibraryStatus)}
-                >
-                  {Object.entries(statusLabels).map(([value, label]) => (
-                    <option key={value} value={value}>
-                      {label}
-                    </option>
-                  ))}
-                </select>
+                <GameStatusSelect value={status} disabled={disabled} onChange={setDraftStatus} />
               ) : (
                 <button
                   className={styles.statusButton}
@@ -337,10 +330,11 @@ function Detail({ slug, requireLogin }: { slug: string; requireLogin: (section: 
               )}
               {game.reviews.map((review) => (
                 <ReviewThread
-                  key={review.id}
+                  key={`${review.id}-${auth.user?.id ?? 'guest'}`}
                   review={review}
                   slug={slug}
                   archived={game.isArchived}
+                  liked={likes.data?.reviewIds.includes(review.id) ?? false}
                   requireLogin={requireLogin}
                 />
               ))}

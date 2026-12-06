@@ -3,16 +3,6 @@
   background: var(--surface-page);
   background-attachment: fixed;
 }
-.gameDetail {
-  --surface-page: #17191f;
-  --surface-navigation: linear-gradient(180deg, #21242e, #17191f);
-  --surface-card: linear-gradient(155deg, #2c303b, #22252e);
-  --color-panel: #242833;
-  --color-muted: #b2bac8;
-  --color-cyan: #dce3ef;
-  --color-border: #444c5b;
-  --color-border-strong: #687486;
-}
 .gameDetail .main {
   max-width: none;
   padding: 0;

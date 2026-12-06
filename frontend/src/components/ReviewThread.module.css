@@ -190,3 +190,131 @@
     height: 32px;
   }
 }
+/* Açık kartlar, mavi sayfadan yorumları ayırır. */
+.card {
+  background: linear-gradient(155deg, #fff, #f0f5fd);
+  color: #21344f;
+  border-color: #ccdaee;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px #07162926;
+}
+.card .header {
+  border-bottom-color: #d6e0ef;
+}
+.card .author h3,
+.card .author a,
+.card .replyHeader a {
+  color: #173779;
+}
+.card time,
+.card .hint {
+  color: #61728b;
+}
+.card .text,
+.card .form > label,
+.card summary {
+  color: #2c405b;
+}
+.card .reply {
+  background: #e8eff9;
+  border-color: #d0dced;
+  border-radius: 13px;
+}
+.card .discussion {
+  border-left-color: #bdcce5;
+}
+.card .toggle,
+.card .confirm button,
+.card .formActions button {
+  background: #fff;
+  color: #234785;
+  border-color: #bdcde5;
+  border-radius: 11px;
+}
+.card .form textarea {
+  background: #fff;
+  color: #233a59;
+  border-color: #bacce6;
+  border-radius: 12px;
+}
+.card .form textarea::placeholder {
+  color: #6a7e9a;
+}
+.card .checkbox {
+  color: #415675;
+}
+.card .formActions .submit {
+  background: #244eae;
+  color: white;
+}
+.card .replyActions button {
+  color: #345a98;
+}
+.card .feedback {
+  color: #213b67;
+  background: #e2edff;
+  border-radius: 10px;
+}
+.card .confirm {
+  color: #4e3241;
+}
+.card :is(button, a, textarea, input, summary):focus-visible {
+  outline: 3px solid #2859bf;
+  outline-offset: 3px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.toolbar .toggle {
+  margin: 0;
+}
+.like {
+  min-height: 44px;
+  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #fff;
+  color: #315382;
+  border: 1px solid #c5d3e9;
+  border-radius: 11px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.like > span:first-child {
+  font-size: 21px;
+}
+.like[aria-pressed='true'] {
+  background: #fce9ed;
+  border-color: #efbdc9;
+  color: #a53d60;
+}
+.replyHeader > a {
+  margin-right: auto;
+}
+
+.listComments {
+  display: grid;
+  gap: 18px;
+}
+.listComments > h2 {
+  font-size: 23px;
+  font-weight: 800;
+}
+.listHint {
+  color: #d5e8ff;
+  font-size: 14px;
+}
+.listComments > .feedback {
+  padding: 14px;
+  border-radius: 12px;
+  background: white;
+  color: #183974;
+}

@@ -42,6 +42,8 @@ export interface Game extends GameSummary {
     isSpoiler: boolean;
     updatedAt: string;
     replyCount: number;
+    likeCount?: number;
+    authorAvatar?: { key: string; url: string } | null;
   }[];
   previewReviews: { author: string; rating: number; text: string }[];
   reviewCount: number;
