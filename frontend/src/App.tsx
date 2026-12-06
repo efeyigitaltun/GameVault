@@ -11,6 +11,8 @@ import { UserAvatar } from './components/UserAvatar';
 import { PublicPlayerPage } from './pages/PublicPlayerPage';
 import { AdminPage } from './pages/AdminPage';
 import { HomePage } from './pages/HomePage';
+import { ListsPage } from './pages/ListsPage';
+import { ListDetailPage } from './pages/ListDetailPage';
 import { PasswordRecoveryPage } from './pages/PasswordRecoveryPage';
 import { EmailVerificationPage } from './pages/EmailVerificationPage';
 import styles from './App.module.css';
@@ -100,6 +102,12 @@ export default function App() {
             <Link to="/kesfet" className={activeExplore ? styles.active : ''}>
               Keşfet
             </Link>
+            <Link
+              to="/listeler"
+              className={location.pathname.startsWith('/liste') ? styles.active : ''}
+            >
+              Listeler
+            </Link>
             {sections.map((item) => navItem(item))}
           </nav>
           <div className={styles.guest}>
@@ -132,6 +140,11 @@ export default function App() {
       <main id="main" className={styles.main} tabIndex={-1} ref={mainRef}>
         <Routes>
           <Route path="/kesfet" element={<DiscoverPage />} />
+          <Route path="/listeler" element={<ListsPage key={auth.user?.id ?? 'guest'} />} />
+          <Route
+            path="/liste/:id"
+            element={<ListDetailPage key={`${location.pathname}-${auth.user?.id ?? 'guest'}`} />}
+          />
           <Route
             path="/oyun/:slug"
             element={<GameDetailPage key={auth.user?.id ?? 'guest'} requireLogin={requireLogin} />}
@@ -185,6 +198,9 @@ export default function App() {
             <p className={styles.menuGuest}>{auth.user?.username ?? 'KONUK OYUNCU'}</p>
             <Link to="/kesfet" onClick={() => setMenuOpen(false)}>
               Keşfet <span>↗</span>
+            </Link>
+            <Link to="/listeler" onClick={() => setMenuOpen(false)}>
+              Oyun listeleri <span>↗</span>
             </Link>
             {sections.map((item) =>
               auth.user ? (

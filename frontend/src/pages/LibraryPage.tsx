@@ -95,6 +95,7 @@ export function LibraryPage() {
         </div>
         <ActionLink to="/kesfet">OYUN KEŞFET ↗</ActionLink>
       </div>
+      <ActionLink to="/listeler?benim=1">OYUN LİSTELERİM ↗</ActionLink>
       {notice && (
         <p className={personalStyles.feedback} role="status">
           {notice}

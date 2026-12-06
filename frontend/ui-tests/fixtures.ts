@@ -1,6 +1,7 @@
 import { test as base, expect } from '@playwright/test';
 import type { Game, OwnReview } from '../src/types/catalog';
 import type { Account } from '../src/auth/AuthContext';
+import type { PlayerList } from '../src/types/lists';
 
 const player: Account = {
   id: 1, username: 'UiPlayer', displayName: 'Test oyuncusu', email: 'ui@example.com',
@@ -18,21 +19,44 @@ function game(slug: string, title: string, image: string): Game {
 }
 
 export const games = [game('wide-game', 'Geniş Kapak', '/ui-covers/wide.svg'), game('tall-game', 'Diğer Kapak', '/ui-covers/tall.svg')];
-interface UiState { member: boolean; review: OwnReview | null; writes: OwnReview[]; failSave: boolean }
+interface UiState { member: boolean; review: OwnReview | null; writes: OwnReview[]; failSave: boolean; lists: PlayerList[]; failListSave: boolean }
 
 export const test = base.extend<{ ui: UiState }>({
   ui: [async ({ page }, use) => {
-    const state: UiState = { member: true, review: null, writes: [], failSave: false };
+    const state: UiState = { member: true, review: null, writes: [], failSave: false, lists: [], failListSave: false };
     await page.route('**/ui-covers/*.svg', route => {
       const [width, height] = route.request().url().endsWith('wide.svg') ? [460, 215] : [616, 353];
       return route.fulfill({ contentType: 'image/svg+xml', body: `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="#4b9bba"/><rect x="2" y="2" width="${width - 4}" height="${height - 4}" fill="none" stroke="#fff" stroke-width="4"/></svg>` });
     });
     await page.route('**/api/**', async route => {
-      const { pathname } = new URL(route.request().url());
+      const { pathname, searchParams } = new URL(route.request().url());
       const json = (value: unknown, status = 200) => route.fulfill({ status, json: value });
       if (pathname === '/api/auth/me') return json({ user: state.member ? player : null, csrfToken: state.member ? 'ui-fixture' : null });
       if (pathname === '/api/account') return json(player);
       if (pathname === '/api/auth/google') return json({ enabled: false });
+      if (pathname === '/api/lists') {
+        const mine = searchParams.get('scope') === 'mine';
+        const items = state.lists.filter(list => mine ? list.isOwner : list.isPublic);
+        return json({ items, total: items.length, limit: 12, offset: 0 });
+      }
+      const listId = pathname.match(/^\/api\/(?:me\/)?lists\/(\d+)/)?.[1];
+      const existing = state.lists.find(list => list.id === Number(listId));
+      if (pathname === '/api/me/lists' || (existing && pathname.startsWith('/api/me/lists/'))) {
+        const request = route.request();
+        if (state.failListSave) return json({ detail: 'Liste kaydedilemedi.' }, 503);
+        if (pathname.endsWith('/rating')) {
+          if (!existing) return json({}, 404);
+          const rating = request.method() === 'DELETE' ? null : request.postDataJSON().rating;
+          Object.assign(existing, { myRating: rating, rating, ratingCount: rating === null ? 0 : 1 });
+          return request.method() === 'DELETE' ? route.fulfill({ status: 204 }) : json(existing);
+        }
+        if (request.method() === 'DELETE') { state.lists = state.lists.filter(list => list !== existing); return route.fulfill({ status: 204 }); }
+        const data = request.postDataJSON();
+        const saved: PlayerList = { id: existing?.id ?? 100, title: data.title, description: data.description, author: 'UiPlayer', isOwner: true, isPublic: data.isPublic, games: data.games.map((slug: string) => games.find(game => game.slug === slug)), gameCount: data.games.length, rating: existing?.rating ?? null, ratingCount: existing?.ratingCount ?? 0, myRating: null, updatedAt: new Date().toISOString() };
+        if (existing) Object.assign(existing, saved); else state.lists.push(saved);
+        return json(saved, existing ? 200 : 201);
+      }
+      if (pathname.startsWith('/api/lists/')) return existing ? json(existing) : json({ detail: 'Liste bulunamadı.' }, 404);
       if (pathname === '/api/me/stats') return json({ libraryCount: 0, completedCount: 0, ratingCount: state.review ? 1 : 0, reviewCount: 0 });
       if (pathname === '/api/catalog/options') return json({ genres: ['Macera'], platforms: ['PC'] });
       if (pathname === '/api/games/featured') return json(games[0]);

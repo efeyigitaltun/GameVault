@@ -1,0 +1,46 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.heading h2 {
+  font-size: 21px;
+  font-weight: 800;
+}
+.heading a,
+.section p {
+  color: #eee5df;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.section a:hover {
+  text-decoration: underline;
+}
+.section p a,
+.section p button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.section p button {
+  border: 0;
+  background: transparent;
+  color: white;
+  font: inherit;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+@media (max-width: 899px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

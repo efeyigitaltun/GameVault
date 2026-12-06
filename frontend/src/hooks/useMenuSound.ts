@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 export function useMenuSound() {
   const audio = useRef<AudioContext | null>(null);
-  const lastPlayed = useRef(0);
+  const lastPlayed = useRef(-Infinity);
+  const pending = useRef(false);
   const [muted, setMuted] = useState(() => {
     try {
       return localStorage.getItem('gamevault-menu-muted') === 'true';
@@ -10,62 +11,76 @@ export function useMenuSound() {
       return false;
     }
   });
-
+  const mutedRef = useRef(muted);
   useEffect(
     () => () => {
-      void audio.current?.close();
+      const context = audio.current;
+      audio.current = null;
+      if (context && context.state !== 'closed') void context.close().catch(() => {});
     },
     [],
   );
 
-  function activate() {
-    if (muted || typeof AudioContext === 'undefined') return;
+  const activate = useCallback(() => {
+    if (mutedRef.current || typeof AudioContext === 'undefined') return;
     try {
       audio.current ??= new AudioContext();
       if (audio.current.state === 'suspended') void audio.current.resume().catch(() => {});
     } catch {
-      /* Ses desteği yoksa menü normal çalışır. */
+      /* Ses desteği yoksa menü yine kullanılabilir. */
     }
-  }
+  }, []);
 
-  function play() {
+  const play = useCallback(() => {
+    activate();
     const context = audio.current;
-    if (
-      muted ||
-      !context ||
-      context.state !== 'running' ||
-      performance.now() - lastPlayed.current < 70
-    )
-      return;
-    lastPlayed.current = performance.now();
-    const tone = context.createOscillator();
-    const volume = context.createGain();
-    const now = context.currentTime;
-    tone.type = 'sine';
-    tone.frequency.setValueAtTime(740, now);
-    tone.frequency.exponentialRampToValueAtTime(520, now + 0.055);
-    volume.gain.setValueAtTime(0.0001, now);
-    volume.gain.exponentialRampToValueAtTime(0.035, now + 0.006);
-    volume.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
-    tone.connect(volume);
-    volume.connect(context.destination);
-    tone.onended = () => {
-      tone.disconnect();
-      volume.disconnect();
+    if (mutedRef.current || !context || pending.current) return;
+    const emit = () => {
+      if (audio.current !== context || mutedRef.current || context.state !== 'running') return;
+      if (performance.now() - lastPlayed.current < 70) return;
+      lastPlayed.current = performance.now();
+      const tone = context.createOscillator();
+      const volume = context.createGain();
+      const now = context.currentTime;
+      tone.type = 'sine';
+      tone.frequency.setValueAtTime(740, now);
+      tone.frequency.exponentialRampToValueAtTime(520, now + 0.055);
+      volume.gain.setValueAtTime(0.0001, now);
+      volume.gain.exponentialRampToValueAtTime(0.035, now + 0.006);
+      volume.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+      tone.connect(volume);
+      volume.connect(context.destination);
+      tone.onended = () => {
+        tone.disconnect();
+        volume.disconnect();
+      };
+      tone.start(now);
+      tone.stop(now + 0.07);
     };
-    tone.start(now);
-    tone.stop(now + 0.07);
-  }
+    if (context.state === 'running') emit();
+    else if (context.state === 'suspended') {
+      pending.current = true;
+      // İlk ok tuşu, tarayıcının istediği ses etkileşimini de sağlar.
+      void context
+        .resume()
+        .then(emit)
+        .catch(() => {})
+        .finally(() => {
+          pending.current = false;
+        });
+    }
+  }, [activate]);
 
   function toggle() {
-    const next = !muted;
+    const next = !mutedRef.current;
+    mutedRef.current = next;
     setMuted(next);
+    if (!next) activate();
     try {
       localStorage.setItem('gamevault-menu-muted', String(next));
     } catch {
-      /* Tercih oturum boyunca geçerlidir. */
+      /* Oturum tercihi. */
     }
   }
-
   return { muted, activate, play, toggle };
 }

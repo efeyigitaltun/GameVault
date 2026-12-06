@@ -21,6 +21,14 @@ test('menu keys keep working after background clicks and Enter opens the selecte
   await expect(menu.getByRole('link', { name: 'Keşfet', exact: true })).toBeFocused();
   await page.keyboard.press('ArrowDown');
   await expect(section).toHaveText('Kütüphanem');
+  // Hover changes selection without moving focus. Keys must follow what is highlighted.
+  await menu.getByRole('link', { name: 'Oyuncu Karakterim', exact: true }).hover();
+  await page.keyboard.press('ArrowUp');
+  await expect(section).toHaveText('Kütüphanem');
+  await menu.getByRole('link', { name: 'Profil', exact: true }).hover();
+  await page.keyboard.press('Home');
+  await expect(section).toHaveText('Keşfet');
+  await page.keyboard.press('ArrowDown');
   await clickBackground(page);
   await page.keyboard.press('ArrowDown');
   await expect(section).toHaveText('Oyuncu Karakterim');
@@ -45,6 +53,11 @@ test('menu keys keep working after background clicks and Enter opens the selecte
   await expect(page.getByRole('heading', { name: 'PROFİL', exact: true })).toBeVisible();
   await clickBackground(page);
   await page.keyboard.press('ArrowDown');
+  await expect(page).toHaveURL(/\/profil$/);
+  await page.goto('/');
+  await expect(menu.getByRole('link', { name: 'Keşfet', exact: true })).toBeFocused();
+  await menu.getByRole('link', { name: 'Profil', exact: true }).hover();
+  await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/profil$/);
 });
 
@@ -106,6 +119,7 @@ test('stars fill while dragging, support touch and half scores, persist and reta
   await slider.press('End');
   await slider.press('ArrowLeft');
   await expect(slider).toHaveValue('4.5');
+  await expect(dialog.locator('svg path').nth(1)).toHaveCSS('fill', 'rgb(255, 255, 255)');
   await expect(slider).toHaveAttribute('aria-valuetext', '4,5 / 5 yıldız');
   await dialog.locator('legend').click();
   await dialog.getByRole('group', { name: 'Puanın', exact: true }).screenshot({ path: `test-results/ui/star-control-${testInfo.project.name}.png` });

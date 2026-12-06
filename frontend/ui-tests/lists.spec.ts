@@ -1,0 +1,58 @@
+import { test, expect, games } from './fixtures';
+
+test('player creates, reorders, publishes, edits and deletes a saved list', async ({ page, ui }, testInfo) => {
+  await page.goto('/listeler');
+  await page.getByRole('button', { name: '+ LİSTE OLUŞTUR', exact: true }).click();
+  const dialog = page.getByRole('dialog');
+  const save = dialog.getByRole('button', { name: 'LİSTEYİ KAYDET', exact: true });
+  await expect(save).toBeDisabled();
+  await dialog.getByLabel('Liste adı', { exact: true }).fill('Hafta sonu oyunlarım');
+  await dialog.getByLabel('Açıklama', { exact: true }).fill('Birlikte denemek istediklerimiz.');
+  await dialog.getByRole('button', { name: /Geniş Kapak.*Ekle/ }).click();
+  await dialog.getByRole('button', { name: /Diğer Kapak.*Ekle/ }).click();
+  await dialog.getByRole('button', { name: 'Diğer Kapak yukarı taşı', exact: true }).click();
+  await expect(dialog.getByLabel('Herkesle paylaş', { exact: true })).not.toBeChecked();
+  ui.failListSave = true;
+  await save.click();
+  await expect(dialog.getByRole('alert')).toHaveText('Liste kaydedilemedi.');
+  await expect(dialog.getByLabel('Liste adı', { exact: true })).toHaveValue('Hafta sonu oyunlarım');
+  ui.failListSave = false;
+  await save.click();
+  await expect(page).toHaveURL(/\/liste\/100$/);
+  await expect(page.getByRole('heading', { name: 'Hafta sonu oyunlarım', exact: true })).toBeVisible();
+  expect(ui.lists[0].isPublic).toBe(false);
+  expect(ui.lists[0].games.map(game => game.slug)).toEqual(['tall-game','wide-game']);
+  await page.reload();
+  await page.getByRole('button', { name: 'LİSTEYİ DÜZENLE', exact: true }).click();
+  await dialog.getByLabel('Herkesle paylaş', { exact: true }).check();
+  await save.click();
+  await expect(page.getByRole('status').filter({ hasText: 'Listen güncellendi.' })).toBeVisible();
+  expect(ui.lists[0].isPublic).toBe(true);
+  await page.goto('/listeler');
+  await page.screenshot({ path: `test-results/ui/lists-${testInfo.project.name}.png`, fullPage: true });
+  await page.getByRole('link').filter({ has: page.getByRole('heading', { name: 'Hafta sonu oyunlarım', exact: true }) }).click();
+  await page.getByRole('button', { name: 'LİSTEYİ SİL', exact: true }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'EVET, LİSTEYİ SİL', exact: true }).click();
+  await expect(page).toHaveURL(/\/listeler\?benim=1$/);
+  expect(ui.lists).toHaveLength(0);
+});
+
+test('another player rates a public list with half stars and can remove the vote', async ({ page, ui }) => {
+  ui.lists.push({ id: 7, title: 'Keşif sevenlere', description: 'Yolculuk oyunları.', author: 'OtherPlayer', isOwner: false, isPublic: true, games, gameCount: games.length, rating: null, ratingCount: 0, myRating: null, updatedAt: new Date().toISOString() });
+  await page.goto('/liste/7');
+  const slider = page.getByRole('slider', { name: 'Puanın', exact: true });
+  await slider.press('End');
+  await slider.press('ArrowLeft');
+  await page.getByRole('button', { name: 'LİSTE PUANINI KAYDET', exact: true }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Liste puanın kaydedildi.' })).toBeVisible();
+  expect(ui.lists[0].myRating).toBe(4.5);
+  await page.reload();
+  await expect(slider).toHaveValue('4.5');
+  await page.getByRole('button', { name: 'PUANIMI KALDIR', exact: true }).click();
+  await expect(page.getByText('Henüz puan verilmedi.', { exact: true })).toBeVisible();
+  expect(ui.lists[0].myRating).toBeNull();
+  ui.member = false;
+  await page.reload();
+  await expect(page.getByRole('link', { name: 'PUAN VERMEK İÇİN GİRİŞ YAP', exact: true })).toBeVisible();
+  await expect(slider).toHaveCount(0);
+});

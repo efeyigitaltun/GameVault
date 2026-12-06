@@ -1,0 +1,40 @@
+# Oyuncu listeleri ve katalog görünümü
+
+Hazırlanma: 6 Aralık 2026. Bu dosya yerel geliştirme sürümünü anlatır; canlı yayın için ayrıca sürüm dağıtımı gerekir.
+
+- Keşfet sayfasında topluluk listeleri ve tüm listelere bağlantı bulunur. Kütüphanem içindeki “Oyun listelerim” bağlantısı kişisel listelere gider.
+- Üye, 1–100 oyundan oluşan sıralı listeler oluşturur. Bir hesap en fazla 100 liste oluşturabilir. İlk beş oyun, liste kartında bir kapak kolajı oluşturur.
+- Listeler başlangıçta özeldir. “Herkesle paylaş” seçeneği kullanıcı adını, liste başlığını, açıklamayı ve oyun seçimini yayımlar. Bu seçim profil/kütüphane gizliliğinden ayrıdır.
+- Yalnızca liste sahibi düzenleyebilir veya silebilir. Silme onayında liste ve liste puanlarının kaldırılacağı açıklanır; oyunlar ve kütüphane etkilenmez.
+- Diğer üyeler açık listelere 0,5–5 arasında yarım yıldızlarla puan verir. Aynı üyenin yeni puanı eski puanını günceller. Kendi listesini puanlayamaz. Puan geri alınabilir.
+- Arşivlenen oyunlar liste sahibine görünür, diğer okuyuculardan gizlenir. Liste sahibi mevcut arşiv kayıtlarını koruyabilir; yeni arşiv oyunu eklenemez.
+- Başarısız kaydetmede form ve seçili oyunlar korunur. Misafir listeleri okuyabilir; oluşturma ve puanlama için giriş gerekir.
+
+## Teknik kayıt
+
+`0012_player_lists` geçişi üç yeni tablo ekler: `player_lists`, `player_list_games`, `player_list_ratings`. Mevcut tablolar ve oyun puanları değiştirilmez. Yeni listeler varken veri kaybına yol açan geri dönüş engellenir. Mevcut tam veritabanı yedeği yeni tabloları da kapsar.
+
+| İşlem | Uç nokta |
+|---|---|
+| Topluluk / kendi listeleri | GET `/api/lists?scope=public` / `scope=mine` |
+| Liste detayı | GET `/api/lists/{id}` |
+| Oluştur / düzenle / sil | POST `/api/me/lists`, PUT/DELETE `/api/me/lists/{id}` |
+| Liste puanı kaydet / kaldır | PUT/DELETE `/api/me/lists/{id}/rating` |
+
+Yazma istekleri oturum, kaynak adresi ve CSRF kontrolü yapar. Oluşturma/düzenleme 15 dakikada 30, puan verme 15 dakikada 100 istekle sınırlıdır. Oyun sırası, tekil oylar ve yarım puan adımları veritabanında da denetlenir.
+
+## Arayüz
+
+Dikey kapakların kaynakları: [Oyun_Kapaklari.md](Oyun_Kapaklari.md). Hazır kapaklar sürüm eşleştirmesiyle kullanılır; yönetici yeni görsel yüklediğinde eski hazır kapak öncelik kazanmaz.
+
+Yıldız dolguları beyazdır. Açık filtre kontrolleri ve destekleyen tarayıcılarda açılır listeleri krem/koyu gri renktedir. Dokunmatik ekranlarda başlık görünür; farede üzerine gelince veya klavye odağında kapak üzerinde görünür.
+
+Ana ekranda fare ve klavye aynı seçimi kullanır. Arka plana tıklamak ok tuşlarını kapatmaz. Tarayıcı ses izni için ilk ok tuşu yeterlidir; önceden fareyle tıklamak gerekmez. Hiç kullanıcı etkileşimi olmadan ses çalınması tarayıcı tarafından engellenebilir. Sessize alma tercihi korunur.
+
+## Doğrulama
+
+- API: `backend/tests/test_game_lists.py` sahiplik, gizlilik, CSRF, yarım yıldız, puan güncelleme/silme, arşiv görünürlüğü, sıralama, doğrulama, silme zinciri ve geri dönüş koruması.
+- Arayüz: `frontend/ui-tests/` masaüstü, tablet, mobil ve dar ekran; ilk tuşta ses, fare/klavye geçişi, beyaz yıldızlar, dikey kapak, filtre renkleri, liste oluşturma/düzenleme/yayımlama/silme ve liste puanlama.
+- Testler ayrı, geçici PostgreSQL üzerinde çalıştırılır. Canlı hesap ve kayıtlar test için değiştirilmez.
+
+Son kontrol sonucu (6 Aralık 2026): mevcut 245 Python testi başarılı; düzeltme sonrası 13 yeni liste API testi de başarılı. 36 farklı arayüz kontrolü dört ekran boyutunda doğrulandı (32 kontrolün tam çalıştırılması ve eklenen dört kütüphane kontrolü). Gerçek API ile iki ayrı test hesabı arasında liste oluşturma ve yarım yıldızlı puanlama, masaüstü ve mobilde tek uçtan uca testte geçti. Derleme, Prettier ve yeni Python dosyalarının Ruff kontrolleri başarılı. Lint: hata yok; önceki beş uyarı devam ediyor. Geçici test konteynerleri kaldırıldı ve Docker Desktop kapatıldı.

@@ -6,6 +6,7 @@ from app import models  # Registers the mapped tables in Base.metadata.
 from app import auth_models
 from app import personal_models
 from app import character_ai_models
+from app import game_list_models
 
 config = context.config
 target_metadata = Base.metadata

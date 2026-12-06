@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { Action, ActionLink } from '../components/Action';
 import { GameCard } from '../components/GameCard';
+import { CommunityLists } from '../components/CommunityLists';
 import { Modal } from '../components/Modal';
 import { RequestState } from '../components/RequestState';
 import { readFilters } from '../lib/filters';
@@ -116,6 +117,7 @@ export function DiscoverPage() {
         )
       )}
 
+      <CommunityLists />
       <div className={styles.tools}>
         <label className={styles.search}>
           <span>Oyun ara</span>

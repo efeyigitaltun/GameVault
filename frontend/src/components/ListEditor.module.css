@@ -1,0 +1,129 @@
+.form,
+.form fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.form fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.form input:not([type='checkbox']),
+.form textarea {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #d2c9bd;
+  border-radius: 6px;
+  background: #f5f2ec;
+  color: #28242b;
+  padding: 12px;
+  font: inherit;
+}
+.form .sharing {
+  flex-direction: row;
+  align-items: center;
+}
+.sharing input {
+  width: 20px;
+  height: 20px;
+  accent-color: #ef8053;
+}
+.hint {
+  color: #ddd9e3;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.selected {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  max-height: 250px;
+  overflow: auto;
+}
+.selected li {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 8px;
+  background: #ffffff10;
+  border: 1px solid #ffffff25;
+  border-radius: 6px;
+}
+.selected li > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.selected button {
+  min-width: 36px;
+  min-height: 40px;
+  padding: 6px;
+  background: #f5f2ec;
+  border: 1px solid #d2c9bd;
+  border-radius: 5px;
+  color: #28242b;
+  font-size: 12px;
+}
+.results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-height: 260px;
+  overflow: auto;
+}
+.results button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px;
+  border: 1px solid #ffffff40;
+  border-radius: 6px;
+  background: #292731;
+  color: #fff;
+  text-align: left;
+  font-size: 12px;
+}
+.results button span {
+  color: #f2b997;
+  white-space: nowrap;
+}
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.feedback {
+  background: white;
+  color: #181450;
+  padding: 14px;
+  border-bottom: 4px solid #f0784b;
+  border-radius: 4px;
+}
+@media (max-width: 599px) {
+  .results {
+    grid-template-columns: 1fr;
+  }
+  .selected li {
+    flex-wrap: wrap;
+  }
+  .selected li > span {
+    flex-basis: 100%;
+  }
+  .actions > button {
+    width: 100%;
+  }
+}

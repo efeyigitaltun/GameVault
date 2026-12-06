@@ -18,7 +18,7 @@
   position: absolute;
   inset: 0 auto 0 0;
   overflow: hidden;
-  color: #ffd886;
+  color: #fff;
 }
 .picker {
   margin: 0;
@@ -59,8 +59,8 @@
   stroke-linejoin: round;
 }
 .filledStar {
-  fill: #ffd886;
-  stroke: #ffd886;
+  fill: #fff;
+  stroke: #fff;
   stroke-width: 1.1;
   stroke-linejoin: round;
 }
