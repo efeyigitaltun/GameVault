@@ -3,6 +3,7 @@ from app.models import Game
 from app.auth_models import Profile
 from app.personal_models import Review, ReviewReply
 from app.game_covers import artwork_for
+from app.game_statistics import game_statistics
 
 
 rating_totals = (
@@ -54,6 +55,7 @@ def game_data(game: Game, db, *, detailed=False, metrics=None) -> dict:
         preview_reviews=game.review_previews,
         review_count=review_count,
         reviews=reviews,
+        statistics=game_statistics(db, game),
     )
     return result
 

@@ -89,7 +89,9 @@ export default function App() {
     );
 
   return (
-    <div className={styles.app}>
+    <div
+      className={`${styles.app} ${location.pathname.startsWith('/oyun/') ? styles.gameDetail : ''}`}
+    >
       <a href="#main" className={styles.skip}>
         İçeriğe geç
       </a>

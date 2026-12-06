@@ -23,6 +23,12 @@ export interface GameSummary {
 }
 
 export interface Game extends GameSummary {
+  statistics: {
+    ratingDistribution: { rating: number; count: number }[];
+    libraryCount: number;
+    libraryStatuses: Record<LibraryStatus, number>;
+    publicListCount: number;
+  };
   description: string;
   about: string;
   languages: string[];

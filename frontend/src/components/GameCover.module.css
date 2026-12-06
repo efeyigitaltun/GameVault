@@ -15,6 +15,7 @@
 }
 .portrait {
   object-fit: cover;
+  object-position: center top;
 }
 .fallback {
   object-fit: contain;

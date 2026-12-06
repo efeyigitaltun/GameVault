@@ -13,6 +13,7 @@ function game(slug: string, title: string, image: string): Game {
     slug, title, genre: 'Macera', theme: 'Keşif', mode: 'Tek oyunculu', platforms: ['PC'], languages: ['Türkçe'],
     description: 'Test açıklaması.', about: 'Oyunu keşfet ve deneyimini paylaş.', tags: ['Keşif'],
     rating: 0, ratingCount: 0, reviewCount: 0, isDemoRating: false, isArchived: false,
+    statistics: { ratingDistribution: Array.from({length: 10}, (_, i) => ({ rating: (i + 1) / 2, count: 0 })), libraryCount: 0, libraryStatuses: { want_to_play: 0, playing: 0, completed: 0, paused: 0, dropped: 0 }, publicListCount: 0 },
     reviews: [], previewReviews: [], featureText: 'Haftanın oyunu.',
     artwork: { card: image, cardMobile: image, detail: image, detailMobile: image, feature: image, featureMobile: image },
   };

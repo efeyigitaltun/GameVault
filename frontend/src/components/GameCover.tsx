@@ -2,7 +2,15 @@ import type { GameSummary } from '../types/catalog';
 import { portraitCover } from '../lib/portraitCovers';
 import styles from './GameCover.module.css';
 
-export function GameCover({ game }: { game: GameSummary }) {
+export function GameCover({
+  game,
+  alt = '',
+  eager = false,
+}: {
+  game: GameSummary;
+  alt?: string;
+  eager?: boolean;
+}) {
   const portrait = portraitCover(game.slug, game.artwork.card);
   return (
     <span className={styles.cover}>
@@ -12,10 +20,10 @@ export function GameCover({ game }: { game: GameSummary }) {
       <img
         className={portrait ? styles.portrait : styles.fallback}
         src={portrait ?? game.artwork.card}
-        alt=""
+        alt={alt}
         width="600"
         height="900"
-        loading="lazy"
+        loading={eager ? 'eager' : 'lazy'}
         decoding="async"
       />
     </span>

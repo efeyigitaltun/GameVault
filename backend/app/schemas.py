@@ -42,7 +42,20 @@ class CommunityReview(ReviewPreview):
     reply_count: int = 0
 
 
+class RatingBin(ApiModel):
+    rating: float
+    count: int
+
+
+class GameStatistics(ApiModel):
+    rating_distribution: list[RatingBin]
+    library_count: int
+    library_statuses: dict[str, int]
+    public_list_count: int
+
+
 class GameDetail(GameSummary):
+    statistics: GameStatistics
     description: str
     about: str
     languages: list[str]

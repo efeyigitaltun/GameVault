@@ -23,6 +23,7 @@ test('menu keys keep working after background clicks and Enter opens the selecte
   await expect(section).toHaveText('Kütüphanem');
   // Hover changes selection without moving focus. Keys must follow what is highlighted.
   await menu.getByRole('link', { name: 'Oyuncu Karakterim', exact: true }).hover();
+  await expect(menu.getByRole('link', { name: 'Kütüphanem', exact: true })).toHaveCSS('outline-style', 'none');
   await page.keyboard.press('ArrowUp');
   await expect(section).toHaveText('Kütüphanem');
   await menu.getByRole('link', { name: 'Profil', exact: true }).hover();
@@ -145,7 +146,10 @@ test('different cover ratios have no letterboxing in catalog, details, dialog an
   const feature = page.locator('main section[aria-labelledby="featured-game"] img:visible');
   await expectNaturalRatio(feature);
   await page.getByRole('link', { name: 'Geniş Kapak oyununu incele', exact: true }).click();
-  await expectNaturalRatio(page.getByRole('img', { name: 'Geniş Kapak kapak görseli', exact: true }));
+  const detailCover = page.getByRole('img', { name: 'Geniş Kapak kapak görseli', exact: true });
+  await expect(detailCover).toHaveCSS('object-fit', 'contain');
+  const coverFrame = await detailCover.locator('..').boundingBox();
+  expect(Math.abs(coverFrame!.height / coverFrame!.width - 1.5)).toBeLessThan(.01);
   await page.getByRole('button', { name: /^(İNCELEME YAZ|PUAN VER VE İNCELE)$/ }).click();
   await expectNaturalRatio(page.getByRole('dialog').locator('img'));
   await page.getByRole('button', { name: 'VAZGEÇ', exact: true }).click();

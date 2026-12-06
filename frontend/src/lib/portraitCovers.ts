@@ -1,6 +1,8 @@
 /* Official artwork; sources: docs/Oyun_Kapaklari.md.
  * A new admin upload takes priority over the bundled cover. */
 const originalCovers: Record<string, string> = {
+  'grand-theft-auto-vi':
+    '/api/games/grand-theft-auto-vi/cover/ad1a62eb1c51783821a14b8e25ca46bd6a1749485c9d86f9cbd88e6268cd7a6a.webp',
   '7-days-to-die':
     '/api/games/7-days-to-die/cover/fefa08bd7eb0029a7b8d91a2a3e5e9ed874afa57ad9de9f4d58aae3b9195ecce.webp',
   'age-of-empires-2-definitive-edition':
@@ -125,4 +127,74 @@ const originalCovers: Record<string, string> = {
 
 export function portraitCover(slug: string, currentCover: string): string | null {
   return originalCovers[slug] === currentCover ? `/assets/covers/${slug}.webp` : null;
+}
+
+const backdrops = new Set([
+  '7-days-to-die',
+  'age-of-empires-2-definitive-edition',
+  'apex-legends',
+  'ark-survival-ascended',
+  'balatro',
+  'baldurs-gate-3',
+  'battlefield-5',
+  'celeste',
+  'civilization-6',
+  'counter-strike-2',
+  'cyberpunk-2077',
+  'danganronpa-trigger-happy-havoc',
+  'dark-souls-3',
+  'dave-the-diver',
+  'dead-cells',
+  'death-stranding-directors-cut',
+  'deep-rock-galactic',
+  'detroit-become-human',
+  'disco-elysium-the-final-cut',
+  'doom-eternal',
+  'dredge',
+  'dying-light',
+  'elden-ring',
+  'euro-truck-simulator-2',
+  'factorio',
+  'forza-horizon-5',
+  'ghost-of-tsushima-directors-cut',
+  'grand-theft-auto-vi',
+  'hades',
+  'hitman-world-of-assassination',
+  'hogwarts-legacy',
+  'hollow-knight',
+  'horizon-forbidden-west',
+  'it-takes-two',
+  'lethal-company',
+  'marvels-spider-man-remastered',
+  'naraka-bladepoint',
+  'no-mans-sky',
+  'ori-and-the-will-of-the-wisps',
+  'outer-wilds',
+  'phasmophobia',
+  'portal-2',
+  'project-zomboid',
+  'red-dead-redemption-2',
+  'resident-evil-4',
+  'rimworld',
+  'satisfactory',
+  'sekiro-shadows-die-twice',
+  'slay-the-spire',
+  'stardew-valley',
+  'stray',
+  'subnautica',
+  'team-fortress-2',
+  'terraria',
+  'the-binding-of-isaac-rebirth',
+  'the-witcher-3-wild-hunt',
+  'total-war-warhammer-3',
+  'undertale',
+  'v-rising',
+  'valheim',
+  'vampire-survivors',
+]);
+
+export function backdropCover(slug: string, currentCover: string): string | null {
+  return originalCovers[slug] === currentCover && backdrops.has(slug)
+    ? `/assets/backdrops/${slug}.webp`
+    : null;
 }
