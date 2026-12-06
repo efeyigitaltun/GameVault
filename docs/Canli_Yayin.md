@@ -2,7 +2,15 @@
 
 **Güncel adres:** https://gamevault-e.me
 
-## 5 Aralık 2026 güncel durum
+## 6 Aralık 2026 güncel durum
+
+- Canlı uygulama **`2afe79f`**. Render dağıtımı **`dep-dcaahvek1f9s739b331g`**, Türkiye saatiyle **03:14:53** başlangıcıyla **38 saniyede Live** oldu. Kullanıcının “canlıya al” talebiyle GitHub main ve asıl proje klasörü eşitlendi.
+- Özel/açık sıralı oyun listeleri ve başka üyelerin yarım yıldızlı liste puanları yayımlandı. `0012_player_lists` geçişi uygulandı; liste ve sağlık API’leri HTTP 200 döndü. Liste sayfası ile oluşturma formu canlıda açıldı; kayıt oluşturulmadı.
+- 60 resmi dikey kapak, kapak üstü başlık ve sol alt puan rozeti; beyaz yıldızlar; krem/koyu gri filtre kontrolleri yayımlandı. İlk ok tuşunda ses başlatma ve fare/klavye seçimi eşitlemesi bu sürüme dahil.
+- Canlıda kapaklar ve renkler, arka plana tıklama sonrası menü tuşları ve mevcut Apex puanı değiştirilmeden beyaz yıldızlar doğrulandı. Docker açılmadı. Yeni kayıt, e-posta veya Gemini çağrısı yapılmadı. Auto-Deploy kapalı kaldı.
+- Geliştirme doğrulaması: mevcut 245 Python kontrolü ve son düzeltme sonrası 13 yeni liste API testi geçti. Dört ekran boyutunda 36 farklı arayüz kontrolü ve iki hesap arasında masaüstü/mobil gerçek API akışı başarılı. Derleme, biçim ve yeni Python dosyalarının Ruff kontrolü başarılı; lint hatası yok, mevcut beş uyarı sürüyor. [Özellik ve kontrol kaydı](Oyun_Listeleri.md), [kapak kaynakları](Oyun_Kapaklari.md).
+
+## 5 Aralık 2026 önceki durum
 
 - Canlı uygulama sürümü **`f8103a1`**. Render dağıtımı **`dep-dca70jdg1s2s73ap6cg0`**, 5 Aralık 2026 saat 23:13:01 Türkiye saati başlangıcıyla 42,6 saniyede başarılı / Live oldu. Görünen sürgü çizgisi yerine doğrudan yıldızların üzerinde sürükleyerek puan seçimi yayımlandı. Kullanıcının açık onayıyla main ve asıl proje klasörü eşitlendi. Canlı Apex penceresinde fareyle 4,5 seçildi; beşinci yıldızın yarı dolduğu doğrulandı. Kaydetmeden vazgeçildi ve mevcut 4 puan korundu. Backend/veritabanı değişikliği yok. [Özellik ve canlı kontrol kaydı](Oyun_Detayi_ve_Yanitlar.md).
 - Önceki **`ed3f354`** sürümündeki doğal kapak oranları ve boş alana tıklama sonrası ok/Enter düzeltmesi korunuyor. Son yıldız kontrolü için dört ekran boyutunda **16 izole arayüz testi** geçti; mobilde gerçek dokunma hareketi de kapsandı. Docker açılmadı.

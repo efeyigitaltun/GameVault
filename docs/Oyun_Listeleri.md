@@ -1,6 +1,6 @@
 # Oyuncu listeleri ve katalog görünümü
 
-Hazırlanma: 6 Aralık 2026. Bu dosya yerel geliştirme sürümünü anlatır; canlı yayın için ayrıca sürüm dağıtımı gerekir.
+Canlı: 6 Aralık 2026. Uygulama sürümü `2afe79f`, adres: https://gamevault-e.me. Render dağıtımı `dep-dcaahvek1f9s739b331g`, Türkiye saatiyle 03:14:53 başlangıcıyla 38 saniyede başarılı / Live oldu. Kullanıcı bu sürümün canlıya alınmasını açıkça istedi.
 
 - Keşfet sayfasında topluluk listeleri ve tüm listelere bağlantı bulunur. Kütüphanem içindeki “Oyun listelerim” bağlantısı kişisel listelere gider.
 - Üye, 1–100 oyundan oluşan sıralı listeler oluşturur. Bir hesap en fazla 100 liste oluşturabilir. İlk beş oyun, liste kartında bir kapak kolajı oluşturur.
@@ -38,3 +38,9 @@ Ana ekranda fare ve klavye aynı seçimi kullanır. Arka plana tıklamak ok tuş
 - Testler ayrı, geçici PostgreSQL üzerinde çalıştırılır. Canlı hesap ve kayıtlar test için değiştirilmez.
 
 Son kontrol sonucu (6 Aralık 2026): mevcut 245 Python testi başarılı; düzeltme sonrası 13 yeni liste API testi de başarılı. 36 farklı arayüz kontrolü dört ekran boyutunda doğrulandı (32 kontrolün tam çalıştırılması ve eklenen dört kütüphane kontrolü). Gerçek API ile iki ayrı test hesabı arasında liste oluşturma ve yarım yıldızlı puanlama, masaüstü ve mobilde tek uçtan uca testte geçti. Derleme, Prettier ve yeni Python dosyalarının Ruff kontrolleri başarılı. Lint: hata yok; önceki beş uyarı devam ediyor. Geçici test konteynerleri kaldırıldı ve Docker Desktop kapatıldı.
+
+## Canlı kontrol
+
+Ana sayfa ve liste ekranı açıldı; liste oluşturma penceresinde oyunlar yüklendi ve varsayılan özel paylaşım doğrulandı. Kaydetmeden kapatıldı. Katalogda 600 × 900 kapaklar, sol alttaki gerçek puan rozetleri ve krem açılır filtreler doğrulandı. Ana menüde ilk ok tuşu seçimi değiştirdi; arka plana tıklama sonrası ok tuşu çalışmaya devam etti. Apex inceleme penceresindeki yıldız dolgusu beyaz (`rgb(255,255,255)`) ve mevcut puan 4 olarak doğrulandı; kaydetmeden kapatıldı. Yeni liste, oyun puanı veya kullanıcı kaydı oluşturulmadı; e-posta ve Gemini isteği gönderilmedi. Sağlık ve liste API kontrolleri HTTP 200 döndü. Sesin ilk tuşla açılması tarayıcı testlerinde doğrulandı; canlı kontrolde fiziksel ses duyumu ölçülmedi.
+
+GitHub main ve bilgisayardaki asıl proje klasörü `2afe79f` sürümüne eşitlendi. Özel ayarlar ve mevcut belgeler hash kontrolüyle korundu. Auto-Deploy kapalı kaldı. Docker açılmadı.
