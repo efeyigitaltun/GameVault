@@ -34,6 +34,7 @@ class GameSummary(ApiModel):
     rating_count: int = 0
     is_demo_rating: bool = True
     is_archived: bool = False
+    supports_completion: bool = False
 
 
 class PublicAvatar(ApiModel):

@@ -1,22 +1,22 @@
 """Catalog management. Authorization is checked on every server request."""
 
-from typing import Annotated, Literal
 from hashlib import sha256
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import ConfigDict, Field, StrictBool, ValidationError, field_validator
 from sqlalchemy import func, select, text, update
 from sqlalchemy.exc import IntegrityError
+from starlette.concurrency import run_in_threadpool
+from starlette.datastructures import UploadFile
 
 from app.auth import Database, require_account, require_mutation
 from app.auth_models import AuthSession
+from app.game_covers import MAX_UPLOAD_BYTES, cover_response, cover_url, normalize_cover
 from app.models import Game, Genre, Platform, Tag
 from app.schemas import ApiModel
 from app.search import search_key
 from app.seed import reference
-from app.game_covers import MAX_UPLOAD_BYTES, cover_response, cover_url, normalize_cover
-from starlette.concurrency import run_in_threadpool
-from starlette.datastructures import UploadFile
 
 router = APIRouter(prefix='/api/admin', tags=['Administration'])
 
@@ -67,6 +67,7 @@ class GameInput(ApiModel):
     mode: str = Field(min_length=1, max_length=64)
     cover: Cover
     popularity: int = Field(strict=True, ge=0, le=1000000)
+    supports_completion: StrictBool = False
     is_featured: StrictBool
     feature_text: str | None = Field(default=None, max_length=500)
 
@@ -134,6 +135,7 @@ def admin_data(game):
                 'mode',
                 'popularity',
                 'is_featured',
+                'supports_completion',
                 'feature_text',
                 'is_archived',
                 'is_demo',
@@ -181,6 +183,7 @@ def apply_game(db, game, data, photo=None):
         'mode',
         'popularity',
         'is_featured',
+        'supports_completion',
     ):
         setattr(game, name, getattr(data, name))
     game.feature_text = data.feature_text or None

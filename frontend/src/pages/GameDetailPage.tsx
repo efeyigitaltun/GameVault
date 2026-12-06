@@ -159,7 +159,12 @@ function Detail({ slug, requireLogin }: { slug: string; requireLogin: (section: 
             </div>
             <div className={styles.actions}>
               {auth.user ? (
-                <GameStatusSelect value={status} disabled={disabled} onChange={setDraftStatus} />
+                <GameStatusSelect
+                  value={status}
+                  disabled={disabled}
+                  onChange={setDraftStatus}
+                  supportsCompletion={game.supportsCompletion}
+                />
               ) : (
                 <button
                   className={styles.statusButton}

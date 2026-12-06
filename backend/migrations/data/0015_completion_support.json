@@ -1,0 +1,327 @@
+[
+  {
+    "slug": "7-days-to-die",
+    "title": "7 Days to Die",
+    "supportsCompletion": false
+  },
+  {
+    "slug": "age-of-empires-2-definitive-edition",
+    "title": "Age of Empires II: Definitive Edition",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "apex-legends",
+    "title": "Apex Legends",
+    "supportsCompletion": false
+  },
+  {
+    "slug": "ark-survival-ascended",
+    "title": "ARK: Survival Ascended",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "balatro",
+    "title": "Balatro",
+    "supportsCompletion": false
+  },
+  {
+    "slug": "baldurs-gate-3",
+    "title": "Baldur's Gate 3",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "celeste",
+    "title": "Celeste",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "civilization-6",
+    "title": "Sid Meier’s Civilization VI",
+    "supportsCompletion": false
+  },
+  {
+    "slug": "counter-strike-2",
+    "title": "Counter-Strike 2",
+    "supportsCompletion": false
+  },
+  {
+    "slug": "cyberpunk-2077",
+    "title": "Cyberpunk 2077",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "danganronpa-trigger-happy-havoc",
+    "title": "Danganronpa: Trigger Happy Havoc",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "dave-the-diver",
+    "title": "DAVE THE DIVER",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "dead-cells",
+    "title": "Dead Cells",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "death-stranding-directors-cut",
+    "title": "DEATH STRANDING DIRECTOR'S CUT",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "deep-rock-galactic",
+    "title": "Deep Rock Galactic",
+    "supportsCompletion": false
+  },
+  {
+    "slug": "detroit-become-human",
+    "title": "Detroit: Become Human",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "disco-elysium-the-final-cut",
+    "title": "Disco Elysium - The Final Cut",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "doom-eternal",
+    "title": "DOOM Eternal",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "dredge",
+    "title": "DREDGE",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "dying-light",
+    "title": "Dying Light",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "elden-ring",
+    "title": "ELDEN RING",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "euro-truck-simulator-2",
+    "title": "Euro Truck Simulator 2",
+    "supportsCompletion": false
+  },
+  {
+    "slug": "factorio",
+    "title": "Factorio",
+    "supportsCompletion": false
+  },
+  {
+    "slug": "forza-horizon-5",
+    "title": "Forza Horizon 5",
+    "supportsCompletion": false
+  },
+  {
+    "slug": "ghost-of-tsushima-directors-cut",
+    "title": "Ghost of Tsushima DIRECTOR'S CUT",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "hades",
+    "title": "Hades",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "hitman-world-of-assassination",
+    "title": "HITMAN World of Assassination",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "hogwarts-legacy",
+    "title": "Hogwarts Legacy",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "hollow-knight",
+    "title": "Hollow Knight",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "it-takes-two",
+    "title": "It Takes Two",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "lethal-company",
+    "title": "Lethal Company",
+    "supportsCompletion": false
+  },
+  {
+    "slug": "marvels-spider-man-remastered",
+    "title": "Marvel’s Spider-Man Remastered",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "naraka-bladepoint",
+    "title": "NARAKA: BLADEPOINT",
+    "supportsCompletion": false
+  },
+  {
+    "slug": "no-mans-sky",
+    "title": "No Man's Sky",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "ori-and-the-will-of-the-wisps",
+    "title": "Ori and the Will of the Wisps",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "outer-wilds",
+    "title": "Outer Wilds",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "phasmophobia",
+    "title": "Phasmophobia",
+    "supportsCompletion": false
+  },
+  {
+    "slug": "portal-2",
+    "title": "Portal 2",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "project-zomboid",
+    "title": "Project Zomboid",
+    "supportsCompletion": false
+  },
+  {
+    "slug": "red-dead-redemption-2",
+    "title": "Red Dead Redemption 2",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "resident-evil-4",
+    "title": "Resident Evil 4",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "rimworld",
+    "title": "RimWorld",
+    "supportsCompletion": false
+  },
+  {
+    "slug": "satisfactory",
+    "title": "Satisfactory",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "slay-the-spire",
+    "title": "Slay the Spire",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "stardew-valley",
+    "title": "Stardew Valley",
+    "supportsCompletion": false
+  },
+  {
+    "slug": "stray",
+    "title": "Stray",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "subnautica",
+    "title": "Subnautica",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "team-fortress-2",
+    "title": "Team Fortress 2",
+    "supportsCompletion": false
+  },
+  {
+    "slug": "terraria",
+    "title": "Terraria",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "the-binding-of-isaac-rebirth",
+    "title": "The Binding of Isaac: Rebirth",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "the-witcher-3-wild-hunt",
+    "title": "The Witcher 3: Wild Hunt",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "total-war-warhammer-3",
+    "title": "Total War: WARHAMMER III",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "undertale",
+    "title": "Undertale",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "v-rising",
+    "title": "V Rising",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "valheim",
+    "title": "Valheim",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "vampire-survivors",
+    "title": "Vampire Survivors",
+    "supportsCompletion": false
+  },
+  {
+    "slug": "battlefield-5",
+    "title": "Battlefield V",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "dark-souls-3",
+    "title": "DARK SOULS III",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "horizon-forbidden-west",
+    "title": "Horizon Forbidden West Complete Edition",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "sekiro-shadows-die-twice",
+    "title": "Sekiro: Shadows Die Twice - GOTY Edition",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "grand-theft-auto-vi",
+    "title": "Grand Theft Auto VI",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "echoes-of-eden",
+    "title": "Echoes of Eden",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "neon-rush",
+    "title": "Neon Rush",
+    "supportsCompletion": false
+  },
+  {
+    "slug": "ashen-crown",
+    "title": "Ashen Crown",
+    "supportsCompletion": true
+  },
+  {
+    "slug": "last-signal",
+    "title": "Last Signal",
+    "supportsCompletion": true
+  }
+]

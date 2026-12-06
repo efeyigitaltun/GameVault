@@ -41,6 +41,7 @@ def game_data(game: Game, db, *, detailed=False, metrics=None) -> dict:
         'rating_count': rating_count,
         'is_demo_rating': rating_count == 0 and game.is_demo,
         'is_archived': game.is_archived,
+        'supports_completion': game.supports_completion,
     }
     if not detailed:
         return result

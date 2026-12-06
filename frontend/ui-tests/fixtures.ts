@@ -33,6 +33,7 @@ function game(slug: string, title: string, image: string): Game {
     reviewCount: 0,
     isDemoRating: false,
     isArchived: false,
+    supportsCompletion: true,
     statistics: {
       ratingDistribution: Array.from({ length: 10 }, (_, i) => ({ rating: (i + 1) / 2, count: 0 })),
       libraryCount: 0,

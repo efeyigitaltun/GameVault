@@ -294,3 +294,170 @@
     padding: 20px;
   }
 }
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px 40px;
+  padding: 36px;
+  border-radius: 24px;
+  border: 1px solid var(--glass-border);
+  background: var(--surface-glass);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(20px);
+  color: var(--glass-ink);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: linear-gradient(90deg, var(--color-warning-accent), #ffb87970, transparent);
+}
+.hero .identity {
+  grid-column: 1;
+}
+.hero .identity h2 {
+  font-size: clamp(25px, 3vw, 38px);
+  font-weight: 850;
+  letter-spacing: -0.8px;
+  overflow-wrap: anywhere;
+}
+.hero .identity p {
+  color: var(--glass-muted);
+  margin-top: 5px;
+}
+.hero .biography {
+  grid-column: 1;
+  max-width: 720px;
+  color: var(--glass-ink);
+}
+.hero .biography h3 {
+  color: var(--glass-muted);
+}
+.hero .profileActions {
+  grid-column: 2;
+  grid-row: 1/3;
+  align-content: center;
+  flex-direction: column;
+  justify-content: center;
+}
+.hero .secondary {
+  color: var(--glass-ink);
+  background: #fff5;
+  border-color: #6385ad40;
+  border-radius: 12px;
+  box-shadow: none;
+}
+.accountGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.accountGrid .panel {
+  max-width: none;
+  min-width: 0;
+  padding: 28px;
+  gap: 22px;
+  border-radius: 20px;
+  border-color: var(--glass-border);
+  background: var(--surface-glass);
+  color: var(--glass-ink);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-glass);
+}
+.accountGrid h2 {
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 800;
+}
+.accountGrid h3,
+.accountGrid dt,
+.accountGrid .panel p {
+  color: var(--glass-muted);
+}
+.accountGrid .panel dd {
+  color: var(--glass-ink);
+}
+.accountGrid .privacySummary,
+.accountGrid .verification {
+  border-color: #52739d30;
+}
+.accountGrid .privacySummary {
+  border-top: 0;
+  padding-top: 0;
+}
+.accountGrid .verification h3 {
+  color: var(--glass-ink);
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+.stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 9px;
+  padding: 23px;
+  border-radius: 18px;
+  border: 1px solid #d6e9ff59;
+  background: #142435a6;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 7px 20px #06143f1a;
+}
+.stats dt {
+  color: #d5e5fa;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.stats dd {
+  color: #fff;
+  margin: 0;
+  font-size: 32px;
+  font-weight: 850;
+}
+@media (max-width: 899px) {
+  .hero {
+    padding: 26px;
+    gap: 22px;
+  }
+  .hero .profileActions {
+    grid-row: auto;
+    grid-column: 1/-1;
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+  .accountGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 599px) {
+  .hero {
+    padding: 24px 20px;
+    border-radius: 20px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero .profileActions > * {
+    width: 100%;
+  }
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .stats > div {
+    padding: 18px;
+  }
+  .accountGrid .panel {
+    padding: 22px;
+  }
+}
+
+.accountGrid button {
+  border-radius: 12px;
+  background: #ffffffb8;
+}

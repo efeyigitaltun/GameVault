@@ -185,3 +185,125 @@
     font-size: 24px;
   }
 }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.stats p {
+  padding: 22px 24px;
+  border-radius: 18px;
+  border-color: var(--glass-border);
+  background: var(--surface-glass);
+  color: var(--glass-muted);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(18px);
+  font-size: 11px;
+  letter-spacing: 0.3px;
+}
+.stats strong {
+  color: var(--glass-ink);
+  font-size: 30px;
+}
+.tabs {
+  padding: 8px;
+  border-radius: 18px;
+  border: 1px solid #d6e9ff38;
+  background: #0b235773;
+  gap: 7px;
+  backdrop-filter: blur(14px);
+}
+.tabs button {
+  background: transparent;
+  box-shadow: none;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  color: #dbeaff;
+  font-size: 12px;
+}
+.tabs button[aria-pressed='true'] {
+  background: var(--surface-glass);
+  color: var(--glass-ink);
+  border: 1px solid #ffffff7a;
+  border-bottom: 3px solid var(--color-warning-accent);
+}
+.tabs span {
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: #ffffff17;
+  font-size: 10px;
+}
+.filters input,
+.filters select {
+  background: var(--surface-glass-flat);
+  color: var(--glass-ink);
+  border-color: var(--glass-border);
+  border-radius: 13px;
+  box-shadow: 0 5px 16px #06143f1a;
+  backdrop-filter: blur(14px);
+}
+.filters input::placeholder {
+  color: var(--glass-muted);
+}
+.filters option {
+  color: var(--glass-ink);
+  background: #edf4ff;
+}
+.item {
+  padding: 10px 10px 14px;
+  gap: 12px;
+  background: var(--surface-glass);
+  color: var(--glass-ink);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(18px);
+}
+.item > a {
+  border-radius: 11px;
+}
+.item > button {
+  color: #5f3650;
+  background: #fff4;
+  border: 1px solid #7386a43d;
+  border-radius: 10px;
+  box-shadow: none;
+  padding: 8px 5px;
+  font-size: 9px;
+  min-height: 40px;
+}
+.myRating,
+.archived {
+  color: var(--glass-muted);
+  font-size: 11px;
+}
+.empty {
+  background: var(--surface-glass);
+  color: var(--glass-ink);
+  border-radius: 20px;
+  backdrop-filter: blur(18px);
+  border-color: var(--glass-border);
+}
+.empty p {
+  color: var(--glass-muted);
+}
+@media (max-width: 599px) {
+  .stats {
+    gap: 10px;
+  }
+  .stats p {
+    padding: 17px 7px;
+    font-size: 9px;
+  }
+  .stats strong {
+    font-size: 25px;
+  }
+  .tabs button {
+    flex-basis: 42%;
+  }
+  .item {
+    padding: 7px 7px 12px;
+    border-radius: 15px;
+  }
+}

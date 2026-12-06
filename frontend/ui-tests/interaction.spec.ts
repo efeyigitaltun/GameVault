@@ -143,8 +143,9 @@ test('stars fill while dragging, support touch and half scores, persist and reta
 test('different cover ratios have no letterboxing in catalog, details, dialog and admin', async ({ page }) => {
   await page.goto('/kesfet');
   for (const image of await page.locator('picture img').all()) await expectNaturalRatio(image);
-  const feature = page.locator('main section[aria-labelledby="featured-game"] img:visible');
-  await expectNaturalRatio(feature);
+  const feature = page.getByRole('region', { name: 'Haftanın keşfi', exact: true });
+  await expect(feature).toBeVisible();
+  await expect(feature.locator('img').first()).toHaveCSS('object-fit', 'cover');
   await page.getByRole('link', { name: 'Geniş Kapak oyununu incele', exact: true }).click();
   const detailCover = page.getByRole('img', { name: 'Geniş Kapak kapak görseli', exact: true });
   await expect(detailCover).toHaveCSS('object-fit', 'contain');

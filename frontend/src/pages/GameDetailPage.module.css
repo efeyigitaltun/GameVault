@@ -159,8 +159,8 @@
   cursor: pointer;
 }
 .sectionLinks button[aria-selected='true'] {
-  border-bottom-color: #f38b66;
-  background: #edf4ff;
+  border-bottom-color: var(--color-warning-accent);
+  background: var(--surface-glass);
   color: #0d2479;
 }
 .sectionLinks button:not([aria-selected='true']):hover {
@@ -185,10 +185,12 @@
 }
 .about,
 .facts {
-  border: 1px solid #414652;
+  border: 1px solid var(--glass-border);
   border-radius: 9px;
   padding: 26px;
-  background: var(--surface-card);
+  background: var(--surface-glass);
+  color: var(--glass-ink);
+  backdrop-filter: blur(16px);
   box-shadow: 0 6px 18px #0002;
   min-width: 0;
 }
@@ -204,13 +206,13 @@
   font-weight: 800;
 }
 .about p {
-  color: #d4dae5;
+  color: var(--glass-ink);
   font-size: 14px;
   line-height: 1.8;
 }
 .eyebrow {
   font-size: 10px;
-  color: #f2a487;
+  color: #365b88;
   font-weight: 750;
   letter-spacing: 1.3px;
 }
@@ -233,11 +235,11 @@
   line-height: 1.7;
 }
 .facts dt {
-  color: #aeb6c4;
+  color: var(--glass-muted);
 }
 .facts dd {
   margin: 0;
-  color: #d4dae5;
+  color: var(--glass-ink);
   overflow-wrap: anywhere;
 }
 .readReviews {
@@ -253,7 +255,7 @@
 .tagList span {
   border: 1px solid #535b69;
   border-radius: 11px;
-  color: #d4dae5;
+  color: var(--glass-ink);
   font-size: 11px;
   padding: 7px 10px;
 }
@@ -270,7 +272,7 @@
   margin: 4px 0 8px;
 }
 .reviewSubtitle {
-  color: #aeb6c4;
+  color: #c9e2ff;
   font-size: 12px;
   line-height: 1.6;
   margin-top: 8px;
@@ -427,4 +429,46 @@
   .content {
     gap: 20px;
   }
+}
+
+.about,
+.facts {
+  border-radius: 18px;
+  box-shadow: var(--shadow-glass);
+}
+.about h2,
+.facts h2 {
+  color: var(--glass-ink);
+}
+.facts dl > div {
+  border-bottom-color: #47668d26;
+}
+.tagList span {
+  border-color: #5379aa42;
+  background: #fff5;
+}
+.readReviews {
+  border-color: #668abb42;
+  background: #ffffff9e;
+  color: var(--glass-ink);
+  border-radius: 12px;
+}
+.sectionLinks {
+  border-color: #b5d4ff42;
+  gap: 8px;
+}
+.sectionLinks button {
+  border-radius: 12px 12px 0 0;
+}
+.sectionLinks button[aria-selected='true'] {
+  box-shadow: inset 0 -1px var(--color-warning-accent);
+  border-bottom-width: 4px;
+  backdrop-filter: blur(14px);
+}
+
+.eyebrow {
+  color: #ffad8a;
+}
+.about .eyebrow {
+  color: var(--glass-muted);
 }

@@ -38,6 +38,7 @@ export interface AdminGameInput {
   cover: keyof typeof coverLabels | 'upload';
   popularity: number;
   isFeatured: boolean;
+  supportsCompletion: boolean;
   featureText: string | null;
 }
 export interface AdminGame extends AdminGameInput {

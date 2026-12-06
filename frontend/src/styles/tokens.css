@@ -13,7 +13,13 @@
   --color-panel: #0a217e;
   --color-muted: #a8c6ee;
   --color-red: #f6354d;
-  --color-warning-accent: #f36f45;
+  --color-warning-accent: #ff6433;
+  --surface-glass: linear-gradient(145deg, #f8fbffe6, #e5efffd4);
+  --surface-glass-flat: #f0f6ffe3;
+  --glass-ink: #17345d;
+  --glass-muted: #496382;
+  --glass-border: #ffffff87;
+  --shadow-glass: 0 14px 38px #06164b26, inset 0 1px #fff9;
   --color-notice-text: #283b63;
   --color-notice-border: #dce3ed;
   --color-border: #4264aa;

@@ -1,12 +1,11 @@
-from account_helpers import register_and_login
-from fastapi.testclient import TestClient
 import pytest
-from sqlalchemy import select
-from sqlalchemy.orm import Session
-
+from account_helpers import register_and_login
 from app.admin_account import change_role
 from app.auth_models import User
 from app.models import Game
+from fastapi.testclient import TestClient
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
 ORIGIN = {'Origin': 'http://127.0.0.1:5173'}
 
@@ -16,7 +15,7 @@ def payload(**updates):
             'description': 'Yeni dünyalar keşfet.', 'about': 'Bir keşif yolculuğu.',
             'genres': ['Bulmaca'], 'platforms': ['PC'], 'tags': ['Keşif'],
             'languages': ['Türkçe'], 'mode': 'Tek oyunculu', 'cover': 'vault',
-            'popularity': 0, 'isFeatured': False, 'featureText': None, **updates}
+            'popularity': 0, 'isFeatured': False, 'supportsCompletion': True, 'featureText': None, **updates}
 
 
 @pytest.fixture
@@ -89,7 +88,7 @@ def test_create_edit_search_and_reference_metadata_reach_public_catalog(managers
 
 def test_featured_handoff_archive_restore_and_player_history(managers):
     admin, headers, player, personal, guest, _ = managers
-    assert player.put('/api/me/library/neon-rush', json={'status': 'completed'}, headers=personal).status_code == 200
+    assert player.put('/api/me/library/neon-rush', json={'status': 'playing'}, headers=personal).status_code == 200
     assert player.put('/api/me/reviews/neon-rush', json={'rating': 5, 'text': 'Saved review'}, headers=personal).status_code == 200
     neon = next(item for item in admin.get('/api/admin/games').json()['items'] if item['slug'] == 'neon-rush')
     editable = {key: value for key, value in neon.items() if key not in ('isDemo', 'isArchived', 'coverUrl')}

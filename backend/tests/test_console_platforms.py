@@ -4,7 +4,7 @@ from pathlib import Path
 from alembic import command
 from app.models import Game, Platform
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, defer
 
 
 def test_console_backfill_preserves_editions_admin_values_and_filters(catalog):
@@ -19,13 +19,21 @@ def test_console_backfill_preserves_editions_admin_values_and_filters(catalog):
         config.attributes['connection'] = connection
         command.downgrade(config, '0013_community_feedback')
     with Session(engine) as db:
-        cyberpunk = db.scalar(select(Game).where(Game.slug == 'echoes-of-eden'))
+        cyberpunk = db.scalar(
+            select(Game)
+            .options(defer(Game.supports_completion))
+            .where(Game.slug == 'echoes-of-eden')
+        )
         cyberpunk.slug, cyberpunk.title = 'cyberpunk-2077', entries['cyberpunk-2077']['title']
         cyberpunk.platforms.append(Platform(name='Özel yönetici platformu'))
-        spider = db.scalar(select(Game).where(Game.slug == 'neon-rush'))
+        spider = db.scalar(
+            select(Game).options(defer(Game.supports_completion)).where(Game.slug == 'neon-rush')
+        )
         spider.slug = 'marvels-spider-man-remastered'
         spider.title = entries[spider.slug]['title']
-        changed_edition = db.scalar(select(Game).where(Game.slug == 'ashen-crown'))
+        changed_edition = db.scalar(
+            select(Game).options(defer(Game.supports_completion)).where(Game.slug == 'ashen-crown')
+        )
         changed_edition.slug, changed_edition.title = 'forza-horizon-5', 'Yöneticinin başka sürümü'
         db.commit()
     for _ in range(2):

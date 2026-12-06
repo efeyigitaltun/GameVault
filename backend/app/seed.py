@@ -37,6 +37,7 @@ def seed_demo(session: Session) -> int:
             popularity=item['popularity'],
             languages=['Türkçe', 'İngilizce'],
             mode='Tek oyunculu',
+            supports_completion=item['slug'] != 'neon-rush',
             artwork={
                 'card': cover,
                 'card_mobile': cover.replace('-card.svg', '-mobile-card.svg'),

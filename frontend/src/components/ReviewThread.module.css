@@ -192,7 +192,8 @@
 }
 /* Açık kartlar, mavi sayfadan yorumları ayırır. */
 .card {
-  background: linear-gradient(155deg, #fff, #f0f5fd);
+  background: var(--surface-glass);
+  backdrop-filter: blur(16px);
   color: #21344f;
   border-color: #ccdaee;
   border-radius: 18px;

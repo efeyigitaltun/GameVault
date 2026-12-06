@@ -1,10 +1,10 @@
-from account_helpers import register_and_login
-from fastapi.testclient import TestClient
 import pytest
-from sqlalchemy import func, select
-from sqlalchemy.orm import Session
+from account_helpers import register_and_login
 from app.models import Game
 from app.personal_models import LibraryEntry, Review
+from fastapi.testclient import TestClient
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
 
 ORIGIN = {'Origin': 'http://127.0.0.1:5173'}
 
@@ -30,9 +30,9 @@ def test_library_upsert_all_states_and_filters(players):
         assert response.status_code == 200 and response.json()['status'] == status
     with Session(engine) as db:
         assert db.scalar(select(func.count()).select_from(LibraryEntry)) == 1
-    a.put('/api/me/library/neon-rush', json={'status': 'completed'}, headers=headers)
-    result = a.get('/api/me/library', params={'status': 'completed', 'q': 'NEON'}).json()
-    assert result['total'] == 1 and result['items'][0]['game']['slug'] == 'neon-rush'
+    a.put('/api/me/library/ashen-crown', json={'status': 'completed'}, headers=headers)
+    result = a.get('/api/me/library', params={'status': 'completed', 'q': 'ASHEN'}).json()
+    assert result['total'] == 1 and result['items'][0]['game']['slug'] == 'ashen-crown'
     assert result['counts']['dropped'] == result['counts']['completed'] == 1
     assert a.get('/api/me/stats').json() == {'libraryCount': 2, 'completedCount': 1, 'ratingCount': 0, 'reviewCount': 0}
 

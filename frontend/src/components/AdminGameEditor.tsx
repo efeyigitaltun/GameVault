@@ -22,6 +22,7 @@ const DEFAULT_GAME: AdminGameInput = {
   cover: 'vault',
   popularity: 0,
   isFeatured: false,
+  supportsCompletion: false,
   featureText: null,
 };
 const parseCommaSeparatedValues = (value: string) =>
@@ -184,6 +185,7 @@ export function AdminGameEditor({
       cover: draft.cover,
       popularity: draft.popularity,
       isFeatured: draft.isFeatured,
+      supportsCompletion: draft.supportsCompletion,
       featureText: draft.featureText?.trim() || null,
       ...grouped,
     };
@@ -229,6 +231,20 @@ export function AdminGameEditor({
           <div className={styles.columns}>
             {selectField('theme', 'Tema', gameThemes)}
             {selectField('mode', 'Oynanış modu', gameModes)}
+            <label className={styles.checkbox}>
+              <input
+                type="checkbox"
+                checked={draft.supportsCompletion}
+                onChange={(event) =>
+                  setDraft({ ...draft, supportsCompletion: event.target.checked })
+                }
+              />
+              Bitirilebilir hikâye veya kampanya var
+            </label>
+            <p className={styles.hint}>
+              “Bitirdim” yalnızca bu seçenek açıkken kullanılabilir. Sadece rekabetçi veya sürekli
+              oynanan oyunlarda kapalı bırak.
+            </p>
           </div>
           {textField('description', 'Kısa açıklama', 2000, true)}
           {textField('about', 'Oyun hakkında', 10000, true)}

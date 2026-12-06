@@ -48,10 +48,10 @@ test('portrait covers fit, show hover title and corner score; filter controls ar
   await card.hover();
   await expect(card.getByRole('heading', { name: 'Balatro', exact: true })).toBeVisible();
   await expect(card.getByLabel('4,5 / 5, 2 oyuncu puanı')).toBeVisible();
-  await expect(page.getByRole('searchbox', { name: 'Oyun ara', exact: true })).toHaveCSS('background-color', 'rgb(245, 242, 236)');
+  await expect(page.getByRole('searchbox', { name: 'Oyun ara', exact: true })).toHaveCSS('background-color', 'rgba(240, 246, 255, 0.89)');
   if (testInfo.project.name === 'desktop') {
     const select = page.getByRole('combobox', { name: 'Tür', exact: true });
-    await expect(select).toHaveCSS('background-color', 'rgb(245, 242, 236)');
+    await expect(select).toHaveCSS('background-color', 'rgba(240, 246, 255, 0.89)');
     await select.click();
     await page.screenshot({ path: 'test-results/ui/neutral-filter-open.png' });
     await page.keyboard.press('Escape');

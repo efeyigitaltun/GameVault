@@ -13,7 +13,8 @@
   padding: 22px;
   border: 1px solid #c9d7ee;
   border-radius: 9px;
-  background: linear-gradient(155deg, #f9fbff, #eaf1fc);
+  background: var(--surface-glass);
+  backdrop-filter: blur(16px);
   box-shadow: 0 8px 24px #0002;
 }
 .grid h2 {

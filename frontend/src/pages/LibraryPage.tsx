@@ -173,6 +173,7 @@ export function LibraryPage() {
                     )}
                     <GameStatusSelect
                       label={`${item.game.title} oyun durumu`}
+                      supportsCompletion={item.game.supportsCompletion}
                       value={item.status}
                       disabled={busy || item.game.isArchived}
                       onChange={(status) => {

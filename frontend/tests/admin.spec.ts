@@ -28,6 +28,7 @@ test('admin can create, edit, feature, archive and restore games on desktop and 
       await dialog.getByLabel('Bağlantı adı', { exact: true }).fill(slug);
       await dialog.getByRole('combobox', { name: 'Tema', exact: true }).selectOption('Keşif');
       await dialog.getByRole('combobox', { name: 'Oynanış modu', exact: true }).selectOption('Kooperatif');
+      await dialog.getByLabel('Bitirilebilir hikâye veya kampanya var', { exact: true }).check();
       await dialog.getByLabel('Kısa açıklama', { exact: true }).fill('Yeni bir yolculuğa çık.');
       await dialog.getByLabel('Oyun hakkında', { exact: true }).fill('Bu, tarayıcı testi için oluşturulmuş bir oyundur.');
       await dialog.getByLabel('Ana tür', { exact: true }).fill('Macera');

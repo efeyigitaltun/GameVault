@@ -154,3 +154,16 @@ for (const [name, width, height] of [['desktop', 1440, 1080], ['tablet', 768, 10
     expect(errors).toEqual([]);
   });
 }
+
+
+test('online-only games reject completion and narrative games keep the option', async ({ page }) => {
+  const response = await page.request.post('/api/auth/login', { headers: { Origin: 'http://127.0.0.1:5174' }, data: { email: 'catalog-admin@example.com', password: 'Disposable admin test passphrase!' } });
+  expect(response.ok()).toBe(true);
+  const { csrfToken } = await response.json();
+  await page.goto('/oyun/neon-rush');
+  const status = page.getByRole('combobox', { name: 'Oyun durumu', exact: true });
+  await expect(status.locator('option[value="completed"]')).toHaveCount(0);
+  expect((await page.request.put('/api/me/library/neon-rush', { headers: { Origin: 'http://127.0.0.1:5174', 'X-CSRF-Token': csrfToken }, data: { status: 'completed' } })).status()).toBe(422);
+  await page.goto('/oyun/echoes-of-eden');
+  await expect(status.locator('option[value="completed"]')).toBeEnabled();
+});

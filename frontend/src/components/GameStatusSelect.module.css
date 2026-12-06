@@ -14,7 +14,7 @@
   padding: 12px 38px 12px 36px;
   border: 1px solid #cbd6e5;
   border-radius: 13px;
-  background: #f5f8fd;
+  background: #f5f8fde8;
   color: inherit;
   font: inherit;
   font-size: 13px;
@@ -59,7 +59,7 @@
   pointer-events: none;
 }
 .control option {
-  background: #f5f8fd;
+  background: #f5f8fde8;
   color: #223353;
 }
 @supports (appearance: base-select) {
@@ -74,7 +74,7 @@
     margin-top: 6px;
     border: 1px solid #cbd6e5;
     border-radius: 13px;
-    background: #f5f8fd;
+    background: #f5f8fde8;
     color: #223353;
     box-shadow: 0 12px 30px #07162930;
     padding: 5px;

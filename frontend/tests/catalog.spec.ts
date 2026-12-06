@@ -17,7 +17,7 @@ test('all cards and the weekly feature open their own game; deep links survive r
     await page.getByRole('link', { name: /Keşfet'e dön/ }).click();
     await expect(catalogue(page)).toHaveCount(4);
   }
-  await page.getByRole('link', { name: 'OYUNU İNCELE', exact: true }).click();
+  await page.getByRole('link', { name: 'Echoes of Eden · OYUNU İNCELE', exact: true }).click();
   await expect(page).toHaveURL(/\/oyun\/echoes-of-eden$/);
 });
 

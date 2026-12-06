@@ -1,16 +1,18 @@
 from typing import Annotated, Literal
+
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from pydantic import ConfigDict, Field, field_validator
 from sqlalchemy import delete, func, select
 from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.orm import Session
+
 from app.auth import AuthSession, require_account, require_mutation
+from app.catalog import game_data, rating_stats
 from app.database import get_session
 from app.models import Game
 from app.personal_models import LibraryEntry, Review
-from app.catalog import game_data, rating_stats
 from app.schemas import ApiModel, GameSummary
 from app.search import search_key
-from sqlalchemy.orm import Session
 
 Status = Literal['want_to_play', 'playing', 'completed', 'paused', 'dropped']
 STATUSES = ('want_to_play', 'playing', 'completed', 'paused', 'dropped')
@@ -96,6 +98,8 @@ def save_game(slug: str, data: StatusInput, db: Database, owner: Writer):
     game = find_game(db, slug)
     if game.is_archived:
         raise HTTPException(409, 'Arşivlenmiş oyuna yeni kayıt yapılamaz.')
+    if data.status == 'completed' and not game.supports_completion:
+        raise HTTPException(422, 'Bu oyunda bitirilebilir bir hikâye veya kampanya bulunmuyor. Başka bir durum seç.')
     statement = insert(LibraryEntry).values(
         user_id=owner.user_id, game_id=game.id, status=data.status
     )

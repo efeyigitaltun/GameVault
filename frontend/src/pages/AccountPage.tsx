@@ -89,7 +89,7 @@ function AccountPage() {
           {notice}
         </p>
       )}
-      <div className={styles.panel}>
+      <div className={styles.hero}>
         <div className={styles.identity}>
           <button
             className={styles.avatarTrigger}
@@ -123,55 +123,6 @@ function AccountPage() {
           <h3>HAKKIMDA</h3>
           <p>{user.bio || 'Henüz biyografi eklemedin.'}</p>
         </div>
-        <dl>
-          <div>
-            <dt>E-posta</dt>
-            <dd>{user.email}</dd>
-          </div>
-          <div>
-            <dt>Doğrulama</dt>
-            <dd>{emailVerified ? 'Doğrulandı' : 'E-posta henüz doğrulanmadı'}</dd>
-          </div>
-        </dl>
-        <EmailVerificationRequest verified={emailVerified} />
-        <GoogleSignIn link nextPath="/profil" />
-        {stats.data && (
-          <dl className={styles.stats}>
-            <div>
-              <dt>Kütüphanendeki oyun</dt>
-              <dd>{stats.data.libraryCount}</dd>
-            </div>
-            <div>
-              <dt>Bitirdiğin oyun</dt>
-              <dd>{stats.data.completedCount}</dd>
-            </div>
-            <div>
-              <dt>Puan verdiğin oyun</dt>
-              <dd>{stats.data.ratingCount}</dd>
-            </div>
-            <div>
-              <dt>Yazdığın inceleme</dt>
-              <dd>{stats.data.reviewCount}</dd>
-            </div>
-          </dl>
-        )}
-        {stats.error && (
-          <p role="alert">
-            Oyun istatistiklerin yüklenemedi. <button onClick={stats.retry}>Yeniden dene</button>
-          </p>
-        )}
-        <div className={styles.privacySummary}>
-          <h3>GİZLİLİK</h3>
-          <p>
-            Profil: {user.isPublic ? 'Herkese açık' : 'Yalnızca ben'} · Kütüphane:{' '}
-            {user.libraryIsPublic ? 'Herkese açık' : 'Yalnızca ben'}
-          </p>
-          {user.isPublic && (
-            <ActionLink to={`/oyuncu/${encodeURIComponent(user.username)}`}>
-              PAYLAŞILAN GÖRÜNÜMÜ AÇ
-            </ActionLink>
-          )}
-        </div>
         <div className={styles.profileActions}>
           <Action
             onClick={() => {
@@ -185,6 +136,62 @@ function AccountPage() {
             ÇIKIŞ YAP
           </button>
         </div>
+      </div>
+      {stats.data && (
+        <dl className={styles.stats}>
+          <div>
+            <dt>Kütüphanendeki oyun</dt>
+            <dd>{stats.data.libraryCount}</dd>
+          </div>
+          <div>
+            <dt>Bitirdiğin oyun</dt>
+            <dd>{stats.data.completedCount}</dd>
+          </div>
+          <div>
+            <dt>Puan verdiğin oyun</dt>
+            <dd>{stats.data.ratingCount}</dd>
+          </div>
+          <div>
+            <dt>Yazdığın inceleme</dt>
+            <dd>{stats.data.reviewCount}</dd>
+          </div>
+        </dl>
+      )}
+      {stats.error && (
+        <p role="alert">
+          Oyun istatistiklerin yüklenemedi. <button onClick={stats.retry}>Yeniden dene</button>
+        </p>
+      )}
+      <div className={styles.accountGrid}>
+        <section className={styles.panel} aria-label="Hesap bilgileri">
+          <h2>Hesap bilgileri</h2>
+          <dl>
+            <div>
+              <dt>E-posta</dt>
+              <dd>{user.email}</dd>
+            </div>
+            <div>
+              <dt>Doğrulama</dt>
+              <dd>{emailVerified ? 'Doğrulandı' : 'E-posta henüz doğrulanmadı'}</dd>
+            </div>
+          </dl>
+          <EmailVerificationRequest verified={emailVerified} />
+          <GoogleSignIn link nextPath="/profil" />
+        </section>
+        <section className={styles.panel} aria-label="Profil görünürlüğü">
+          <div className={styles.privacySummary}>
+            <h3>GİZLİLİK</h3>
+            <p>
+              Profil: {user.isPublic ? 'Herkese açık' : 'Yalnızca ben'} · Kütüphane:{' '}
+              {user.libraryIsPublic ? 'Herkese açık' : 'Yalnızca ben'}
+            </p>
+            {user.isPublic && (
+              <ActionLink to={`/oyuncu/${encodeURIComponent(user.username)}`}>
+                PAYLAŞILAN GÖRÜNÜMÜ AÇ
+              </ActionLink>
+            )}
+          </div>
+        </section>
       </div>
       {editing && (
         <ProfileEditor

@@ -20,6 +20,7 @@ export interface GameSummary {
   ratingCount: number;
   isDemoRating: boolean;
   isArchived: boolean;
+  supportsCompletion: boolean;
 }
 
 export interface Game extends GameSummary {

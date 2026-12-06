@@ -78,6 +78,7 @@ class Game(Base):
     cover_image: Mapped[bytes | None] = mapped_column(LargeBinary, deferred=True)
     languages: Mapped[list[str]] = mapped_column(JSONB)
     mode: Mapped[str] = mapped_column(String(64))
+    supports_completion: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
     # Örnek incelemeler gerçek kullanıcı incelemelerinden ayrı tutulur.
     review_previews: Mapped[list[dict]] = mapped_column(JSONB)
     feature_text: Mapped[str | None] = mapped_column(Text)

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { Action, ActionLink } from '../components/Action';
+import { Action } from '../components/Action';
 import { GameCard } from '../components/GameCard';
+import { WeeklySpotlight } from '../components/WeeklySpotlight';
 import { CommunityLists } from '../components/CommunityLists';
 import { Modal } from '../components/Modal';
 import { RequestState } from '../components/RequestState';
@@ -32,6 +33,7 @@ export function DiscoverPage() {
   const catalog = useApi<GameList>(`/api/games?${apiParams}`, 150);
   const options = useApi<CatalogOptions>('/api/catalog/options');
   const featured = useApi<Game | null>('/api/games/featured');
+  const weekly = useApi<GameList>('/api/games?sort=popular&limit=8');
   const visibleGames = catalog.data?.items ?? [];
   const { genres = [], platforms = [] } = options.data ?? {};
   const hasFilters = Boolean(filters.genre || filters.platform || filters.sort !== 'popular');
@@ -85,40 +87,16 @@ export function DiscoverPage() {
         <RequestState title="HAFTANIN KEŞFİ YÜKLENİYOR…" />
       ) : (
         featured.data && (
-          <section className={styles.feature} aria-labelledby="featured-game">
-            <div className={styles.featureInfo}>
-              <p className={styles.eyebrow}>HAFTANIN KEŞFİ</p>
-              <h2 id="featured-game">{featured.data.title.toUpperCase()}</h2>
-              <p className={styles.featureDescription}>
-                {featured.data.featureText ?? featured.data.description}
-              </p>
-              <img
-                className={styles.mobileFeatureCover}
-                src={featured.data.artwork.featureMobile}
-                width="140"
-                height="92.105"
-                alt=""
-              />
-              <ActionLink
-                to={`/oyun/${featured.data.slug}`}
-                state={{ catalogSearch: params.size ? `?${params}` : '' }}
-              >
-                OYUNU İNCELE
-              </ActionLink>
-            </div>
-            <img
-              className={styles.featureCover}
-              src={featured.data.artwork.feature}
-              width="364.8"
-              height="240"
-              alt=""
-            />
-          </section>
+          <WeeklySpotlight
+            game={featured.data}
+            games={weekly.data?.items ?? []}
+            search={params.size ? `?${params}` : ''}
+          />
         )
       )}
 
       <CommunityLists />
-      <div className={styles.tools}>
+      <div className={styles.tools} id="catalog">
         <label className={styles.search}>
           <span>Oyun ara</span>
           <input

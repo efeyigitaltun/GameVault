@@ -7,11 +7,13 @@ export function GameStatusSelect({
   onChange,
   disabled,
   label = 'Oyun durumu',
+  supportsCompletion,
 }: {
   value: LibraryStatus;
   onChange: (status: LibraryStatus) => void;
   disabled?: boolean;
   label?: string;
+  supportsCompletion: boolean;
 }) {
   return (
     <div className={styles.control} data-status={value}>
@@ -22,11 +24,13 @@ export function GameStatusSelect({
         disabled={disabled}
         onChange={(event) => onChange(event.target.value as LibraryStatus)}
       >
-        {Object.entries(statusLabels).map(([key, title]) => (
-          <option key={key} value={key}>
-            {title}
-          </option>
-        ))}
+        {Object.entries(statusLabels)
+          .filter(([key]) => key !== 'completed' || supportsCompletion || value === 'completed')
+          .map(([key, title]) => (
+            <option key={key} value={key} disabled={key === 'completed' && !supportsCompletion}>
+              {key === 'completed' && !supportsCompletion ? 'Bitirdim · Önceki kayıt' : title}
+            </option>
+          ))}
       </select>
       <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">
         <path
