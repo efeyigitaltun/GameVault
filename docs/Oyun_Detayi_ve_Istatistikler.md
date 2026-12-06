@@ -1,6 +1,6 @@
 # Oyun detayı ve topluluk istatistikleri
 
-Hazırlandı: 6 Aralık 2026. Yerel geliştirme sürümüdür; henüz canlıya dağıtılmadı.
+Canlı: 6 Aralık 2026. Uygulama sürümü `2f72636`, adres: https://gamevault-e.me. Render dağıtımı `dep-dcab4eojo6nc73aov7e0`, Türkiye saatiyle 03:54:19 başlangıcıyla 38,9 saniyede başarılı / Live oldu. Kullanıcının açık canlıya alma talebiyle yayımlandı.
 
 ## Görünüm
 
@@ -33,3 +33,7 @@ Oyun detayı API yanıtına `statistics` alanı eklendi. Yeni tablo veya migrati
 - Geçici test konteynerleri kaldırıldı; Docker Desktop kapatıldı. Canlı kullanıcı kaydı, e-posta ve Gemini isteği oluşturulmadı.
 
 Önizleme görsellerindeki örnek sayılar test verileridir; canlı sitede kayıtların gerçek sayıları gösterilir.
+
+## Canlı kontrol
+
+GTA VI sayfasında 600 × 1067 dikey kapak ve 1920 × 1080 geniş arka plan yüklendi. Gerçek istatistik kartları ile inceleme sekmesi doğrulandı. Ana menüde ok tuşuyla seçim çalıştı ve klavye odağı çerçevesinin `outline-style: none` olduğu doğrulandı. Sağlık ve detay API’leri HTTP 200; dağılım 10 aralık içeriyor. Mevcut veriler değiştirilmedi; yeni puan, inceleme, liste, e-posta veya Gemini isteği oluşturulmadı. Docker açılmadı.

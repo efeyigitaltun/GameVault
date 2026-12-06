@@ -4,6 +4,13 @@
 
 ## 6 Aralık 2026 güncel durum
 
+- Canlı uygulama **`2f72636`**. Render dağıtımı **`dep-dcab4eojo6nc73aov7e0`**, Türkiye saatiyle **03:54:19** başlangıcıyla **38,9 saniyede Live** oldu. Kullanıcının açık talebiyle GitHub main ve asıl proje klasörü eşitlendi.
+- Geniş arka planlı koyu oyun detayı, GTA VI dikey kapağı ve gerçek topluluk istatistikleri yayımlandı. Ana menüde eski odakta kalan siyah çerçeve kaldırıldı. Yeni veritabanı geçişi yok.
+- Canlı GTA VI kapak/arka plan görselleri, istatistik kartları, inceleme sekmesi ve menü klavye odağı doğrulandı. Sağlık ve detay API’leri HTTP 200. Canlı kullanıcı verileri değiştirilmedi; Docker açılmadı. Auto-Deploy kapalı kaldı.
+- Önceki doğrulamalar: 46 Python testi, dört boyutta 44 arayüz kontrolü ve gerçek API ile masaüstü/mobil/dar ekran inceleme akışı başarılı. [Özellik ve canlı kayıt](Oyun_Detayi_ve_Istatistikler.md).
+
+## 6 Aralık 2026 önceki yayın
+
 - Canlı uygulama **`2afe79f`**. Render dağıtımı **`dep-dcaahvek1f9s739b331g`**, Türkiye saatiyle **03:14:53** başlangıcıyla **38 saniyede Live** oldu. Kullanıcının “canlıya al” talebiyle GitHub main ve asıl proje klasörü eşitlendi.
 - Özel/açık sıralı oyun listeleri ve başka üyelerin yarım yıldızlı liste puanları yayımlandı. `0012_player_lists` geçişi uygulandı; liste ve sağlık API’leri HTTP 200 döndü. Liste sayfası ile oluşturma formu canlıda açıldı; kayıt oluşturulmadı.
 - 60 resmi dikey kapak, kapak üstü başlık ve sol alt puan rozeti; beyaz yıldızlar; krem/koyu gri filtre kontrolleri yayımlandı. İlk ok tuşunda ses başlatma ve fare/klavye seçimi eşitlemesi bu sürüme dahil.
