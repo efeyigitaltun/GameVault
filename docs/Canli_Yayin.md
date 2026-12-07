@@ -2,7 +2,15 @@
 
 **Güncel adres:** https://gamevault-e.me
 
-## 7 Aralık 2026 güncel durum
+## 7 Aralık 2026 güncel durum · Sade arayüz ve arka plan yönetimi
+
+- Canlı uygulama **`a2c62f7`**. Render **`dep-dcbdese7bikc73dar73g`**, **18:57:37 Türkiye saati** başlangıcıyla **44,5 saniyede başarılı / Live** oldu. GitHub main ve asıl proje klasörü eşitlendi; Auto-Deploy kapalı kaldı.
+- Sade Oyuncu Karakterim, açık cam mobil menü, inceltilmiş alt bar, kütüphane kısayollarının kaldırılması ve içerik yüksekliğine uyan oyun açıklaması yayımlandı. Hikâye süresinin kaynak bağlantısı ve gereksiz inceleme kısayolu kaldırıldı.
+- `0017_game_backdrops` ile ayrı yönetilebilir arka planlar eklendi. Yönetim formunda süre/kaynak, platformlar, kapak ve arka plan kontrolleri açılarak doğrulandı; canlı veri kaydedilmedi.
+- Sağlık/PostgreSQL başarılı, 62 açık oyun korunuyor. Canlı karakter yorumu, 4 oyunlu kişisel kütüphane, mobil menü ve Cyberpunk detay görünümü kontrol edildi. Son konsol hatasız. Önceki doğrulama: 93 farklı backend, 63 arayüz ve 10 uçtan uca senaryo; derleme ve biçim kontrolleri başarılı.
+- Kullanıcı isteğiyle Docker ve yerel önizleme açık kalır. [Özellik ve yayın kaydı](Sade_Karakter_Mobil_Menu_ve_Arka_Plan.md).
+
+## 7 Aralık 2026 önceki yayın · Esc ve hikâye süreleri
 
 - Canlı uygulama **`bf06acf`**. Render dağıtımı **`dep-dcb07e68bjmc73bmctq0`**, **03:54:16 Türkiye saati** başlangıcıyla **42,5 saniyede başarılı / Live** oldu. Kullanıcının açık “canlıya al” talebiyle main ve asıl proje klasörü eşitlendi. Auto-Deploy kapalı kaldı.
 - Esc ile ana oyun menüsüne dönüş, açık pencere önceliği, hikâyesiz oyunlarda “Bitirdim” istatistiğinin gizlenmesi ve küçük saydam bildirimler yayımlandı. `0016_story_times` ile 34 oyunun kaynaklı ana hikâye süresi eklendi; yönetim panelinden düzenlenebilir.

@@ -56,4 +56,4 @@ Tarayıcı testindeki bilinen yönetici hesabı sadece `app.e2e_server` tarafın
 
 ## Arka plan, hikâye süresi ve platform kontrolleri
 
-7 Aralık 2026 geliştirme sürümünde arka plan ayrı yüklenebilir/gizlenebilir, hikâye saati düzenlenebilir ve platformlar seçim kutularıyla yönetilebilir. [Ayrıntılı özellik ve kontrol kaydı](Sade_Karakter_Mobil_Menu_ve_Arka_Plan.md). Henüz canlıya alınmadı.
+7 Aralık 2026 tarihinde yayımlanan `a2c62f7` sürümünde arka plan ayrı yüklenebilir/gizlenebilir, hikâye saati düzenlenebilir ve platformlar seçim kutularıyla yönetilebilir. [Ayrıntılı özellik ve kontrol kaydı](Sade_Karakter_Mobil_Menu_ve_Arka_Plan.md). Canlı form kaydetmeden açılarak doğrulandı.

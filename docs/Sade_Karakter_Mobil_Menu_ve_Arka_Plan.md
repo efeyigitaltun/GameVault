@@ -1,6 +1,6 @@
 # Sade oyuncu karakteri, mobil menü ve yönetilebilir arka plan
 
-7 Aralık 2026. Yerel inceleme sürümü; henüz canlıya alınmadı.
+7 Aralık 2026. Kullanıcının “canlıya al” talebiyle yayımlandı.
 
 ## Kullanıcı arayüzü
 
@@ -42,6 +42,14 @@ Görseller yöneticinin yetkisi, Origin ve CSRF denetimlerinden geçer. Arşivde
 - 63 farklı arayüz kontrolü dört ekran boyutunda geçti. Masaüstünde mobil menü testi uygulanmadığından 1 planlı atlama var. Son form açıklaması sonrası 4 ilgili kontrol yeniden geçti.
 - Gerçek yerel API ile 10 uçtan uca senaryo geçti: kişisel kayıtlar, dört ekran boyutunda kapak/arka plan/hikâye saati/platform kaydetme ve düzenleme; yorum oluşturma, son yorum, eski puanlar ve başarısız güncelleme. Sağlayıcı çağrısı taklit edildi; gerçek Gemini/e-posta çağrısı yapılmadı.
 - Üretim derlemesi, değişen kaynakların biçim kontrolü ve yeni Python dosyalarının Ruff kontrolü başarılı. Lint hatası yok; önceki 5 uyarı değişmedi.
-- Geçici test konteynerleri temizlendi. Docker Desktop kullanıcı isteğiyle açık kalır. Canlı ortam değiştirilmez.
+- Geçici test konteynerleri temizlendi. Docker Desktop kullanıcı isteğiyle açık kalır. Geliştirme testleri canlı ortamı değiştirmedi.
 
 Önizleme ekranları ve test kayıtları Git dışında `work/simple-character/` altındadır.
+
+## Canlı yayın kontrolü · 7 Aralık 2026
+
+- Uygulama kaynağı `a2c62f7`, Render dağıtımı `dep-dcbdese7bikc73dar73g`. Türkiye saatiyle 18:57:37 başlangıcıyla 44,5 saniyede başarılı / Live oldu. Auto-Deploy kapalı kaldı.
+- Sağlık ve PostgreSQL başarılı; açık katalogda 62 oyun var. Cyberpunk 2077 hikâye süresi 26 saat ve kaynak metadata bilgisi korunuyor. Yeni arka plan alanları auto/null olarak dönüyor; `0017_game_backdrops` geçişiyle uyumlu.
+- Canlı JavaScript `index-B1eAfZqg.js`, CSS `index-iALvuA3w.css`. Karakter sayfasında son kayıtlı yorum ve güncelleme düğmesi var; eski temel özet ve JSON alanı yok. Mobil menü açık cam yüzeyli ve oksuz; alt gezinme inceltilmiş durumda.
+- Kütüphane mevcut 4 oyunla açıldı; iki başlık kısayolu kaldırıldı. Cyberpunk detayında süre var, kaynak bağlantısı ve inceleme kısayolu yok. Masaüstünde açıklama kutusu içerik yüksekliğinde. Yönetimde düzenleme formunun hikâye süresi/kaynağı, platform kutuları ve ayrı arka plan seçenekleri açıldı; kaydetmeden vazgeçildi.
+- Canlı kontrol yeni kayıt, dosya yükleme veya e-posta/yorumlama çağrısı oluşturmadı. Son tarayıcı konsolunda hata yok. Geçici masaüstü boyut ayarı sıfırlandı; kullanıcı oturumu ve açık Docker/yerel önizleme korundu.
