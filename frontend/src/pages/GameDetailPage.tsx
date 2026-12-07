@@ -272,7 +272,6 @@ function Detail({ slug, requireLogin }: { slug: string; requireLogin: (section: 
           >
             <div className={styles.overviewGrid}>
               <div className={styles.about}>
-                <p className={styles.eyebrow}>OYUN DÜNYASINA YAKINDAN BAK</p>
                 <h2>OYUN HAKKINDA</h2>
                 <p>{game.about}</p>
                 <div className={styles.tagList}>
@@ -295,9 +294,7 @@ function Detail({ slug, requireLogin }: { slug: string; requireLogin: (section: 
                           ? `Yaklaşık ${game.storyTime.hours.toLocaleString('tr-TR')} saat`
                           : 'Süre bilgisi henüz yok'}
                       </strong>
-                      {game.storyTime && (
-                        <p>Yan görevler ve DLC hariç. Oynama tarzına göre değişir.</p>
-                      )}
+                      {game.storyTime && <p>Yaklaşık ana oyun süresi; yan içerikler hariç.</p>}
                     </div>
                   </div>
                 )}
@@ -344,7 +341,7 @@ function Detail({ slug, requireLogin }: { slug: string; requireLogin: (section: 
                 <div className={styles.emptyReviews}>
                   <span aria-hidden="true">✎</span>
                   <h3>İlk sözü sen söyle.</h3>
-                  <p>Oyun deneyimini paylaş, diğer oyuncuların seçim yapmasına yardımcı ol.</p>
+                  <p>Oyun hakkındaki görüşünü paylaş.</p>
                   <Action disabled={auth.loading || disabled} onClick={openReview}>
                     İLK İNCELEMEYİ YAZ
                   </Action>

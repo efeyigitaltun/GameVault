@@ -128,12 +128,12 @@ export function AuthPage({ register = false }: { register?: boolean }) {
         </div>
         <section className={styles.formArea} aria-labelledby="auth-title">
           <header className={styles.formHeading}>
-            <p>{register ? 'OYUN ZEVKİNİ KEŞFET' : 'TEKRAR HOŞ GELDİN'}</p>
+            <p>{register ? 'GAMEVAULT HESABI' : 'TEKRAR HOŞ GELDİN'}</p>
             <h1 id="auth-title">{register ? 'KAYIT OL' : 'GİRİŞ YAP'}</h1>
             {register ? (
-              <span>Koleksiyonunu oluştur, oyun zevkini keşfet.</span>
+              <span>Oyunlarını kaydet, puanla ve listele.</span>
             ) : (
-              <span className={styles.mobileDescription}>Koleksiyonuna ve oyun evrenine dön.</span>
+              <span className={styles.mobileDescription}>Hesabınla devam et.</span>
             )}
           </header>
           <form className={styles.formBody} onSubmit={submit} noValidate aria-busy={busy}>

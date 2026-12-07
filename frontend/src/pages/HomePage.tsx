@@ -12,17 +12,17 @@ const sections = [
   {
     title: 'Keşfet',
     path: '/kesfet',
-    description: 'Yeni oyunları, öne çıkanları ve oyuncu incelemelerini keşfet.',
+    description: 'Oyunları ve oyuncu incelemelerini bul.',
   },
   {
     title: 'Kütüphanem',
     path: '/kutuphanem',
-    description: 'Sahip olduğun oyunlar ve koleksiyonların burada.',
+    description: 'Oyunların ve oynama durumların.',
   },
   {
     title: 'Oyuncu Karakterim',
     path: '/karakterim',
-    description: 'Oyun puanlarından yola çıkarak oyun zevkini ve tercihlerini keşfet.',
+    description: 'Puanlarına göre oyun tercihlerin.',
   },
   {
     title: 'Profil',

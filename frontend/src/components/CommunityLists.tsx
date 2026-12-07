@@ -10,7 +10,7 @@ export function CommunityLists() {
     <section className={styles.section} aria-labelledby="community-lists">
       <div className={styles.heading}>
         <h2 id="community-lists">TOPLULUK LİSTELERİ</h2>
-        <Link to="/listeler">Tüm listeler · Liste oluştur ↗</Link>
+        <Link to="/listeler">Tüm listeler ↗</Link>
       </div>
       {lists.loading ? (
         <p role="status">Listeler yükleniyor…</p>
@@ -26,7 +26,7 @@ export function CommunityLists() {
         </div>
       ) : (
         <p>
-          Favorilerini bir araya getir. <Link to="/listeler">İlk oyun listeni oluştur.</Link>
+          Henüz paylaşılan liste yok. <Link to="/listeler">Liste oluştur.</Link>
         </p>
       )}
     </section>

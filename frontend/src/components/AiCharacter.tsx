@@ -66,9 +66,8 @@ export function AiCharacter() {
     <section className={styles.commentary} aria-labelledby="commentary-heading" aria-busy={busy}>
       <header className={styles.heading}>
         <div>
-          <span className={styles.eyebrow}>SANA ÖZEL</span>
-          <h2 id="commentary-heading">Oyun tarzını keşfet.</h2>
-          <p>Puanladığın oyunlardan yola çıkarak sana özel bir yorum hazırlayalım.</p>
+          <h2 id="commentary-heading">Oyun yorumun</h2>
+          <p>Puanlarına göre öne çıkan oyun tercihlerin.</p>
         </div>
         {data && <span className={styles.count}>{data.payload.games.length} oyun puanı</span>}
       </header>
@@ -94,8 +93,8 @@ export function AiCharacter() {
                 <span className={styles.emptyIcon} aria-hidden="true">
                   ✦
                 </span>
-                <h3>Önce biraz oyun zevkini tanıyalım.</h3>
-                <p>Yorumunu hazırlamak için en az 3 farklı oyuna puan ver.</p>
+                <h3>İlk yorumun için 3 oyun puanla.</h3>
+                <p>Puanların arttıkça yorumunu güncelleyebilirsin.</p>
                 <progress
                   aria-label="Puanlanan oyun ilerlemesi"
                   value={Math.min(data.payload.games.length, 3)}

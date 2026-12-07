@@ -11,6 +11,8 @@
   flex-wrap: wrap;
 }
 .heading h1 {
+  color: var(--color-heading);
+  text-shadow: 0 2px 12px #09254b55;
   font-size: clamp(30px, 4vw, 48px);
   font-style: italic;
   font-weight: 900;

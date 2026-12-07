@@ -95,8 +95,8 @@ export function PrivacyEditor({
           </p>
         </div>
         <p className={styles.privacyHint}>
-          E-postan ve oyuncu karakteri/Gemini yorumun yalnızca sana görünür. Bu ayarlar, oyun
-          sayfalarında yayımladığın herkese açık incelemeleri gizlemez.
+          E-postan ve oyun yorumun yalnızca sana görünür. Yayımladığın oyun incelemeleri herkese
+          açık kalır.
         </p>
         <div className={styles.formActions}>
           <button type="button" className={styles.secondary} disabled={busy} onClick={onClose}>

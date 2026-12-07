@@ -2,7 +2,13 @@
   position: relative;
   isolation: isolate;
   min-height: calc(100svh - 96px);
-  background: linear-gradient(180deg, #0d147e 0 590px, #142a94 1100px, #0d147e 100%);
+  background: linear-gradient(
+    180deg,
+    transparent 0 120px,
+    #0d147e 590px,
+    #142a94 1100px,
+    #0d147e 100%
+  );
 }
 .banner {
   position: absolute;
@@ -11,6 +17,7 @@
   overflow: hidden;
   z-index: -1;
   pointer-events: none;
+  mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent);
 }
 .banner img {
   display: block;
@@ -24,8 +31,15 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, #0b207e20 0%, #0d147e35 28%, #0d147ed9 68%, #0d147e 100%),
-    linear-gradient(90deg, #0d147e70, transparent 70%);
+    linear-gradient(
+      180deg,
+      #0b207e08 0%,
+      #0d147e15 24%,
+      #0d147e80 52%,
+      #0d147ee8 82%,
+      #0d147e 100%
+    ),
+    linear-gradient(90deg, #0d147e45, transparent 70%);
 }
 .content {
   max-width: calc(var(--content-width) + 2 * var(--page-gutter));

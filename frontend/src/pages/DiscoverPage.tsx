@@ -53,13 +53,8 @@ export function DiscoverPage() {
 
   const heading = (
     <div className={styles.heading}>
-      <h1>SIRADAKİ FAVORİNİ BUL.</h1>
-      <p>
-        <span className={styles.desktopSubtitle}>
-          Yeni oyunları, öne çıkanları ve toplulukları keşfet.
-        </span>
-        <span className={styles.mobileSubtitle}>Yeni oyunları ve öne çıkanları keşfet.</span>
-      </p>
+      <h1>OYUNLARI KEŞFET</h1>
+      <p>Türüne ve platformuna göre oyun bul.</p>
     </div>
   );
 

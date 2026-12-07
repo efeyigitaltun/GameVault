@@ -30,7 +30,7 @@ export function ListsPage() {
       <div className={styles.heading}>
         <div>
           <h1>OYUN LİSTELERİ</h1>
-          <p>Favorilerini bir araya getir, yeni listeler keşfet.</p>
+          <p>Oyunları grupla, listeni paylaş.</p>
         </div>
         {auth.user ? (
           <Action onClick={() => setEditing(true)}>+ LİSTE OLUŞTUR</Action>
@@ -65,11 +65,11 @@ export function ListsPage() {
         </div>
       ) : (
         <div className={styles.panel}>
-          <h2>{mine ? 'HENÜZ LİSTEN YOK.' : 'İLK LİSTEYİ SEN PAYLAŞ.'}</h2>
+          <h2>{mine ? 'HENÜZ LİSTEN YOK.' : 'HENÜZ PAYLAŞILAN LİSTE YOK.'}</h2>
           <p>
             {mine
-              ? 'Sevdiğin oyunlardan ilk listeni oluşturabilirsin.'
-              : 'Paylaşılan oyun listeleri burada görünecek.'}
+              ? 'Liste oluştur düğmesiyle oyun ekleyebilirsin.'
+              : 'Kendi listeni oluşturup paylaşabilirsin.'}
           </p>
         </div>
       )}

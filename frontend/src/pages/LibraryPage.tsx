@@ -93,7 +93,7 @@ export function LibraryPage() {
       <div className={styles.heading}>
         <div>
           <h1>KÜTÜPHANEM</h1>
-          <p>Sahip olduğun oyunlar ve koleksiyonların burada.</p>
+          <p>Oyunların ve oynama durumların.</p>
         </div>
       </div>
       {notice && (

@@ -17,6 +17,8 @@
   margin-bottom: 6px;
 }
 .heading h2 {
+  color: var(--color-heading);
+  text-shadow: 0 2px 12px #09254b55;
   font-size: 24px;
   letter-spacing: -0.5px;
 }

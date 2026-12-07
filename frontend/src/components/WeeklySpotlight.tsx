@@ -19,7 +19,6 @@ export function WeeklySpotlight({
     <section className={styles.section} aria-labelledby="weekly-title">
       <header className={styles.heading}>
         <div>
-          <p>BU HAFTA RADARINDA</p>
           <h2 id="weekly-title">Haftanın keşfi</h2>
         </div>
         <a href="#catalog">
@@ -39,7 +38,6 @@ export function WeeklySpotlight({
               <GameCover game={game} eager />
             </div>
             <div className={styles.copy}>
-              <p className={styles.label}>HAFTANIN SEÇİMİ</p>
               <h3>{game.title}</h3>
               <div className={styles.platforms} aria-label="Öne çıkan oyunun platformları">
                 {game.platforms.map((platform) => (

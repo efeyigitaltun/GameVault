@@ -3,6 +3,8 @@
   gap: 28px;
 }
 .page h1 {
+  color: var(--color-heading);
+  text-shadow: 0 2px 12px #09254b55;
   font-size: clamp(28px, 4vw, 48px);
   font-weight: 900;
   font-style: italic;
