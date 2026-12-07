@@ -5,6 +5,7 @@ import type { Account } from '../auth/AuthContext';
 import { useApi } from '../hooks/useApi';
 import { Action, ActionLink } from '../components/Action';
 import { Modal } from '../components/Modal';
+import { Feedback } from '../components/Feedback';
 import { RequestState } from '../components/RequestState';
 import { ProfileEditor } from '../components/ProfileEditor';
 import { AvatarEditor } from '../components/AvatarEditor';
@@ -85,9 +86,9 @@ function AccountPage() {
       <h1>{title}</h1>
       <GoogleFeedback profile />
       {notice && (
-        <p className={styles.feedback} role="status">
+        <Feedback title="Profilin güncellendi" onDismiss={() => setNotice('')}>
           {notice}
-        </p>
+        </Feedback>
       )}
       <div className={styles.hero}>
         <div className={styles.identity}>

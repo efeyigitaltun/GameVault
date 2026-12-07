@@ -225,10 +225,12 @@
 .feedback {
   max-width: 760px;
   padding: 16px;
-  border-radius: 4px;
-  border-bottom: 4px solid var(--color-warning-accent);
-  background: var(--color-white);
-  color: var(--color-deep);
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  border-left: 3px solid var(--color-warning-accent);
+  background: var(--surface-glass);
+  color: var(--glass-ink);
+  box-shadow: var(--shadow-glass);
   line-height: 1.5;
 }
 .feedback:focus-visible {

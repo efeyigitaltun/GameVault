@@ -23,6 +23,8 @@ const DEFAULT_GAME: AdminGameInput = {
   popularity: 0,
   isFeatured: false,
   supportsCompletion: false,
+  mainStoryHours: null,
+  storyTimeSource: null,
   featureText: null,
 };
 const parseCommaSeparatedValues = (value: string) =>
@@ -174,6 +176,13 @@ export function AdminGameEditor({
       );
       return;
     }
+    if (
+      draft.supportsCompletion &&
+      (draft.mainStoryHours == null) !== !draft.storyTimeSource?.trim()
+    ) {
+      setError('Hikâye süresi ve kaynak bağlantısını birlikte doldur veya ikisini de boş bırak.');
+      return;
+    }
     // Arşiv ve örnek oyun durumu sunucunun alanları; form verisine eklenmez.
     const payload: AdminGameInput = {
       slug: draft.slug.trim(),
@@ -186,6 +195,8 @@ export function AdminGameEditor({
       popularity: draft.popularity,
       isFeatured: draft.isFeatured,
       supportsCompletion: draft.supportsCompletion,
+      mainStoryHours: draft.supportsCompletion ? (draft.mainStoryHours ?? null) : null,
+      storyTimeSource: draft.supportsCompletion ? draft.storyTimeSource?.trim() || null : null,
       featureText: draft.featureText?.trim() || null,
       ...grouped,
     };
@@ -246,6 +257,42 @@ export function AdminGameEditor({
               oynanan oyunlarda kapalı bırak.
             </p>
           </div>
+          {draft.supportsCompletion && (
+            <div className={styles.columns}>
+              <label className={styles.field}>
+                Ana hikâye süresi · Saat
+                <input
+                  type="number"
+                  min="0.5"
+                  max="10000"
+                  step="0.5"
+                  value={draft.mainStoryHours ?? ''}
+                  onChange={(event) =>
+                    setDraft({
+                      ...draft,
+                      mainStoryHours: event.target.value === '' ? null : event.target.valueAsNumber,
+                    })
+                  }
+                />
+              </label>
+              <label className={styles.field}>
+                Hikâye süresinin kaynak bağlantısı
+                <input
+                  type="url"
+                  maxLength={1000}
+                  value={draft.storyTimeSource ?? ''}
+                  placeholder="https://..."
+                  onChange={(event) =>
+                    setDraft({ ...draft, storyTimeSource: event.target.value || null })
+                  }
+                />
+              </label>
+              <p className={styles.hint}>
+                İsteğe bağlı. Ana hikâye için yaklaşık süreyi ve bunu doğruladığın sayfayı birlikte
+                ekle. Yan görev ve DLC sürelerini dahil etme.
+              </p>
+            </div>
+          )}
           {textField('description', 'Kısa açıklama', 2000, true)}
           {textField('about', 'Oyun hakkında', 10000, true)}
           <div className={styles.columns}>

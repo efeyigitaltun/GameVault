@@ -14,6 +14,7 @@ import { GameStatusSelect } from '../components/GameStatusSelect';
 import type { Game, LibraryStatus, PersonalGame } from '../types/catalog';
 import { useAuth } from '../auth/AuthContext';
 import personalStyles from '../components/Personal.module.css';
+import { Feedback } from '../components/Feedback';
 import styles from './GameDetailPage.module.css';
 
 export function GameDetailPage({ requireLogin }: { requireLogin: (section: string) => void }) {
@@ -121,9 +122,9 @@ function Detail({ slug, requireLogin }: { slug: string; requireLogin: (section: 
           ← Keşfet'e dön<span className={styles.breadcrumb}> / {game.title}</span>
         </Link>
         {notice && (
-          <p className={personalStyles.feedback} role="status">
+          <Feedback title="Kaydedildi" onDismiss={() => setNotice('')}>
             {notice} <Link to="/kutuphanem">Kütüphaneme git →</Link>
-          </p>
+          </Feedback>
         )}
         {error && (
           <p className={personalStyles.feedback} role="alert">
@@ -281,6 +282,29 @@ function Detail({ slug, requireLogin }: { slug: string; requireLogin: (section: 
               </div>
               <aside className={styles.facts} aria-label="Oyun bilgileri">
                 <h2>BİR BAKIŞTA</h2>
+                {game.supportsCompletion && (
+                  <div className={styles.storyTime}>
+                    <span className={styles.storyIcon} aria-hidden="true">
+                      ◷
+                    </span>
+                    <div>
+                      <span>ANA HİKÂYE</span>
+                      <strong>
+                        {game.storyTime
+                          ? `Yaklaşık ${game.storyTime.hours.toLocaleString('tr-TR')} saat`
+                          : 'Süre bilgisi henüz yok'}
+                      </strong>
+                      {game.storyTime && (
+                        <>
+                          <p>Yan görevler ve DLC hariç. Oynama tarzına göre değişir.</p>
+                          <a href={game.storyTime.source} target="_blank" rel="noopener noreferrer">
+                            Süre kaynağı ↗
+                          </a>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                )}
                 <dl>
                   <div>
                     <dt>Platform</dt>

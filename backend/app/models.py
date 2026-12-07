@@ -61,6 +61,10 @@ class Game(Base):
     __table_args__ = (
         CheckConstraint('rating >= 0 AND rating <= 5', name='ck_games_rating'),
         CheckConstraint('popularity >= 0', name='ck_games_popularity'),
+        CheckConstraint(
+            '(main_story_hours IS NULL AND story_time_source IS NULL) OR (main_story_hours IS NOT NULL AND main_story_hours BETWEEN 0.5 AND 10000 AND story_time_source IS NOT NULL)',
+            name='ck_games_story_time',
+        ),
         CheckConstraint("slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'", name='ck_games_slug'),
     )
 
@@ -78,7 +82,11 @@ class Game(Base):
     cover_image: Mapped[bytes | None] = mapped_column(LargeBinary, deferred=True)
     languages: Mapped[list[str]] = mapped_column(JSONB)
     mode: Mapped[str] = mapped_column(String(64))
-    supports_completion: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
+    supports_completion: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=false()
+    )
+    main_story_hours: Mapped[float | None] = mapped_column(Float)
+    story_time_source: Mapped[str | None] = mapped_column(String(1000))
     # Örnek incelemeler gerçek kullanıcı incelemelerinden ayrı tutulur.
     review_previews: Mapped[list[dict]] = mapped_column(JSONB)
     feature_text: Mapped[str | None] = mapped_column(Text)

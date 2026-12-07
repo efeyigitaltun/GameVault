@@ -58,6 +58,9 @@ def game_data(game: Game, db, *, detailed=False, metrics=None) -> dict:
         review_count=review_count,
         reviews=reviews,
         statistics=game_statistics(db, game),
+        story_time={'hours': game.main_story_hours, 'source': game.story_time_source}
+        if game.supports_completion and game.main_story_hours is not None and game.story_time_source
+        else None,
     )
     return result
 

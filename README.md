@@ -12,6 +12,7 @@ Aşama: Keşfet ve oyun detayı PostgreSQL'e bağlı. Kayıt, giriş ve kalıcı
 
 Arayüz: React + TypeScript + Vite, React Router ve CSS Modules. Sunucu: FastAPI, SQLAlchemy ve Alembic. Yerel veritabanı PostgreSQL 18.6 (Docker); canlı veritabanı Neon PostgreSQL'dir. Yerel veriler ile canlı veriler kendiliğinden eşitlenmez.
 
+- [Esc, bildirim tasarımı ve kaynaklı hikâye süreleri](docs/Esc_Bildirim_ve_Hikaye_Sureleri.md)
 - [Teknik plan](outputs/GameVault_Teknik_Plan.md)
 - [Son tasarım kontrolü](outputs/GameVault_Gelistirmeye_Gecis_Kontrolu.md)
 - [Figma tasarımı](https://www.figma.com/design/3NbQHueYtY5I2RdJyWUxVl)

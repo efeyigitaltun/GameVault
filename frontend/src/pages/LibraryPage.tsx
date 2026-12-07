@@ -6,6 +6,7 @@ import { Action, ActionLink } from '../components/Action';
 import { GameCard } from '../components/GameCard';
 import { GameStatusSelect } from '../components/GameStatusSelect';
 import { Modal } from '../components/Modal';
+import { Feedback } from '../components/Feedback';
 import { RequestState } from '../components/RequestState';
 import { useApi } from '../hooks/useApi';
 import { statusLabels } from '../types/catalog';
@@ -98,9 +99,9 @@ export function LibraryPage() {
       </div>
       <ActionLink to="/listeler?benim=1">OYUN LİSTELERİM ↗</ActionLink>
       {notice && (
-        <p className={personalStyles.feedback} role="status">
+        <Feedback title="Kütüphanen güncellendi" onDismiss={() => setNotice('')}>
           {notice}
-        </p>
+        </Feedback>
       )}
       {error && !removal && (
         <p className={personalStyles.feedback} role="alert">

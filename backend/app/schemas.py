@@ -63,7 +63,13 @@ class GameStatistics(ApiModel):
     public_list_count: int
 
 
+class StoryTime(ApiModel):
+    hours: float
+    source: str
+
+
 class GameDetail(GameSummary):
+    story_time: StoryTime | None = None
     statistics: GameStatistics
     description: str
     about: str

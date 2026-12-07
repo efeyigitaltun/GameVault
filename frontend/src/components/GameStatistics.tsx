@@ -42,12 +42,14 @@ export function GameStatistics({ game }: { game: Game }) {
             Paylaşılan kütüphaneler <strong>{stats.libraryCount}</strong>
           </h2>
           <dl>
-            {Object.entries(statusLabels).map(([key, label]) => (
-              <div key={key}>
-                <dt>{label}</dt>
-                <dd>{stats.libraryStatuses[key as keyof typeof statusLabels]}</dd>
-              </div>
-            ))}
+            {Object.entries(statusLabels)
+              .filter(([key]) => key !== 'completed' || game.supportsCompletion)
+              .map(([key, label]) => (
+                <div key={key}>
+                  <dt>{label}</dt>
+                  <dd>{stats.libraryStatuses[key as keyof typeof statusLabels]}</dd>
+                </div>
+              ))}
           </dl>
         </article>
         <div className={styles.totals}>

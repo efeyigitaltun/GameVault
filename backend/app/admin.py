@@ -4,7 +4,15 @@ from hashlib import sha256
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
-from pydantic import ConfigDict, Field, StrictBool, ValidationError, field_validator
+from pydantic import (
+    ConfigDict,
+    Field,
+    HttpUrl,
+    StrictBool,
+    ValidationError,
+    field_validator,
+    model_validator,
+)
 from sqlalchemy import func, select, text, update
 from sqlalchemy.exc import IntegrityError
 from starlette.concurrency import run_in_threadpool
@@ -68,8 +76,28 @@ class GameInput(ApiModel):
     cover: Cover
     popularity: int = Field(strict=True, ge=0, le=1000000)
     supports_completion: StrictBool = False
+    main_story_hours: float | None = Field(default=None, ge=0.5, le=10000, allow_inf_nan=False)
+    story_time_source: str | None = Field(default=None, max_length=1000)
     is_featured: StrictBool
     feature_text: str | None = Field(default=None, max_length=500)
+
+    @field_validator('story_time_source')
+    @classmethod
+    def source_url(cls, value):
+        if value is None:
+            return None
+        url = HttpUrl(value)
+        if url.username or url.password:
+            raise ValueError('Kaynak bağlantısında kullanıcı bilgisi bulunmamalı.')
+        return str(url)
+
+    @model_validator(mode='after')
+    def story_time_pair(self):
+        if (self.main_story_hours is None) != (self.story_time_source is None):
+            raise ValueError('Hikâye süresi ve kaynak bağlantısını birlikte doldur.')
+        if self.main_story_hours is not None and not self.supports_completion:
+            raise ValueError('Hikâye süresi için bitirilebilir kampanya seçilmeli.')
+        return self
 
     @field_validator('genres', 'platforms', 'tags', 'languages')
     @classmethod
@@ -136,6 +164,8 @@ def admin_data(game):
                 'popularity',
                 'is_featured',
                 'supports_completion',
+                'main_story_hours',
+                'story_time_source',
                 'feature_text',
                 'is_archived',
                 'is_demo',
@@ -187,6 +217,12 @@ def apply_game(db, game, data, photo=None):
     ):
         setattr(game, name, getattr(data, name))
     game.feature_text = data.feature_text or None
+    if not data.supports_completion:
+        game.main_story_hours = game.story_time_source = None
+    # Older clients omit these fields; unrelated edits must not erase researched times.
+    if 'main_story_hours' in data.model_fields_set or 'story_time_source' in data.model_fields_set:
+        game.main_story_hours = data.main_story_hours
+        game.story_time_source = data.story_time_source
     if data.cover == 'upload':
         if photo is not None:
             game.cover_image = photo

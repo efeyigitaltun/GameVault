@@ -124,7 +124,11 @@ for (const [name, width, height] of [['desktop', 1440, 1080], ['tablet', 768, 10
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('LAST SIGNAL');
     await page.goto('/karakterim');
     expect((await page.request.put('/api/me/reviews/last-signal', { headers, data: { rating: 1 } })).ok()).toBe(true);
-    await page.getByRole('button', { name: 'YENİDEN HESAPLA', exact: true }).click();
+    await Promise.all([
+      page.waitForResponse(response => new URL(response.url()).pathname === '/api/me/character' && response.ok()),
+      page.getByRole('button', { name: 'YENİDEN HESAPLA', exact: true }).click(),
+    ]);
+    await expect(page.getByRole('button', { name: 'YENİDEN HESAPLA', exact: true })).toBeVisible();
     await expect(exploration.getByText('İLK İPUCU · 1 OYUN', { exact: true })).toBeVisible();
     await expect(exploration.getByRole('link', { name: /Last Signal/ })).toHaveCount(0);
     await page.route('**/api/me/character', (route) => route.fulfill({ status: 503, contentType: 'application/json', body: '{}' }));

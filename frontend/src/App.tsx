@@ -4,6 +4,8 @@ import { useAuth } from './auth/AuthContext';
 import { AuthPage } from './pages/AuthPage';
 import { ProtectedPage } from './pages/AccountPage';
 import { Modal } from './components/Modal';
+import { Feedback } from './components/Feedback';
+import { useEscapeToHome } from './hooks/useEscapeToHome';
 import { DiscoverPage } from './pages/DiscoverPage';
 import { GameDetailPage } from './pages/GameDetailPage';
 import { ActionLink } from './components/Action';
@@ -24,6 +26,7 @@ const sections = [
 ];
 
 export default function App() {
+  useEscapeToHome();
   const auth = useAuth();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -174,25 +177,17 @@ export default function App() {
         </Link>
         {sections.map((item) => navItem(item, true))}
       </nav>
-      <div className={styles.noticeRegion} role="status" aria-live="polite" aria-atomic="true">
-        {notice && (
-          <div className={styles.notice}>
-            <div>
-              <strong>ÖNCE GİRİŞ YAPMALISIN</strong>
-              <p>{notice}</p>
-              <Link
-                className={styles.noticeLogin}
-                to={`/giris?sonraki=${encodeURIComponent(loginTarget)}`}
-              >
-                GİRİŞ YAP →
-              </Link>
-            </div>
-            <button onClick={() => setNotice('')} aria-label="Uyarıyı kapat">
-              ×
-            </button>
-          </div>
-        )}
-      </div>
+      {notice && (
+        <Feedback
+          title="ÖNCE GİRİŞ YAPMALISIN"
+          tone="info"
+          onDismiss={() => setNotice('')}
+          dismissLabel="Uyarıyı kapat"
+        >
+          <p>{notice}</p>
+          <Link to={`/giris?sonraki=${encodeURIComponent(loginTarget)}`}>GİRİŞ YAP →</Link>
+        </Feedback>
+      )}
       {menuOpen && (
         <Modal title="MENÜ" onClose={() => setMenuOpen(false)}>
           <div className={styles.mobileMenu}>

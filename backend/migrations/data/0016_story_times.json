@@ -1,0 +1,252 @@
+[
+  {
+    "slug": "baldurs-gate-3",
+    "source": "https://www.gog.com/en/game/baldurs_gate_iii",
+    "hours": 73.0,
+    "sourceTitle": "Baldur's Gate 3",
+    "checkedOn": "2026-12-07",
+    "title": "Baldur's Gate 3"
+  },
+  {
+    "slug": "celeste",
+    "title": "Celeste",
+    "hours": 8.5,
+    "source": "https://thebacklogbrief.com/games-for-short-play-sessions/",
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "slug": "cyberpunk-2077",
+    "source": "https://www.gog.com/en/game/cyberpunk_2077",
+    "hours": 26.0,
+    "sourceTitle": "Cyberpunk 2077",
+    "checkedOn": "2026-12-07",
+    "title": "Cyberpunk 2077"
+  },
+  {
+    "slug": "danganronpa-trigger-happy-havoc",
+    "title": "Danganronpa: Trigger Happy Havoc",
+    "hours": 25.5,
+    "source": "https://www.dekudeals.com/items/danganronpa-trigger-happy-havoc",
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "slug": "dark-souls-3",
+    "title": "DARK SOULS III",
+    "hours": 31,
+    "source": "https://www.dekudeals.com/items/dark-souls-iii",
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "slug": "dave-the-diver",
+    "title": "DAVE THE DIVER",
+    "hours": 25,
+    "source": "https://www.dekudeals.com/items/dave-the-diver",
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "slug": "dead-cells",
+    "source": "https://www.gog.com/en/game/dead_cells",
+    "hours": 14.0,
+    "sourceTitle": "Dead Cells",
+    "checkedOn": "2026-12-07",
+    "title": "Dead Cells"
+  },
+  {
+    "slug": "death-stranding-directors-cut",
+    "title": "DEATH STRANDING DIRECTOR'S CUT",
+    "hours": 38,
+    "source": "https://thebacklogbrief.com/death-stranding-order-evenings/",
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "slug": "detroit-become-human",
+    "title": "Detroit: Become Human",
+    "hours": 12,
+    "source": "https://www.dekudeals.com/items/detroit-become-human",
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "slug": "disco-elysium-the-final-cut",
+    "source": "https://www.gog.com/en/game/disco_elysium",
+    "hours": 23.5,
+    "sourceTitle": "Disco Elysium - The Final Cut",
+    "checkedOn": "2026-12-07",
+    "title": "Disco Elysium - The Final Cut"
+  },
+  {
+    "slug": "doom-eternal",
+    "title": "DOOM Eternal",
+    "hours": 14.5,
+    "source": "https://www.dekudeals.com/items/doom-eternal",
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "slug": "dredge",
+    "source": "https://www.gog.com/en/game/dredge",
+    "hours": 9.5,
+    "sourceTitle": "DREDGE",
+    "checkedOn": "2026-12-07",
+    "title": "DREDGE"
+  },
+  {
+    "slug": "dying-light",
+    "title": "Dying Light",
+    "hours": 22.5,
+    "source": "https://www.dekudeals.com/items/dying-light-platinum-edition",
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "slug": "elden-ring",
+    "title": "ELDEN RING",
+    "hours": 60,
+    "source": "https://thebacklogbrief.com/games-sorted-by-hours-to-finish/",
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "slug": "ghost-of-tsushima-directors-cut",
+    "title": "Ghost of Tsushima DIRECTOR'S CUT",
+    "hours": 20,
+    "source": "https://www.pushsquare.com/guides/ghost-of-tsushima-how-long-does-it-take-to-beat",
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "slug": "hades",
+    "title": "Hades",
+    "hours": 23,
+    "source": "https://thebacklogbrief.com/games-for-short-play-sessions/",
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "slug": "hogwarts-legacy",
+    "title": "Hogwarts Legacy",
+    "hours": 26.5,
+    "source": "https://www.dekudeals.com/items/hogwarts-legacy",
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "slug": "hollow-knight",
+    "source": "https://www.gog.com/en/game/hollow_knight",
+    "hours": 27.0,
+    "sourceTitle": "Hollow Knight",
+    "checkedOn": "2026-12-07",
+    "title": "Hollow Knight"
+  },
+  {
+    "slug": "horizon-forbidden-west",
+    "title": "Horizon Forbidden West Complete Edition",
+    "hours": 29,
+    "source": "https://isthereanydeal.com/game/horizon-forbidden-west-complete-edition/stats/",
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "slug": "it-takes-two",
+    "title": "It Takes Two",
+    "hours": 13,
+    "source": "https://www.dekudeals.com/items/it-takes-two",
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "slug": "no-mans-sky",
+    "source": "https://www.gog.com/en/game/no_mans_sky",
+    "hours": 32.5,
+    "sourceTitle": "No Man's Sky",
+    "checkedOn": "2026-12-07",
+    "title": "No Man's Sky"
+  },
+  {
+    "slug": "ori-and-the-will-of-the-wisps",
+    "title": "Ori and the Will of the Wisps",
+    "hours": 12,
+    "source": "https://www.dekudeals.com/items/ori-and-the-will-of-the-wisps",
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "slug": "outer-wilds",
+    "title": "Outer Wilds",
+    "hours": 17,
+    "source": "https://www.dekudeals.com/items/outer-wilds",
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "slug": "portal-2",
+    "title": "Portal 2",
+    "hours": 8.5,
+    "source": "https://thebacklogbrief.com/games-sorted-by-hours-to-finish/",
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "slug": "red-dead-redemption-2",
+    "title": "Red Dead Redemption 2",
+    "hours": 51,
+    "source": "https://thebacklogbrief.com/games-sorted-by-hours-to-finish/",
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "slug": "resident-evil-4",
+    "title": "Resident Evil 4",
+    "hours": 16,
+    "source": "https://www.charlieintel.com/resident-evil/how-many-chapters-in-resident-evil-4-time-to-beat-full-chapter-list-234540/",
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "slug": "sekiro-shadows-die-twice",
+    "title": "Sekiro: Shadows Die Twice - GOTY Edition",
+    "hours": 30,
+    "source": "https://www.dekudeals.com/items/sekiro-shadows-die-twice",
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "slug": "slay-the-spire",
+    "source": "https://www.gog.com/en/game/slay_the_spire",
+    "hours": 12.0,
+    "sourceTitle": "Slay the Spire",
+    "checkedOn": "2026-12-07",
+    "title": "Slay the Spire"
+  },
+  {
+    "slug": "stray",
+    "title": "Stray",
+    "hours": 5,
+    "source": "https://www.dekudeals.com/items/stray",
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "slug": "subnautica",
+    "title": "Subnautica",
+    "hours": 29.5,
+    "source": "https://www.dekudeals.com/items/subnautica",
+    "checkedOn": "2026-12-07"
+  },
+  {
+    "slug": "terraria",
+    "source": "https://www.gog.com/en/game/terraria",
+    "hours": 51.5,
+    "sourceTitle": "Terraria",
+    "checkedOn": "2026-12-07",
+    "title": "Terraria"
+  },
+  {
+    "slug": "the-binding-of-isaac-rebirth",
+    "source": "https://www.gog.com/en/game/the_binding_of_isaac_rebirth",
+    "hours": 5.5,
+    "sourceTitle": "The Binding of Isaac: Rebirth",
+    "checkedOn": "2026-12-07",
+    "title": "The Binding of Isaac: Rebirth"
+  },
+  {
+    "slug": "the-witcher-3-wild-hunt",
+    "source": "https://www.gog.com/en/game/the_witcher_3_wild_hunt",
+    "hours": 56.5,
+    "sourceTitle": "The Witcher 3: Wild Hunt — Remastered",
+    "checkedOn": "2026-12-07",
+    "title": "The Witcher 3: Wild Hunt"
+  },
+  {
+    "slug": "undertale",
+    "source": "https://www.gog.com/en/game/undertale",
+    "hours": 7.0,
+    "sourceTitle": "Undertale",
+    "checkedOn": "2026-12-07",
+    "title": "Undertale"
+  }
+]

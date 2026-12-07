@@ -39,6 +39,8 @@ export interface AdminGameInput {
   popularity: number;
   isFeatured: boolean;
   supportsCompletion: boolean;
+  mainStoryHours: number | null;
+  storyTimeSource: string | null;
   featureText: string | null;
 }
 export interface AdminGame extends AdminGameInput {

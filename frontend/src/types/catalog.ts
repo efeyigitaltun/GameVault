@@ -24,6 +24,7 @@ export interface GameSummary {
 }
 
 export interface Game extends GameSummary {
+  storyTime?: { hours: number; source: string } | null;
   statistics: {
     ratingDistribution: { rating: number; count: number }[];
     libraryCount: number;

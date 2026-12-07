@@ -29,6 +29,8 @@ test('admin can create, edit, feature, archive and restore games on desktop and 
       await dialog.getByRole('combobox', { name: 'Tema', exact: true }).selectOption('Keşif');
       await dialog.getByRole('combobox', { name: 'Oynanış modu', exact: true }).selectOption('Kooperatif');
       await dialog.getByLabel('Bitirilebilir hikâye veya kampanya var', { exact: true }).check();
+      await dialog.getByLabel('Ana hikâye süresi · Saat', { exact: true }).fill('12.5');
+      await dialog.getByLabel('Hikâye süresinin kaynak bağlantısı', { exact: true }).fill('https://example.com/story-time');
       await dialog.getByLabel('Kısa açıklama', { exact: true }).fill('Yeni bir yolculuğa çık.');
       await dialog.getByLabel('Oyun hakkında', { exact: true }).fill('Bu, tarayıcı testi için oluşturulmuş bir oyundur.');
       await dialog.getByLabel('Ana tür', { exact: true }).fill('Macera');
@@ -65,6 +67,7 @@ test('admin can create, edit, feature, archive and restore games on desktop and 
       expect((await detail.json()).ratingCount).toBe(0);
       expect((await detail.json()).theme).toBe('Keşif');
       expect((await detail.json()).mode).toBe('Kooperatif');
+      expect((await detail.json()).storyTime).toEqual({ hours: 12.5, source: 'https://example.com/story-time' });
       expect((await (await guest.request.get('/api/games/featured')).json()).slug).toBe(slug);
       const coverUrl = (await detail.json()).artwork.card;
       if (uploaded) {

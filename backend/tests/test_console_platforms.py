@@ -21,18 +21,34 @@ def test_console_backfill_preserves_editions_admin_values_and_filters(catalog):
     with Session(engine) as db:
         cyberpunk = db.scalar(
             select(Game)
-            .options(defer(Game.supports_completion))
+            .options(
+                defer(Game.supports_completion),
+                defer(Game.main_story_hours),
+                defer(Game.story_time_source),
+            )
             .where(Game.slug == 'echoes-of-eden')
         )
         cyberpunk.slug, cyberpunk.title = 'cyberpunk-2077', entries['cyberpunk-2077']['title']
         cyberpunk.platforms.append(Platform(name='Özel yönetici platformu'))
         spider = db.scalar(
-            select(Game).options(defer(Game.supports_completion)).where(Game.slug == 'neon-rush')
+            select(Game)
+            .options(
+                defer(Game.supports_completion),
+                defer(Game.main_story_hours),
+                defer(Game.story_time_source),
+            )
+            .where(Game.slug == 'neon-rush')
         )
         spider.slug = 'marvels-spider-man-remastered'
         spider.title = entries[spider.slug]['title']
         changed_edition = db.scalar(
-            select(Game).options(defer(Game.supports_completion)).where(Game.slug == 'ashen-crown')
+            select(Game)
+            .options(
+                defer(Game.supports_completion),
+                defer(Game.main_story_hours),
+                defer(Game.story_time_source),
+            )
+            .where(Game.slug == 'ashen-crown')
         )
         changed_edition.slug, changed_edition.title = 'forza-horizon-5', 'Yöneticinin başka sürümü'
         db.commit()
