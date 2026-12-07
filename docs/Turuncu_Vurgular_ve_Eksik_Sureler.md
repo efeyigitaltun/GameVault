@@ -42,7 +42,7 @@ Test kayıtları Git dışında `work/orange-refresh/` altındadır.
 
 ## Canlı yayın · 7 Aralık 2026
 
-Sonraki yerel revizyon: Kullanıcı başlık turuncusunu soluk bulduğu için `--color-heading`, `#ffc18a` yerine daha canlı `#ff7a35` olarak değiştirildi. Bu renk düzeltmesi henüz canlıya alınmadı.
+Yayımlanan renk revizyonu: Kullanıcı başlık turuncusunu soluk bulduğu için `--color-heading`, `#ffc18a` yerine daha canlı `#ff7a35` olarak değiştirildi. Renk düzeltmesi `75871ea` ile canlıya alındı. Render `dep-dcbeflifngtc73brsphg`, 7 Aralık 2026 saat 20:07:34 Türkiye saati başlangıcıyla 40,2 saniyede başarılı / Live oldu. Canlı başlık rengi `rgb(255, 122, 53)` olarak doğrulandı. Sağlık ve PostgreSQL kontrolü başarılı. Veritabanı değişikliği yok; Auto-Deploy kapalı, yerel servisler açık kaldı.
 
 - Kaynak `5769452`, Render dağıtımı `dep-dcbe5bt6e07s73dvnvi0`. Türkiye saatiyle 19:45:36 başlangıcıyla 1 dakika 2 saniyede başarılı / Live oldu. Auto-Deploy kapalı kaldı.
 - Sağlık/PostgreSQL başarılı; katalogda 62 oyun var. Yukarıdaki 10 oyunun saat ve kaynak adresi canlı API ile birebir karşılaştırıldı. `0018_missing_story_times` geçişinin sonuçları doğrulandı.

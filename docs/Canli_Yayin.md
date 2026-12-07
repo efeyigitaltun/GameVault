@@ -2,7 +2,12 @@
 
 **Güncel adres:** https://gamevault-e.me
 
-## 7 Aralık 2026 güncel durum · Turuncu vurgular ve eksik süreler
+## 7 Aralık 2026 güncel durum · Canlı turuncu
+
+- Başlık rengi kullanıcı isteğiyle `#ff7a35` oldu. Canlı kaynak **`75871ea`**, Render **`dep-dcbeflifngtc73brsphg`**; Türkiye saatiyle **20:07:34** başlangıcıyla **40,2 saniyede Live**.
+- Canlı Keşfet başlığında `rgb(255, 122, 53)` görüldü; CSS ve sağlık/PostgreSQL kontrolü başarılı. Yalnızca renk değişikliği, yeni veritabanı geçişi yok. Auto-Deploy kapalı, Docker ve yerel servisler açık kaldı.
+
+## 7 Aralık 2026 önceki yayın · Turuncu vurgular ve eksik süreler
 
 - Canlı uygulama **`5769452`**. Render **`dep-dcbe5bt6e07s73dvnvi0`**, **19:45:36 Türkiye saati** başlangıcıyla **1 dakika 2 saniyede başarılı / Live** oldu. GitHub main ve asıl proje klasörü eşitlendi; Auto-Deploy kapalı kaldı.
 - Turuncu sayfa/bölüm başlıkları, yumuşatılan geniş görsel geçişi ve sadeleştirilen metinler yayımlandı. `0018_missing_story_times` ile eksik 10 oyun süresi tamamlandı; mevcut yönetici değerleri korunur.
