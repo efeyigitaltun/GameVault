@@ -62,6 +62,13 @@ class Game(Base):
         CheckConstraint('rating >= 0 AND rating <= 5', name='ck_games_rating'),
         CheckConstraint('popularity >= 0', name='ck_games_popularity'),
         CheckConstraint(
+            "backdrop_mode IN ('auto', 'upload', 'none')", name='ck_games_backdrop_mode'
+        ),
+        CheckConstraint(
+            "(backdrop_mode <> 'upload' AND backdrop_version IS NULL AND backdrop_image IS NULL) OR (backdrop_mode IN ('upload', 'none') AND backdrop_version IS NOT NULL AND backdrop_image IS NOT NULL)",
+            name='ck_games_backdrop_data',
+        ),
+        CheckConstraint(
             '(main_story_hours IS NULL AND story_time_source IS NULL) OR (main_story_hours IS NOT NULL AND main_story_hours BETWEEN 0.5 AND 10000 AND story_time_source IS NOT NULL)',
             name='ck_games_story_time',
         ),
@@ -87,6 +94,9 @@ class Game(Base):
     )
     main_story_hours: Mapped[float | None] = mapped_column(Float)
     story_time_source: Mapped[str | None] = mapped_column(String(1000))
+    backdrop_mode: Mapped[str] = mapped_column(String(12), default='auto', server_default='auto')
+    backdrop_version: Mapped[str | None] = mapped_column(String(64))
+    backdrop_image: Mapped[bytes | None] = mapped_column(LargeBinary, deferred=True)
     # Örnek incelemeler gerçek kullanıcı incelemelerinden ayrı tutulur.
     review_previews: Mapped[list[dict]] = mapped_column(JSONB)
     feature_text: Mapped[str | None] = mapped_column(Text)

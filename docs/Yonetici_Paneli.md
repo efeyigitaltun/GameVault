@@ -52,3 +52,8 @@ Bağlantı adı kayıttan sonra değişmez. Puan, örnek oyun durumu ve inceleme
 Sunucu testleri konuk/üye engelini, rol taklidini, CSRF kontrolünü, kayıt doğrulamayı, keşif seçiminin devrini, arşiv geçmişini ve yetki iptalini izole PostgreSQL şemalarında denetler. Tarayıcı testleri yönetici işlemlerini 1440, 768, 390 ve 320 px genişliklerde gerçek API ile çalıştırır; kayıt hatasında taslağın korunmasını ve klavye odağının geri dönmesini kontrol eder.
 
 Tarayıcı testindeki bilinen yönetici hesabı sadece `app.e2e_server` tarafından rastgele ve doğrulanmış test şemasında oluşturulur. Normal API başlangıcında veya gerçek veritabanında bu hesap oluşturulmaz.
+
+
+## Arka plan, hikâye süresi ve platform kontrolleri
+
+7 Aralık 2026 geliştirme sürümünde arka plan ayrı yüklenebilir/gizlenebilir, hikâye saati düzenlenebilir ve platformlar seçim kutularıyla yönetilebilir. [Ayrıntılı özellik ve kontrol kaydı](Sade_Karakter_Mobil_Menu_ve_Arka_Plan.md). Henüz canlıya alınmadı.

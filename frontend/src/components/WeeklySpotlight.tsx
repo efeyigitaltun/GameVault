@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import type { Game, GameSummary } from '../types/catalog';
 import { GameCover } from './GameCover';
-import { backdropCover } from '../lib/portraitCovers';
+import { gameBackdrop } from '../lib/gameArtwork';
 import styles from './WeeklySpotlight.module.css';
 
 export function WeeklySpotlight({
@@ -14,7 +14,7 @@ export function WeeklySpotlight({
   search: string;
 }) {
   const companions = games.filter((item) => item.slug !== game.slug).slice(0, 5);
-  const backdrop = backdropCover(game.slug, game.artwork.card) ?? game.artwork.feature;
+  const backdrop = gameBackdrop(game, game.artwork.feature);
   return (
     <section className={styles.section} aria-labelledby="weekly-title">
       <header className={styles.heading}>
@@ -33,7 +33,7 @@ export function WeeklySpotlight({
           state={{ catalogSearch: search }}
           aria-label={`${game.title} · OYUNU İNCELE`}
         >
-          <img className={styles.backdrop} src={backdrop} alt="" />
+          {backdrop && <img className={styles.backdrop} src={backdrop} alt="" />}
           <div className={styles.heroContent}>
             <div className={styles.poster}>
               <GameCover game={game} eager />
@@ -46,6 +46,7 @@ export function WeeklySpotlight({
                   <span key={platform}>{platform}</span>
                 ))}
               </div>
+              {game.featureText && <p className={styles.featureText}>{game.featureText}</p>}
               <span className={styles.cta}>
                 OYUNU İNCELE <span aria-hidden="true">↗</span>
               </span>

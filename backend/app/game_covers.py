@@ -15,7 +15,7 @@ MAX_UPLOAD_BYTES = 5 * 1024 * 1024
 router = APIRouter(tags=['Game covers'])
 
 
-def normalize_cover(raw: bytes) -> bytes:
+def normalize_cover(raw: bytes, *, backdrop=False) -> bytes:
     if not raw:
         raise HTTPException(422, 'Görsel dosyası boş. Başka bir dosya seç.')
     if len(raw) > MAX_UPLOAD_BYTES:
@@ -33,7 +33,9 @@ def normalize_cover(raw: bytes) -> bytes:
             oriented = ImageOps.exif_transpose(source)
             if oriented.width < 320 or oriented.height < 180:
                 raise HTTPException(422, 'Kapak görseli en az 320 × 180 piksel olmalı.')
-            oriented.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
+            if backdrop and (oriented.width < 640 or oriented.height < 360):
+                raise HTTPException(422, 'Arka plan görseli en az 640 × 360 piksel olmalı.')
+            oriented.thumbnail((2560, 1440) if backdrop else (1600, 1600), Image.Resampling.LANCZOS)
             clean = Image.new('RGBA', oriented.size)
             clean.paste(oriented.convert('RGBA'))
             output = BytesIO()
@@ -52,13 +54,22 @@ def cover_url(game: Game, *, admin=False) -> str:
     return game.artwork['card']
 
 
+def backdrop_url(game: Game, *, admin=False) -> str | None:
+    if not game.backdrop_version or (not admin and game.backdrop_mode != 'upload'):
+        return None
+    prefix = '/api/admin/games' if admin else '/api/games'
+    return f'{prefix}/{game.slug}/backdrop/{game.backdrop_version}.webp'
+
+
 def artwork_for(game: Game) -> dict:
-    if not game.cover_version:
-        return game.artwork
-    url = cover_url(game)
-    return dict.fromkeys(
-        ('card', 'card_mobile', 'detail', 'detail_mobile', 'feature', 'feature_mobile'), url
-    )
+    art = dict(game.artwork)
+    if game.cover_version:
+        art = dict.fromkeys(
+            ('card', 'card_mobile', 'detail', 'detail_mobile', 'feature', 'feature_mobile'),
+            cover_url(game),
+        )
+    art.update(backdrop=backdrop_url(game), backdrop_mode=game.backdrop_mode)
+    return art
 
 
 def cover_response(game: Game, version: str) -> Response:
@@ -75,16 +86,28 @@ def cover_response(game: Game, version: str) -> Response:
     )
 
 
-@router.get('/api/games/{slug}/cover/{version}.webp')
-def public_cover(
-    slug: str,
-    version: str,
-    db: Database,
-    owner: Annotated[AuthSession | None, Depends(current_session)],
-):
+def backdrop_response(game: Game, version: str, *, admin=False) -> Response:
+    if (
+        (not admin and game.backdrop_mode != 'upload')
+        or version != game.backdrop_version
+        or not game.backdrop_image
+    ):
+        raise HTTPException(404, 'Arka plan görseli bulunamadı.')
+    return Response(
+        game.backdrop_image,
+        media_type='image/webp',
+        headers={
+            'Cache-Control': 'no-store',
+            'X-Content-Type-Options': 'nosniff',
+            'Content-Security-Policy': "default-src 'none'; sandbox",
+        },
+    )
+
+
+def visible_game(slug, db, owner):
     game = db.scalar(select(Game).where(Game.slug == slug))
     if game is None:
-        raise HTTPException(404, 'Kapak görseli bulunamadı.')
+        raise HTTPException(404, 'Görsel bulunamadı.')
     if game.is_archived:
         owned = owner and (
             db.scalar(
@@ -97,5 +120,25 @@ def public_cover(
             )
         )
         if not owned:
-            raise HTTPException(404, 'Kapak görseli bulunamadı.')
-    return cover_response(game, version)
+            raise HTTPException(404, 'Görsel bulunamadı.')
+    return game
+
+
+@router.get('/api/games/{slug}/cover/{version}.webp')
+def public_cover(
+    slug: str,
+    version: str,
+    db: Database,
+    owner: Annotated[AuthSession | None, Depends(current_session)],
+):
+    return cover_response(visible_game(slug, db, owner), version)
+
+
+@router.get('/api/games/{slug}/backdrop/{version}.webp')
+def public_backdrop(
+    slug: str,
+    version: str,
+    db: Database,
+    owner: Annotated[AuthSession | None, Depends(current_session)],
+):
+    return backdrop_response(visible_game(slug, db, owner), version)

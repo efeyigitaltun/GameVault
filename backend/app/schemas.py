@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 from pydantic.alias_generators import to_camel
@@ -9,6 +10,8 @@ class ApiModel(BaseModel):
 
 
 class Artwork(ApiModel):
+    backdrop: str | None = None
+    backdrop_mode: Literal['auto', 'upload', 'none'] = 'auto'
     card: str
     card_mobile: str
     detail: str

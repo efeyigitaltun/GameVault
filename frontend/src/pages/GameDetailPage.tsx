@@ -7,7 +7,7 @@ import { ReviewThread } from '../components/ReviewThread';
 import { RatingStars } from '../components/RatingStars';
 import { GameCover } from '../components/GameCover';
 import { GameStatistics } from '../components/GameStatistics';
-import { backdropCover } from '../lib/portraitCovers';
+import { gameBackdrop } from '../lib/gameArtwork';
 import { useApi } from '../hooks/useApi';
 import { ApiError, mutateJson } from '../api/client';
 import { GameStatusSelect } from '../components/GameStatusSelect';
@@ -111,11 +111,12 @@ function Detail({ slug, requireLogin }: { slug: string; requireLogin: (section: 
     );
   const disabled = Boolean(auth.user) && (busy || personal.loading || !own || game.isArchived);
   const saved = own?.status === status;
+  const backdrop = gameBackdrop(game);
 
   return (
     <div className={styles.page}>
       <div className={styles.banner} aria-hidden="true">
-        <img src={backdropCover(game.slug, game.artwork.card) ?? game.artwork.detail} alt="" />
+        {backdrop && <img src={backdrop} alt="" />}
       </div>
       <div className={styles.content}>
         <Link className={styles.back} to={`/kesfet${catalogSearch}`}>
@@ -295,12 +296,7 @@ function Detail({ slug, requireLogin }: { slug: string; requireLogin: (section: 
                           : 'Süre bilgisi henüz yok'}
                       </strong>
                       {game.storyTime && (
-                        <>
-                          <p>Yan görevler ve DLC hariç. Oynama tarzına göre değişir.</p>
-                          <a href={game.storyTime.source} target="_blank" rel="noopener noreferrer">
-                            Süre kaynağı ↗
-                          </a>
-                        </>
+                        <p>Yan görevler ve DLC hariç. Oynama tarzına göre değişir.</p>
                       )}
                     </div>
                   </div>
@@ -323,9 +319,6 @@ function Detail({ slug, requireLogin }: { slug: string; requireLogin: (section: 
                     <dd>{game.languages.join(' · ')}</dd>
                   </div>
                 </dl>
-                <button className={styles.readReviews} onClick={() => selectTab('reviews')}>
-                  Oyuncu incelemelerine bak →
-                </button>
               </aside>
             </div>
           </section>

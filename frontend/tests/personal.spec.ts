@@ -102,7 +102,7 @@ for (const [name, width, height] of [['desktop', 1440, 1080], ['tablet', 768, 10
     await dialog.getByRole('button', { name: 'EVET, ÇIKAR', exact: true }).click();
     await expect(page.getByText('Henüz kayıtlı oyunun yok.', { exact: true })).toBeVisible();
     await page.goto('/karakterim');
-    await expect(page.getByText(/İlerlemen: 1 \/ 3/)).toBeVisible();
+    await expect(page.getByText('1 / 3 oyun puanlandı', { exact: true })).toBeVisible();
     await expect(page.getByRole('progressbar', { name: 'Puanlanan oyun ilerlemesi' })).toHaveAttribute('value', '1');
     await page.screenshot({ path: `test-results/visual/${name}-character-start.png`, fullPage: true });
     const { csrfToken } = await (await page.request.get('/api/auth/me')).json();
@@ -111,37 +111,22 @@ for (const [name, width, height] of [['desktop', 1440, 1080], ['tablet', 768, 10
       expect((await page.request.put(`/api/me/reviews/${slug}`, { headers, data: { rating } })).ok()).toBe(true);
     }
     await page.reload();
-    const exploration = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Keşif', exact: true }) });
-    await expect(exploration.getByText('ORTAK TERCİH', { exact: true })).toBeVisible();
-    await expect(exploration.getByRole('link', { name: /Echoes of Eden/ })).toBeVisible();
-    await expect(exploration.getByRole('link', { name: /Last Signal/ })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Rekabet', exact: true })).toHaveCount(0);
+    await expect(page.getByText('3 oyun puanı', { exact: true })).toBeVisible();
+    await expect(page.getByText('Temel özet nasıl hesaplanıyor?', { exact: true })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'YORUMUMU OLUŞTUR', exact: true })).toBeDisabled();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: `test-results/visual/${name}-character-ready.png`, fullPage: true });
-    await page.getByText('Temel özet nasıl hesaplanıyor?', { exact: true }).click();
-    await expect(page.getByText(/Sıralamada 5 yıldız 2/)).toBeVisible();
-    await exploration.getByRole('link', { name: /Last Signal/ }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('LAST SIGNAL');
-    await page.goto('/karakterim');
-    expect((await page.request.put('/api/me/reviews/last-signal', { headers, data: { rating: 1 } })).ok()).toBe(true);
-    await Promise.all([
-      page.waitForResponse(response => new URL(response.url()).pathname === '/api/me/character' && response.ok()),
-      page.getByRole('button', { name: 'YENİDEN HESAPLA', exact: true }).click(),
-    ]);
-    await expect(page.getByRole('button', { name: 'YENİDEN HESAPLA', exact: true })).toBeVisible();
-    await expect(exploration.getByText('İLK İPUCU · 1 OYUN', { exact: true })).toBeVisible();
-    await expect(exploration.getByRole('link', { name: /Last Signal/ })).toHaveCount(0);
-    await page.route('**/api/me/character', (route) => route.fulfill({ status: 503, contentType: 'application/json', body: '{}' }));
-    await page.getByRole('button', { name: 'YENİDEN HESAPLA', exact: true }).click();
-    await expect(page.getByRole('alert')).toContainText('ŞU AN ULAŞILAMIYOR.');
-    await page.unroute('**/api/me/character');
+    await page.route('**/api/me/character/ai', route => route.fulfill({ status: 503, json: {} }));
+    await page.reload();
+    await expect(page.getByRole('alert')).toHaveText('Yorum bilgilerine ulaşılamadı.');
+    await page.unroute('**/api/me/character/ai');
     await page.getByRole('button', { name: 'YENİDEN DENE', exact: true }).click();
-    await expect(exploration).toBeVisible();
+    await expect(page.getByText('3 oyun puanı', { exact: true })).toBeVisible();
     for (const slug of ['neon-rush', 'last-signal']) {
       expect((await page.request.delete(`/api/me/reviews/${slug}`, { headers })).status()).toBe(204);
     }
-    await page.getByRole('button', { name: 'YENİDEN HESAPLA', exact: true }).click();
-    await expect(page.getByText(/İlerlemen: 1 \/ 3/)).toBeVisible();
+    await page.reload();
+    await expect(page.getByText('1 / 3 oyun puanlandı', { exact: true })).toBeVisible();
     await page.goto('/profil');
     await expect(page.getByText('Puan verdiğin oyun', { exact: true }).locator('..').locator('dd')).toHaveText('1');
     await expect(page.getByText('Kütüphanendeki oyun', { exact: true }).locator('..').locator('dd')).toHaveText('0');

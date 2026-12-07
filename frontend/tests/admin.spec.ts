@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
 
 const coverFile = fileURLToPath(new URL('./fixtures/avatar-crop.png', import.meta.url));
+const backdropFile = fileURLToPath(new URL('../public/assets/backdrops/cyberpunk-2077.webp', import.meta.url));
 
 test('admin can create, edit, feature, archive and restore games on desktop and mobile', async ({ page, browser }, testInfo) => {
   test.setTimeout(150000);
@@ -34,6 +35,10 @@ test('admin can create, edit, feature, archive and restore games on desktop and 
       await dialog.getByLabel('Kısa açıklama', { exact: true }).fill('Yeni bir yolculuğa çık.');
       await dialog.getByLabel('Oyun hakkında', { exact: true }).fill('Bu, tarayıcı testi için oluşturulmuş bir oyundur.');
       await dialog.getByLabel('Ana tür', { exact: true }).fill('Macera');
+      await dialog.getByRole('checkbox', { name: 'PlayStation 5', exact: true }).check();
+      await dialog.getByRole('checkbox', { name: 'Nintendo Switch 2', exact: true }).check();
+      await dialog.getByLabel('Diğer platform', { exact: true }).fill('Özel konsol');
+      await dialog.getByRole('button', { name: 'PLATFORM EKLE', exact: true }).click();
       await dialog.getByLabel('Etiketler · İsteğe bağlı', { exact: true }).fill('Keşif, Yolculuk');
       await dialog.getByLabel('Haftanın keşfi olarak göster', { exact: true }).check();
       const uploaded = width === 1440 || width === 390;
@@ -47,10 +52,12 @@ test('admin can create, edit, feature, archive and restore games on desktop and 
         await dialog.getByRole('button', { name: 'GÖRSEL SEÇİMİNDEN VAZGEÇ', exact: true }).click();
         await expect(dialog.getByRole('combobox', { name: 'Görsel şablonu', exact: true })).toHaveValue('vault');
         await picker.setInputFiles(coverFile);
+        await dialog.getByLabel('Arka plan görseli yükle', { exact: true }).setInputFiles(backdropFile);
+        await expect(dialog.getByRole('img', { name: 'Arka plan önizlemesi' })).toHaveAttribute('src', /^blob:/);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
         await page.screenshot({ path: testInfo.outputPath(`cover-preview-${width}.png`), fullPage: true });
       }
-      const savePath = uploaded ? '**/api/admin/games-with-cover' : '**/api/admin/games';
+      const savePath = uploaded ? '**/api/admin/games-with-artwork' : '**/api/admin/games';
       await page.route(savePath, (route) => route.request().method() === 'POST' ? route.abort() : route.continue());
       await dialog.getByRole('button', { name: 'OYUNU KAYDET', exact: true }).click();
       await expect(dialog.getByRole('alert')).toBeVisible();
@@ -67,6 +74,8 @@ test('admin can create, edit, feature, archive and restore games on desktop and 
       expect((await detail.json()).ratingCount).toBe(0);
       expect((await detail.json()).theme).toBe('Keşif');
       expect((await detail.json()).mode).toBe('Kooperatif');
+      expect((await detail.json()).platforms).toEqual(['PC', 'PlayStation 5', 'Nintendo Switch 2', 'Özel konsol']);
+      expect((await detail.json()).artwork.backdropMode).toBe(uploaded ? 'upload' : 'auto');
       expect((await detail.json()).storyTime).toEqual({ hours: 12.5, source: 'https://example.com/story-time' });
       expect((await (await guest.request.get('/api/games/featured')).json()).slug).toBe(slug);
       const coverUrl = (await detail.json()).artwork.card;
@@ -86,17 +95,20 @@ test('admin can create, edit, feature, archive and restore games on desktop and 
         await expect(dialog.getByRole('combobox', { name: 'Görsel şablonu', exact: true })).toHaveValue('upload');
         await expect(dialog.getByRole('img', { name: 'Seçilen kapak önizlemesi' })).toHaveAttribute('src', /^\/api\/admin\/games\//);
       }
+      await dialog.getByLabel('Arka plan görseli yükle', { exact: true }).setInputFiles(backdropFile);
       await dialog.getByRole('combobox', { name: 'Tema', exact: true }).selectOption('Strateji');
       await dialog.getByRole('combobox', { name: 'Oynanış modu', exact: true }).selectOption('Tek ve çok oyunculu');
       await dialog.getByRole('button', { name: 'OYUNU KAYDET', exact: true }).click();
       await expect(dialog).not.toBeVisible();
       expect((await (await guest.request.get(`/api/games/${slug}`)).json()).theme).toBe('Strateji');
       expect((await (await guest.request.get(`/api/games/${slug}`)).json()).mode).toBe('Tek ve çok oyunculu');
+      expect((await (await guest.request.get(`/api/games/${slug}`)).json()).artwork.backdropMode).toBe('upload');
+      expect((await (await guest.request.get(`/api/games/${slug}`)).json()).storyTime.hours).toBe(12.5);
       expect((await (await guest.request.get(`/api/games/${slug}`)).json()).artwork.card).toBe(coverUrl);
       if (uploaded) {
         await card.getByRole('button', { name: 'DÜZENLE', exact: true }).click();
         await dialog.getByLabel('Kapak görseli yükle', { exact: true }).setInputFiles(coverFile);
-        const replaced = page.waitForResponse(response => response.url().endsWith(`/api/admin/games/${slug}/with-cover`) && response.request().method() === 'PUT');
+        const replaced = page.waitForResponse(response => response.url().endsWith(`/api/admin/games/${slug}/with-artwork`) && response.request().method() === 'PUT');
         await dialog.getByRole('button', { name: 'OYUNU KAYDET', exact: true }).click();
         expect((await replaced).status()).toBe(200);
         await expect(dialog).not.toBeVisible();

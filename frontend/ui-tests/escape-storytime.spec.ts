@@ -85,10 +85,7 @@ test('campaign hours have a source and completion stats are absent for endless g
   );
   await page.goto('/oyun/wide-game');
   await expect(page.getByText('Yaklaşık 26,5 saat', { exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Süre kaynağı ↗' })).toHaveAttribute(
-    'href',
-    'https://www.gog.com/en/game/cyberpunk_2077',
-  );
+  await expect(page.getByRole('link', { name: 'Süre kaynağı ↗' })).toHaveCount(0);
   const stats = page.getByRole('region', { name: 'Oyuncu istatistikleri', exact: true });
   await expect(stats.getByText('Bitirdim', { exact: true })).toBeVisible();
   await page.getByText('Yaklaşık 26,5 saat', { exact: true }).scrollIntoViewIfNeeded();

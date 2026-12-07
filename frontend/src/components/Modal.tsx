@@ -9,6 +9,7 @@ export function Modal({
   wide = false,
   locked = false,
   initialFocusSelector,
+  tone = 'default',
 }: {
   title: string;
   children: ReactNode;
@@ -17,6 +18,7 @@ export function Modal({
   wide?: boolean;
   locked?: boolean;
   initialFocusSelector?: string;
+  tone?: 'default' | 'light';
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -33,7 +35,7 @@ export function Modal({
   return (
     <dialog
       ref={ref}
-      className={`${styles.modal} ${sheet ? styles.sheet : ''} ${wide ? styles.wide : ''}`}
+      className={`${styles.modal} ${sheet ? styles.sheet : ''} ${wide ? styles.wide : ''} ${tone === 'light' ? styles.light : ''}`}
       aria-labelledby={titleId}
       onCancel={(event) => {
         if (locked) event.preventDefault();

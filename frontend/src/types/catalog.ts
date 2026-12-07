@@ -1,6 +1,8 @@
 export type SortOrder = 'popular' | 'rating' | 'name';
 
 export interface Artwork {
+  backdrop?: string | null;
+  backdropMode?: 'auto' | 'upload' | 'none';
   card: string;
   cardMobile: string;
   detail: string;

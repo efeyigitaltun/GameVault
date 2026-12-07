@@ -24,6 +24,20 @@ export const gameModes = [
   'Kooperatif',
   'Tek ve çok oyunculu',
 ];
+export const gamePlatforms = [
+  'PC',
+  'macOS',
+  'Linux',
+  'PlayStation 5',
+  'PlayStation 4',
+  'Xbox Series X|S',
+  'Xbox One',
+  'Nintendo Switch 2',
+  'Nintendo Switch',
+  'Android',
+  'iOS',
+];
+
 export interface AdminGameInput {
   slug: string;
   title: string;
@@ -36,6 +50,7 @@ export interface AdminGameInput {
   languages: string[];
   mode: string;
   cover: keyof typeof coverLabels | 'upload';
+  backdropMode: 'auto' | 'upload' | 'none';
   popularity: number;
   isFeatured: boolean;
   supportsCompletion: boolean;
@@ -47,6 +62,7 @@ export interface AdminGame extends AdminGameInput {
   isArchived: boolean;
   isDemo: boolean;
   coverUrl: string;
+  backdropUrl: string | null;
 }
 export interface AdminList {
   items: AdminGame[];

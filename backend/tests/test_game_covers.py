@@ -29,7 +29,7 @@ def upload(client, headers, *, slug=None, data=None, content=None, mime='image/p
 
 
 def editable(data):
-    return {key: value for key, value in data.items() if key not in ('isDemo', 'isArchived', 'coverUrl')}
+    return {key: value for key, value in data.items() if key not in ('isDemo', 'isArchived', 'coverUrl', 'backdropUrl')}
 
 
 @pytest.mark.parametrize('format,mime', [('PNG', 'image/png'), ('JPEG', 'image/jpeg'), ('WEBP', 'image/webp')])
@@ -42,7 +42,7 @@ def test_create_cover_reaches_catalog_detail_feature_and_normalizes_metadata(man
     public = guest.get('/api/games/new-adventure').json()
     url = public['artwork']['card']
     assert url.startswith('/api/games/new-adventure/cover/') and url.endswith('.webp')
-    assert all(value == url for value in public['artwork'].values())
+    assert all(public['artwork'][key] == url for key in ('card', 'cardMobile', 'detail', 'detailMobile', 'feature', 'featureMobile'))
     assert guest.get('/api/games').json()['items'][0]['slug']  # Catalog remains valid.
     assert guest.get('/api/games/featured').json()['artwork']['feature'] == url
     result = guest.get(url)

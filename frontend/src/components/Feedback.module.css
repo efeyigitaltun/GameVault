@@ -100,7 +100,7 @@
 @media (max-width: 899px) {
   .card {
     right: 16px;
-    bottom: calc(86px + env(safe-area-inset-bottom));
+    bottom: calc(72px + env(safe-area-inset-bottom));
     padding: 15px;
   }
 }

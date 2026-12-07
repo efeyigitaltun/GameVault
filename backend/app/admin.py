@@ -20,7 +20,14 @@ from starlette.datastructures import UploadFile
 
 from app.auth import Database, require_account, require_mutation
 from app.auth_models import AuthSession
-from app.game_covers import MAX_UPLOAD_BYTES, cover_response, cover_url, normalize_cover
+from app.game_covers import (
+    MAX_UPLOAD_BYTES,
+    backdrop_response,
+    backdrop_url,
+    cover_response,
+    cover_url,
+    normalize_cover,
+)
 from app.models import Game, Genre, Platform, Tag
 from app.schemas import ApiModel
 from app.search import search_key
@@ -74,6 +81,7 @@ class GameInput(ApiModel):
     languages: list[str] = Field(min_length=1, max_length=12)
     mode: str = Field(min_length=1, max_length=64)
     cover: Cover
+    backdrop_mode: Literal['auto', 'upload', 'none'] = 'auto'
     popularity: int = Field(strict=True, ge=0, le=1000000)
     supports_completion: StrictBool = False
     main_story_hours: float | None = Field(default=None, ge=0.5, le=10000, allow_inf_nan=False)
@@ -132,6 +140,7 @@ class GameInput(ApiModel):
 
 
 class AdminGame(GameInput):
+    backdrop_url: str | None
     cover_url: str
     is_archived: bool
     is_demo: bool
@@ -164,6 +173,7 @@ def admin_data(game):
                 'popularity',
                 'is_featured',
                 'supports_completion',
+                'backdrop_mode',
                 'main_story_hours',
                 'story_time_source',
                 'feature_text',
@@ -177,6 +187,7 @@ def admin_data(game):
             (key for key, art in ARTWORK.items() if art['card'] == game.artwork['card']), 'vault'
         ),
         'cover_url': cover_url(game, admin=True),
+        'backdrop_url': backdrop_url(game, admin=True),
         'genres': [item.name for item in game.genres],
         'platforms': [item.name for item in game.platforms],
         'tags': [item.name for item in game.tags],
@@ -195,9 +206,11 @@ def find_game(db, slug):
     return game
 
 
-def apply_game(db, game, data, photo=None):
+def apply_game(db, game, data, photo=None, backdrop=None):
     if data.cover == 'upload' and photo is None and not game.cover_version:
         raise HTTPException(422, 'Bir kapak görseli yükle veya hazır şablon seç.')
+    if data.backdrop_mode == 'upload' and backdrop is None and not game.backdrop_version:
+        raise HTTPException(422, 'Arka plan görselini yükle veya otomatik görünümü seç.')
     if data.is_featured and game.is_archived:
         raise HTTPException(409, 'Arşivdeki oyunu önce yayına geri al.')
     if data.is_featured:
@@ -231,6 +244,14 @@ def apply_game(db, game, data, photo=None):
     else:
         game.artwork = ARTWORK[data.cover].copy()
         game.cover_image = game.cover_version = None
+    if 'backdrop_mode' in data.model_fields_set or game.id is None:
+        game.backdrop_mode = data.backdrop_mode
+        if data.backdrop_mode == 'upload':
+            if backdrop is not None:
+                game.backdrop_image = backdrop
+                game.backdrop_version = sha256(backdrop).hexdigest()
+        elif data.backdrop_mode == 'auto':
+            game.backdrop_image = game.backdrop_version = None
     game.genres = [reference(db, Genre, name) for name in data.genres]
     game.platforms = [reference(db, Platform, name) for name in data.platforms]
     game.tags = [reference(db, Tag, name) for name in data.tags]
@@ -274,12 +295,12 @@ def create_game(data: GameInput, db: Database, _admin: Writer, response: Respons
     return save_new_game(data, db)
 
 
-def save_new_game(data, db, photo=None):
+def save_new_game(data, db, photo=None, backdrop=None):
     catalog_lock(db)
     if db.scalar(select(Game.id).where(Game.slug == data.slug)):
         raise HTTPException(409, 'Bu bağlantı adı zaten kullanılıyor.')
     game = Game(slug=data.slug, rating=0, review_previews=[], is_demo=False, is_archived=False)
-    apply_game(db, game, data, photo)
+    apply_game(db, game, data, photo, backdrop)
     db.add(game)
     try:
         db.commit()
@@ -295,25 +316,26 @@ def edit_game(slug: str, data: GameInput, db: Database, _admin: Writer, response
     return save_edited_game(slug, data, db)
 
 
-def save_edited_game(slug, data, db, photo=None):
+def save_edited_game(slug, data, db, photo=None, backdrop=None):
     if data.slug != slug:
         raise HTTPException(422, 'Oyunun bağlantı adı sonradan değiştirilemez.')
     catalog_lock(db)
     game = find_game(db, slug)
-    apply_game(db, game, data, photo)
+    apply_game(db, game, data, photo, backdrop)
     db.commit()
     return admin_data(game)
 
 
-async def uploaded_input(request: Request):
-    # Bound the entire stream before invoking the multipart parser or creating temporary files.
+async def uploaded_input(request: Request, *, allow_backdrop=False):
+    # Bound the stream before multipart parsing; each decoded image has its own limit.
     if request.headers.get('content-type', '').split(';')[0].lower() != 'multipart/form-data':
         raise HTTPException(415, 'Görseli oyun formundan dosya olarak yükle.')
     raw = bytearray()
+    file_limit = 2 if allow_backdrop else 1
     async for chunk in request.stream():
-        if len(raw) + len(chunk) > MAX_UPLOAD_BYTES + 69632:
+        if len(raw) + len(chunk) > MAX_UPLOAD_BYTES * file_limit + 69632:
             raise HTTPException(
-                413, 'Görsel ve oyun bilgileri çok büyük. Görsel en fazla 5 MB olabilir.'
+                413, 'Görsel ve oyun bilgileri çok büyük. Her görsel en fazla 5 MB olabilir.'
             )
         raw.extend(chunk)
 
@@ -321,18 +343,19 @@ async def uploaded_input(request: Request):
         return {'type': 'http.request', 'body': bytes(raw), 'more_body': False}
 
     bounded = Request(request.scope, receive)
-    async with bounded.form(max_files=1, max_fields=1, max_part_size=65536) as form:
-        if len(form.multi_items()) != 2 or set(form) != {'game', 'cover'}:
-            raise HTTPException(422, 'Bir oyun bilgisi ve bir kapak görseli gönder.')
-        metadata, file = form['game'], form['cover']
+    async with bounded.form(max_files=file_limit, max_fields=1, max_part_size=65536) as form:
+        names = set(form)
+        allowed = {'game', 'cover', 'backdrop'} if allow_backdrop else {'game', 'cover'}
         if (
-            not isinstance(metadata, str)
-            or not isinstance(file, UploadFile)
-            or len(metadata.encode('utf-8')) > 65536
+            'game' not in names
+            or not names <= allowed
+            or len(names) < 2
+            or len(form.multi_items()) != len(names)
         ):
-            raise HTTPException(422, 'Oyun bilgilerini ve kapak dosyasını kontrol et.')
-        if file.content_type not in ('image/jpeg', 'image/png', 'image/webp'):
-            raise HTTPException(415, 'JPG, PNG veya WebP dosyası seç.')
+            raise HTTPException(422, 'Oyun bilgilerini ve en az bir görseli gönder.')
+        metadata = form['game']
+        if not isinstance(metadata, str) or len(metadata.encode('utf-8')) > 65536:
+            raise HTTPException(422, 'Oyun bilgilerini kontrol et.')
         try:
             data = GameInput.model_validate_json(metadata)
         except ValidationError:
@@ -340,26 +363,52 @@ async def uploaded_input(request: Request):
                 422,
                 'Oyun bilgilerini kontrol et. Zorunlu alanları ve uzunluk sınırlarını gözden geçir.',
             ) from None
-        if data.cover != 'upload':
-            raise HTTPException(422, 'Yüklediğin görsel için özel kapak seçili olmalı.')
-        photo = await file.read(MAX_UPLOAD_BYTES + 1)
-        return data, await run_in_threadpool(normalize_cover, photo)
+        photos = {}
+        for name in ('cover', 'backdrop'):
+            if name not in names:
+                continue
+            file = form[name]
+            if not isinstance(file, UploadFile):
+                raise HTTPException(422, 'Görseli dosya olarak yükle.')
+            if file.content_type not in ('image/jpeg', 'image/png', 'image/webp'):
+                raise HTTPException(415, 'JPG, PNG veya WebP dosyası seç.')
+            selected_mode = data.cover if name == 'cover' else data.backdrop_mode
+            if selected_mode != 'upload':
+                raise HTTPException(
+                    422, 'Yüklediğin görsel için yüklenen görsel seçeneği açık olmalı.'
+                )
+            photo = await file.read(MAX_UPLOAD_BYTES + 1)
+            photos[name] = await run_in_threadpool(
+                normalize_cover, photo, backdrop=name == 'backdrop'
+            )
+        return data, photos.get('cover'), photos.get('backdrop')
 
 
+@router.post('/games-with-artwork', response_model=AdminGame, status_code=201)
 @router.post('/games-with-cover', response_model=AdminGame, status_code=201)
 async def create_with_cover(request: Request, db: Database, _admin: Writer, response: Response):
     response.headers['Cache-Control'] = 'no-store'
-    data, photo = await uploaded_input(request)
-    return await run_in_threadpool(save_new_game, data, db, photo)
+    data, photo, backdrop = await uploaded_input(
+        request, allow_backdrop=request.url.path.endswith('with-artwork')
+    )
+    return await run_in_threadpool(save_new_game, data, db, photo, backdrop)
 
 
+@router.put('/games/{slug}/with-artwork', response_model=AdminGame)
 @router.put('/games/{slug}/with-cover', response_model=AdminGame)
 async def edit_with_cover(
     slug: str, request: Request, db: Database, _admin: Writer, response: Response
 ):
     response.headers['Cache-Control'] = 'no-store'
-    data, photo = await uploaded_input(request)
-    return await run_in_threadpool(save_edited_game, slug, data, db, photo)
+    data, photo, backdrop = await uploaded_input(
+        request, allow_backdrop=request.url.path.endswith('with-artwork')
+    )
+    return await run_in_threadpool(save_edited_game, slug, data, db, photo, backdrop)
+
+
+@router.get('/games/{slug}/backdrop/{version}.webp')
+def admin_backdrop(slug: str, version: str, db: Database, _admin: Admin):
+    return backdrop_response(find_game(db, slug), version, admin=True)
 
 
 @router.get('/games/{slug}/cover/{version}.webp')

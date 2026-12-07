@@ -95,9 +95,7 @@ export function LibraryPage() {
           <h1>KÜTÜPHANEM</h1>
           <p>Sahip olduğun oyunlar ve koleksiyonların burada.</p>
         </div>
-        <ActionLink to="/kesfet">OYUN KEŞFET ↗</ActionLink>
       </div>
-      <ActionLink to="/listeler?benim=1">OYUN LİSTELERİM ↗</ActionLink>
       {notice && (
         <Feedback title="Kütüphanen güncellendi" onDismiss={() => setNotice('')}>
           {notice}

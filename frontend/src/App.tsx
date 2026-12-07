@@ -189,19 +189,32 @@ export default function App() {
         </Feedback>
       )}
       {menuOpen && (
-        <Modal title="MENÜ" onClose={() => setMenuOpen(false)}>
+        <Modal title="MENÜ" onClose={() => setMenuOpen(false)} tone="light">
           <div className={styles.mobileMenu}>
-            {auth.user && <UserAvatar user={auth.user} size={64} />}
-            <p className={styles.menuGuest}>{auth.user?.username ?? 'KONUK OYUNCU'}</p>
+            <div className={styles.menuIdentity}>
+              {auth.user ? (
+                <UserAvatar user={auth.user} size={48} />
+              ) : (
+                <img src="/assets/guest-avatar.svg" alt="" width="48" height="48" />
+              )}
+              <div>
+                <strong>{auth.user?.displayName || auth.user?.username || 'Konuk oyuncu'}</strong>
+                <p>{auth.user ? `@${auth.user.username}` : 'Keşfetmeye hazırsın.'}</p>
+              </div>
+            </div>
             <Link to="/kesfet" onClick={() => setMenuOpen(false)}>
-              Keşfet <span>↗</span>
+              Keşfet
             </Link>
             <Link to="/listeler" onClick={() => setMenuOpen(false)}>
-              Oyun listeleri <span>↗</span>
+              Oyun listeleri
             </Link>
             {sections.map((item) =>
               auth.user ? (
-                <Link key={item.path} to={item.path}>
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  aria-current={location.pathname === item.path ? 'page' : undefined}
+                >
                   {item.title}
                 </Link>
               ) : (

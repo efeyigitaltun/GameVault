@@ -22,6 +22,8 @@ def test_console_backfill_preserves_editions_admin_values_and_filters(catalog):
         cyberpunk = db.scalar(
             select(Game)
             .options(
+                defer(Game.backdrop_mode),
+                defer(Game.backdrop_version),
                 defer(Game.supports_completion),
                 defer(Game.main_story_hours),
                 defer(Game.story_time_source),
@@ -33,6 +35,8 @@ def test_console_backfill_preserves_editions_admin_values_and_filters(catalog):
         spider = db.scalar(
             select(Game)
             .options(
+                defer(Game.backdrop_mode),
+                defer(Game.backdrop_version),
                 defer(Game.supports_completion),
                 defer(Game.main_story_hours),
                 defer(Game.story_time_source),
@@ -44,6 +48,8 @@ def test_console_backfill_preserves_editions_admin_values_and_filters(catalog):
         changed_edition = db.scalar(
             select(Game)
             .options(
+                defer(Game.backdrop_mode),
+                defer(Game.backdrop_version),
                 defer(Game.supports_completion),
                 defer(Game.main_story_hours),
                 defer(Game.story_time_source),
