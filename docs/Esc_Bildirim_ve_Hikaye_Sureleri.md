@@ -1,6 +1,6 @@
 # Esc, bildirimler ve ana hikâye süreleri
 
-7 Aralık 2026. Bu çalışma incelemeye hazırdır; henüz canlıya alınmadı.
+7 Aralık 2026. Kullanıcının açık talebiyle canlıya alındı.
 
 ## Kullanım
 
@@ -15,7 +15,7 @@
 
 `0016_story_times` iki isteğe bağlı alan ekler: `main_story_hours` ve `story_time_source`. Başlangıç verisi yalnızca bağlantı adı, oyun adı ve kampanya desteği eşleşen oyunları günceller. Hesaplara, puanlara, yorumlara, listelere veya kütüphane kayıtlarına dokunmaz. Eski istemcinin bu alanları içermeyen sıradan düzenlemesi mevcut süreyi silmez; kampanya kapatılırsa süre de temizlenir.
 
-Yeni ortam değişkeni veya servis anahtarı gerekmez. Canlıya alınırken mevcut Alembic başlangıç adımı geçişi uygular. Yeni bir açık yayın talebi gelene kadar Render ve main değiştirilmez.
+Yeni ortam değişkeni veya servis anahtarı gerekmez. Canlıya alınırken mevcut Alembic başlangıç adımı geçişi uygular. Kullanıcının “canlıya al” talebiyle test edilen `bf06acf` main dalına gönderildi ve Render üzerinde aynı tam commit seçildi. Otomatik dağıtım kapalı kaldı.
 
 ## Kaynaklı başlangıç verisi
 
@@ -67,3 +67,13 @@ Kaynaklar 7 Aralık 2026 tarihinde kontrol edildi. GOG ve Deku Deals sayfaların
 - Testler ayrı geçici PostgreSQL ve posta kutusunu kullanır. Geçici test konteynerleri temizlenir; kullanıcının son talebine göre Docker Desktop açık bırakılır.
 
 Yerel önizleme görselleri `work/escape-storytime/ui/` altındadır. Canlı oyuncu verileri testte kullanılmadı; gerçek e-posta veya Gemini çağrısı yapılmadı.
+
+## Canlı doğrulama — 7 Aralık 2026
+
+Render dağıtımı `dep-dcb07e68bjmc73bmctq0`, `bf06acf4a5b79a927a3de5c7b65e1d698960037d` kaynağıyla 03:54:16 Türkiye saati başlangıcından 42,5 saniye sonra başarılı / Live oldu. Canlı kaynak dosyaları `index-gIh5S0AI.js` ve `index-IU-lWtxs.css` olarak doğrulandı. Bu kaydın belge commit'i uygulama dağıtımı gerektirmez.
+
+Sağlık ve PostgreSQL kontrolü başarılı; katalogdaki 62 oyun korunuyor. Başlangıç verisindeki 34 oyunun adı, kampanya desteği, yaklaşık saati ve kaynak bağlantısı canlı detay API’siyle bire bir karşılaştırıldı. Apex’in hikâye süresi boş. Yeni geçiş böylece canlıda da doğrulandı; yeni ortam ayarı gerektirmedi.
+
+Gerçek tarayıcıda Cyberpunk 2077’nin kaynak bağlantılı yaklaşık 26 saat kartı görüldü. İnceleme penceresinde ilk Esc yalnızca pencereyi kapattı; sonraki Esc ana oyun menüsüne döndü. Awake0 oturumu korundu; ana menüde aşağı tuşu Kütüphanem’i seçti. Apex istatistiklerinde “Bitirdim” satırı ve ana hikâye kartı yoktu; Esc buradan da ana menüye döndü. Tarayıcı konsolunda hata kaydı yoktu. Yeni bildirim bileşeninin bulunduğu üretim CSS/JS dosyaları yüklendi; başarı bildirimi üretmek amacıyla canlı kayıt değiştirilmedi. Bildirim kaydetme/kapatma/odak/süre davranışları yayın öncesi ayrı test ortamında doğrulandı.
+
+Yeni puan, inceleme, yorum, liste veya kütüphane kaydı yazılmadı; e-posta veya Gemini isteği gönderilmedi. Asıl proje klasöründeki 20 özel dosya hash karşılaştırmasıyla korundu. Docker Desktop ve yerel önizleme kullanıcının talebi doğrultusunda açık kaldı.

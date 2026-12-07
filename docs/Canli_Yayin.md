@@ -2,7 +2,14 @@
 
 **Güncel adres:** https://gamevault-e.me
 
-## 6 Aralık 2026 güncel durum
+## 7 Aralık 2026 güncel durum
+
+- Canlı uygulama **`bf06acf`**. Render dağıtımı **`dep-dcb07e68bjmc73bmctq0`**, **03:54:16 Türkiye saati** başlangıcıyla **42,5 saniyede başarılı / Live** oldu. Kullanıcının açık “canlıya al” talebiyle main ve asıl proje klasörü eşitlendi. Auto-Deploy kapalı kaldı.
+- Esc ile ana oyun menüsüne dönüş, açık pencere önceliği, hikâyesiz oyunlarda “Bitirdim” istatistiğinin gizlenmesi ve küçük saydam bildirimler yayımlandı. `0016_story_times` ile 34 oyunun kaynaklı ana hikâye süresi eklendi; yönetim panelinden düzenlenebilir.
+- Sağlık/PostgreSQL başarılı ve 62 oyun korunuyor. 34 saatin ve kaynak bağlantısının tamamı canlı API ile karşılaştırıldı. Cyberpunk süre kartı, inceleme penceresinin Esc ile kapanması, ikinci Esc ile ana menüye dönüş, oturumun korunması ve Apex’te satırın yokluğu gerçek tarayıcıda doğrulandı. Konsol hatası yok.
+- Önceki doğrulama: 57 API/veritabanı, 56 arayüz ve 6 uçtan uca kontrol; derleme, biçim ve Ruff başarılı. Canlı kontrol yeni kişisel kayıt veya e-posta/Gemini isteği oluşturmadı. Docker ve yerel önizleme kullanıcının isteğiyle açık kaldı. [Özellik ve yayın kaydı](Esc_Bildirim_ve_Hikaye_Sureleri.md).
+
+## 6 Aralık 2026 istatistik sayfası yayını
 
 - Canlı uygulama **`2f72636`**. Render dağıtımı **`dep-dcab4eojo6nc73aov7e0`**, Türkiye saatiyle **03:54:19** başlangıcıyla **38,9 saniyede Live** oldu. Kullanıcının açık talebiyle GitHub main ve asıl proje klasörü eşitlendi.
 - Geniş arka planlı koyu oyun detayı, GTA VI dikey kapağı ve gerçek topluluk istatistikleri yayımlandı. Ana menüde eski odakta kalan siyah çerçeve kaldırıldı. Yeni veritabanı geçişi yok.
