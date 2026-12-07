@@ -49,3 +49,5 @@ Yayımlanan renk revizyonu: Kullanıcı başlık turuncusunu soluk bulduğu içi
 - Canlı dosyalar: `index-DW1tu6vp.js` ve `index-D0aRUO0K.css`. Keşfet başlıklarında `rgb(255, 193, 138)` görüldü. GTA VI'da “Yaklaşık 52 saat”, kaynak bağlantısının yokluğu ve yeni geniş görsel geçişi doğrulandı.
 - 390 piksel mobil görünümde sade karakter metni ve son kayıtlı yorum açıldı; yatay taşma yok. Geçici ekran boyutu sıfırlandı, son konsol hatasız. Uygulama içi tarayıcıdaki ilk bağlantı hatası yeni sekmede açılarak aşıldı; mevcut hesap oturumu korundu.
 - Canlı kontrolde form kaydı, puan değişikliği, e-posta veya yorum oluşturma isteği yapılmadı. Docker ve yerel servisler kullanıcı isteğiyle açık kaldı. GitHub main ve asıl proje klasörü eşitlendi.
+
+Son renk ayarı · Kullanıcı isteğiyle turuncu bir ton açıldı: `#ff914d`, kaynak `4a00e88`. Render `dep-dcbeigifngtc73bs7kug`, 7 Aralık 2026 saat 20:13:38 Türkiye saati başlangıcıyla 39,4 saniyede Live. Canlı başlık `rgb(255, 145, 77)` ve sağlık/PostgreSQL başarılı. Yerel servisler açık kalır.

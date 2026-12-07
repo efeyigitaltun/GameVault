@@ -4,6 +4,9 @@
 
 ## 7 Aralık 2026 güncel durum · Canlı turuncu
 
+Son renk revizyonu: **`4a00e88`**, başlık turuncusu **`#ff914d`**. Render **`dep-dcbeigifngtc73bs7kug`**, Türkiye saatiyle **20:13:38** başlangıcıyla **39,4 saniyede Live**. Canlı Keşfet başlığında `rgb(255, 145, 77)` ve CSS/sağlık kontrolü doğrulandı. Veritabanı değişikliği yok; Auto-Deploy kapalı kaldı. Aşağıdaki `75871ea` kaydı önceki koyu turuncudur.
+
+
 - Başlık rengi kullanıcı isteğiyle `#ff7a35` oldu. Canlı kaynak **`75871ea`**, Render **`dep-dcbeflifngtc73brsphg`**; Türkiye saatiyle **20:07:34** başlangıcıyla **40,2 saniyede Live**.
 - Canlı Keşfet başlığında `rgb(255, 122, 53)` görüldü; CSS ve sağlık/PostgreSQL kontrolü başarılı. Yalnızca renk değişikliği, yeni veritabanı geçişi yok. Auto-Deploy kapalı, Docker ve yerel servisler açık kaldı.
 
