@@ -2,7 +2,14 @@
 
 **Güncel adres:** https://gamevault-e.me
 
-## 7 Aralık 2026 güncel durum · Sade arayüz ve arka plan yönetimi
+## 7 Aralık 2026 güncel durum · Turuncu vurgular ve eksik süreler
+
+- Canlı uygulama **`5769452`**. Render **`dep-dcbe5bt6e07s73dvnvi0`**, **19:45:36 Türkiye saati** başlangıcıyla **1 dakika 2 saniyede başarılı / Live** oldu. GitHub main ve asıl proje klasörü eşitlendi; Auto-Deploy kapalı kaldı.
+- Turuncu sayfa/bölüm başlıkları, yumuşatılan geniş görsel geçişi ve sadeleştirilen metinler yayımlandı. `0018_missing_story_times` ile eksik 10 oyun süresi tamamlandı; mevcut yönetici değerleri korunur.
+- Sağlık/PostgreSQL başarılı ve 62 oyun var. 10 sürenin saat ve kaynak bilgileri canlı API ile eşleşti. Yeni JS/CSS dosyaları, Keşfet renkleri, GTA VI 52 saat kartı ve geçişi, mobil karakter sayfası gerçek tarayıcıda doğrulandı. Son konsol hatasız; geçici ekran boyutu sıfırlandı.
+- Önceki kontroller: 24 sunucu/veritabanı ve dört boyutta 59 arayüz kontrolü başarılı; 1 planlı atlama. Canlı kontrolde kullanıcı kaydı/değişikliği veya e-posta/yorumlama çağrısı yapılmadı. Docker ve yerel servisler açık kaldı. [Özellik ve kaynak kaydı](Turuncu_Vurgular_ve_Eksik_Sureler.md).
+
+## 7 Aralık 2026 önceki yayın · Sade arayüz ve arka plan yönetimi
 
 - Canlı uygulama **`a2c62f7`**. Render **`dep-dcbdese7bikc73dar73g`**, **18:57:37 Türkiye saati** başlangıcıyla **44,5 saniyede başarılı / Live** oldu. GitHub main ve asıl proje klasörü eşitlendi; Auto-Deploy kapalı kaldı.
 - Sade Oyuncu Karakterim, açık cam mobil menü, inceltilmiş alt bar, kütüphane kısayollarının kaldırılması ve içerik yüksekliğine uyan oyun açıklaması yayımlandı. Hikâye süresinin kaynak bağlantısı ve gereksiz inceleme kısayolu kaldırıldı.

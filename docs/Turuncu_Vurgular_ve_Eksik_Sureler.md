@@ -1,6 +1,6 @@
 # Turuncu başlıklar, sade metinler ve eksik oyun süreleri
 
-7 Aralık 2026. Yerel inceleme sürümü; henüz canlıya alınmadı.
+7 Aralık 2026. Kullanıcının “canlıya al” talebiyle yayımlandı.
 
 ## Görünüm ve metinler
 
@@ -36,6 +36,14 @@ GTA VI için GamesChart'ın 4 Aralık tarihli oyuncu kayıtlarından derlediği 
 - 24 sunucu/veritabanı testi geçti. Yeni geçişin tekrar çalışması, yönetici değerini koruması, farklı sürüm/hikâyesiz oyunları atlaması ve kayıtlı hesap/kütüphane/incelemenin değişmemesi doğrulandı.
 - Dört boyutta 59 arayüz kontrolü geçti; masaüstündeki mobil menü testi planlı olarak atlandı. Derleme, biçim ve Ruff kontrolleri başarılı. Lint hatası yok; önceki 5 uyarı değişmedi.
 - Masaüstü keşfet/oyun detayı ve mobil karakter ekranı görselleri incelendi. Geçici test veritabanı kaldırıldı; kullanıcının Docker ve yerel servisleri açık kalır.
-- Canlı veritabanı yalnızca herkese açık katalogdan okunarak incelendi. Bu çalışma kapsamında canlı veri yazımı, yayın, e-posta veya yorumlama çağrısı yapılmadı. Süreler canlıya bir sonraki uygulama yayını sırasında uygulanır.
+- Canlı veritabanı yalnızca herkese açık katalogdan okunarak incelendi. Geliştirme testleri canlı veri yazımı, yayın, e-posta veya yorumlama çağrısı oluşturmadı. Aşağıdaki yayın sırasında süre geçişi uygulandı.
 
 Test kayıtları Git dışında `work/orange-refresh/` altındadır.
+
+## Canlı yayın · 7 Aralık 2026
+
+- Kaynak `5769452`, Render dağıtımı `dep-dcbe5bt6e07s73dvnvi0`. Türkiye saatiyle 19:45:36 başlangıcıyla 1 dakika 2 saniyede başarılı / Live oldu. Auto-Deploy kapalı kaldı.
+- Sağlık/PostgreSQL başarılı; katalogda 62 oyun var. Yukarıdaki 10 oyunun saat ve kaynak adresi canlı API ile birebir karşılaştırıldı. `0018_missing_story_times` geçişinin sonuçları doğrulandı.
+- Canlı dosyalar: `index-DW1tu6vp.js` ve `index-D0aRUO0K.css`. Keşfet başlıklarında `rgb(255, 193, 138)` görüldü. GTA VI'da “Yaklaşık 52 saat”, kaynak bağlantısının yokluğu ve yeni geniş görsel geçişi doğrulandı.
+- 390 piksel mobil görünümde sade karakter metni ve son kayıtlı yorum açıldı; yatay taşma yok. Geçici ekran boyutu sıfırlandı, son konsol hatasız. Uygulama içi tarayıcıdaki ilk bağlantı hatası yeni sekmede açılarak aşıldı; mevcut hesap oturumu korundu.
+- Canlı kontrolde form kaydı, puan değişikliği, e-posta veya yorum oluşturma isteği yapılmadı. Docker ve yerel servisler kullanıcı isteğiyle açık kaldı. GitHub main ve asıl proje klasörü eşitlendi.
