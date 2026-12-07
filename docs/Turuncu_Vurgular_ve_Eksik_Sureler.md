@@ -42,6 +42,8 @@ Test kayıtları Git dışında `work/orange-refresh/` altındadır.
 
 ## Canlı yayın · 7 Aralık 2026
 
+Sonraki yerel revizyon: Kullanıcı başlık turuncusunu soluk bulduğu için `--color-heading`, `#ffc18a` yerine daha canlı `#ff7a35` olarak değiştirildi. Bu renk düzeltmesi henüz canlıya alınmadı.
+
 - Kaynak `5769452`, Render dağıtımı `dep-dcbe5bt6e07s73dvnvi0`. Türkiye saatiyle 19:45:36 başlangıcıyla 1 dakika 2 saniyede başarılı / Live oldu. Auto-Deploy kapalı kaldı.
 - Sağlık/PostgreSQL başarılı; katalogda 62 oyun var. Yukarıdaki 10 oyunun saat ve kaynak adresi canlı API ile birebir karşılaştırıldı. `0018_missing_story_times` geçişinin sonuçları doğrulandı.
 - Canlı dosyalar: `index-DW1tu6vp.js` ve `index-D0aRUO0K.css`. Keşfet başlıklarında `rgb(255, 193, 138)` görüldü. GTA VI'da “Yaklaşık 52 saat”, kaynak bağlantısının yokluğu ve yeni geniş görsel geçişi doğrulandı.
