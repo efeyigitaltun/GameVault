@@ -12,6 +12,7 @@ import styles from './ReviewThread.module.css';
 interface Reply {
   id: number;
   author: string;
+  authorDisplayName?: string;
   text: string;
   isSpoiler: boolean;
   updatedAt: string;
@@ -38,6 +39,10 @@ export function ReviewThread({
   requireLogin: (section: string) => void;
 }) {
   const auth = useAuth();
+  const reviewName =
+    auth.user?.username === review.author
+      ? auth.user.displayName
+      : review.authorDisplayName || review.author;
   const [open, setOpen] = useState(false);
   const [replies, setReplies] = useState<Reply[]>([]);
   const [total, setTotal] = useState(review.replyCount ?? 0);
@@ -204,64 +209,70 @@ export function ReviewThread({
               {notice}
             </p>
           )}
-          {replies.map((reply) => (
-            <div className={styles.reply} key={reply.id}>
-              <div className={styles.replyHeader}>
-                <UserAvatar
-                  user={
-                    auth.user?.username === reply.author
-                      ? auth.user
-                      : { displayName: reply.author, avatar: reply.authorAvatar ?? null }
-                  }
-                  size={30}
-                  label={`${reply.author} profil fotoğrafı`}
-                />
-                <Link to={`/oyuncu/${encodeURIComponent(reply.author)}`}>{reply.author}</Link>
-                <time dateTime={reply.updatedAt}>
-                  {new Date(reply.updatedAt).toLocaleDateString('tr-TR')}
-                </time>
-              </div>
-              {reply.isSpoiler ? (
-                <details>
-                  <summary>Spoiler — yanıtı göster</summary>
+          {replies.map((reply) => {
+            const replyName =
+              auth.user?.username === reply.author
+                ? auth.user.displayName
+                : reply.authorDisplayName || reply.author;
+            return (
+              <div className={styles.reply} key={reply.id}>
+                <div className={styles.replyHeader}>
+                  <UserAvatar
+                    user={
+                      auth.user?.username === reply.author
+                        ? auth.user
+                        : { displayName: replyName, avatar: reply.authorAvatar ?? null }
+                    }
+                    size={30}
+                    label={`${replyName} profil fotoğrafı`}
+                  />
+                  <Link to={`/oyuncu/${encodeURIComponent(reply.author)}`}>{replyName}</Link>
+                  <time dateTime={reply.updatedAt}>
+                    {new Date(reply.updatedAt).toLocaleDateString('tr-TR')}
+                  </time>
+                </div>
+                {reply.isSpoiler ? (
+                  <details>
+                    <summary>Spoiler — yanıtı göster</summary>
+                    <TextExcerpt text={reply.text} />
+                  </details>
+                ) : (
                   <TextExcerpt text={reply.text} />
-                </details>
-              ) : (
-                <TextExcerpt text={reply.text} />
-              )}
-              {auth.user?.username === reply.author && (
-                <div className={styles.replyActions}>
-                  {!archived && (
-                    <button
-                      disabled={busy}
-                      onClick={() => {
-                        setEditing(reply.id);
-                        setText(reply.text);
-                        setSpoiler(reply.isSpoiler);
-                        setNotice('');
-                      }}
-                    >
-                      Düzenle
+                )}
+                {auth.user?.username === reply.author && (
+                  <div className={styles.replyActions}>
+                    {!archived && (
+                      <button
+                        disabled={busy}
+                        onClick={() => {
+                          setEditing(reply.id);
+                          setText(reply.text);
+                          setSpoiler(reply.isSpoiler);
+                          setNotice('');
+                        }}
+                      >
+                        Düzenle
+                      </button>
+                    )}
+                    <button disabled={busy} onClick={() => setDeleting(reply.id)}>
+                      Sil
                     </button>
-                  )}
-                  <button disabled={busy} onClick={() => setDeleting(reply.id)}>
-                    Sil
-                  </button>
-                </div>
-              )}
-              {deleting === reply.id && (
-                <div className={styles.confirm}>
-                  <p>Bu yanıt silinsin mi?</p>
-                  <button disabled={busy} onClick={() => void remove(reply.id)}>
-                    Evet, yanıtı sil
-                  </button>
-                  <button disabled={busy} onClick={() => setDeleting(null)}>
-                    Vazgeç
-                  </button>
-                </div>
-              )}
-            </div>
-          ))}
+                  </div>
+                )}
+                {deleting === reply.id && (
+                  <div className={styles.confirm}>
+                    <p>Bu yanıt silinsin mi?</p>
+                    <button disabled={busy} onClick={() => void remove(reply.id)}>
+                      Evet, yanıtı sil
+                    </button>
+                    <button disabled={busy} onClick={() => setDeleting(null)}>
+                      Vazgeç
+                    </button>
+                  </div>
+                )}
+              </div>
+            );
+          })}
           {loaded && replies.length < total && (
             <button
               className={styles.toggle}
@@ -336,14 +347,14 @@ export function ReviewThread({
             user={
               auth.user?.username === review.author
                 ? auth.user
-                : { displayName: review.author, avatar: review.authorAvatar ?? null }
+                : { displayName: reviewName, avatar: review.authorAvatar ?? null }
             }
             size={44}
-            label={`${review.author} profil fotoğrafı`}
+            label={`${reviewName} profil fotoğrafı`}
           />
           <div>
             <h3>
-              <Link to={`/oyuncu/${encodeURIComponent(review.author)}`}>{review.author}</Link>
+              <Link to={`/oyuncu/${encodeURIComponent(review.author)}`}>{reviewName}</Link>
             </h3>
             <time dateTime={review.updatedAt}>
               {new Date(review.updatedAt).toLocaleDateString('tr-TR')}

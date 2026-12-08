@@ -46,6 +46,7 @@ class PublicAvatar(ApiModel):
 
 
 class CommunityReview(ReviewPreview):
+    author_display_name: str
     id: int
     is_spoiler: bool
     updated_at: datetime

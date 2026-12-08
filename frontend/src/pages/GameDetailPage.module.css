@@ -17,7 +17,7 @@
   overflow: hidden;
   z-index: -1;
   pointer-events: none;
-  mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent);
+  mask-image: linear-gradient(180deg, #000 0%, #000 82%, transparent 100%);
 }
 .banner img {
   display: block;
@@ -33,13 +33,13 @@
   background:
     linear-gradient(
       180deg,
-      #0b207e08 0%,
-      #0d147e15 24%,
-      #0d147e80 52%,
-      #0d147ee8 82%,
+      #0b207e00 0%,
+      #0d147e08 35%,
+      #0d147e40 62%,
+      #0d147ecc 88%,
       #0d147e 100%
     ),
-    linear-gradient(90deg, #0d147e45, transparent 70%);
+    linear-gradient(90deg, #07133738, transparent 65%);
 }
 .content {
   max-width: calc(var(--content-width) + 2 * var(--page-gutter));

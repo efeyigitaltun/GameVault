@@ -41,6 +41,7 @@ export interface Game extends GameSummary {
   reviews: {
     id: number;
     author: string;
+    authorDisplayName?: string;
     rating: number;
     text: string;
     isSpoiler: boolean;

@@ -84,6 +84,7 @@ class CommentInput(ApiModel):
 class CommentView(ApiModel):
     id: int
     author: str
+    author_display_name: str
     author_avatar: PublicAvatar | None = None
     text: str
     is_spoiler: bool
@@ -102,6 +103,7 @@ def comment_view(db, row, profile=None):
     return {
         'id': row.id,
         'author': profile.username,
+        'author_display_name': profile.display_name,
         'author_avatar': avatar_info(profile, profile.username) if profile.is_public else None,
         'text': row.text,
         'is_spoiler': row.is_spoiler,

@@ -12,6 +12,7 @@ import styles from './ReviewThread.module.css';
 interface Comment {
   id: number;
   author: string;
+  authorDisplayName?: string;
   authorAvatar: { key: string; url: string } | null;
   text: string;
   isSpoiler: boolean;
@@ -141,75 +142,81 @@ export function ListComments({ listId, isOwner }: { listId: number; isOwner: boo
               {notice}
             </p>
           )}
-          {data?.items.map((comment) => (
-            <article className={styles.card} key={comment.id}>
-              <header className={styles.header}>
-                <div className={styles.author}>
-                  <UserAvatar
-                    user={
-                      auth.user?.username === comment.author
-                        ? auth.user
-                        : { displayName: comment.author, avatar: comment.authorAvatar }
-                    }
-                    size={40}
-                    label={`${comment.author} profil fotoğrafı`}
-                  />
-                  <div>
-                    <h3>
-                      <Link to={`/oyuncu/${comment.author}`}>{comment.author}</Link>
-                    </h3>
-                    <time dateTime={comment.updatedAt}>
-                      {new Date(comment.updatedAt).toLocaleDateString('tr-TR')}
-                    </time>
+          {data?.items.map((comment) => {
+            const commentName =
+              auth.user?.username === comment.author
+                ? auth.user.displayName
+                : comment.authorDisplayName || comment.author;
+            return (
+              <article className={styles.card} key={comment.id}>
+                <header className={styles.header}>
+                  <div className={styles.author}>
+                    <UserAvatar
+                      user={
+                        auth.user?.username === comment.author
+                          ? auth.user
+                          : { displayName: commentName, avatar: comment.authorAvatar }
+                      }
+                      size={40}
+                      label={`${commentName} profil fotoğrafı`}
+                    />
+                    <div>
+                      <h3>
+                        <Link to={`/oyuncu/${comment.author}`}>{commentName}</Link>
+                      </h3>
+                      <time dateTime={comment.updatedAt}>
+                        {new Date(comment.updatedAt).toLocaleDateString('tr-TR')}
+                      </time>
+                    </div>
                   </div>
-                </div>
-              </header>
-              {comment.isSpoiler ? (
-                <details>
-                  <summary>Spoiler — yorumu göster</summary>
+                </header>
+                {comment.isSpoiler ? (
+                  <details>
+                    <summary>Spoiler — yorumu göster</summary>
+                    <TextExcerpt text={comment.text} />
+                  </details>
+                ) : (
                   <TextExcerpt text={comment.text} />
-                </details>
-              ) : (
-                <TextExcerpt text={comment.text} />
-              )}
-              <div className={styles.replyActions}>
-                {auth.user?.username === comment.author && (
-                  <button
-                    disabled={busy}
-                    onClick={() => {
-                      setEditing(comment.id);
-                      setText(comment.text);
-                      setSpoiler(comment.isSpoiler);
-                      setNotice('');
-                    }}
-                  >
-                    Yorumu düzenle
-                  </button>
                 )}
-                {(isOwner || auth.user?.username === comment.author) && (
-                  <button disabled={busy} onClick={() => setDeleting(comment.id)}>
-                    Yorumu kaldır
-                  </button>
-                )}
-              </div>
-              {deleting === comment.id && (
-                <div className={styles.confirm}>
-                  <p>Bu yorum kaldırılsın mı?</p>
-                  <button
-                    disabled={busy}
-                    onClick={() => {
-                      void remove(comment.id);
-                    }}
-                  >
-                    Evet, yorumu kaldır
-                  </button>
-                  <button disabled={busy} onClick={() => setDeleting(null)}>
-                    Vazgeç
-                  </button>
+                <div className={styles.replyActions}>
+                  {auth.user?.username === comment.author && (
+                    <button
+                      disabled={busy}
+                      onClick={() => {
+                        setEditing(comment.id);
+                        setText(comment.text);
+                        setSpoiler(comment.isSpoiler);
+                        setNotice('');
+                      }}
+                    >
+                      Yorumu düzenle
+                    </button>
+                  )}
+                  {(isOwner || auth.user?.username === comment.author) && (
+                    <button disabled={busy} onClick={() => setDeleting(comment.id)}>
+                      Yorumu kaldır
+                    </button>
+                  )}
                 </div>
-              )}
-            </article>
-          ))}
+                {deleting === comment.id && (
+                  <div className={styles.confirm}>
+                    <p>Bu yorum kaldırılsın mı?</p>
+                    <button
+                      disabled={busy}
+                      onClick={() => {
+                        void remove(comment.id);
+                      }}
+                    >
+                      Evet, yorumu kaldır
+                    </button>
+                    <button disabled={busy} onClick={() => setDeleting(null)}>
+                      Vazgeç
+                    </button>
+                  </div>
+                )}
+              </article>
+            );
+          })}
           {data && !data.total && (
             <p className={styles.listHint}>
               Henüz yorum yok. Bu liste hakkındaki düşünceni paylaş.

@@ -27,6 +27,7 @@ class ReplyInput(ApiModel):
 class ReplyView(ApiModel):
     id: int
     author: str
+    author_display_name: str
     text: str
     is_spoiler: bool
     updated_at: datetime
@@ -59,6 +60,7 @@ def reply_view(db, reply):
     return {
         'id': reply.id,
         'author': profile.username,
+        'author_display_name': profile.display_name,
         'author_avatar': avatar_info(profile, profile.username) if profile.is_public else None,
         'text': reply.text,
         'is_spoiler': reply.is_spoiler,
@@ -108,6 +110,7 @@ def list_replies(
             {
                 'id': r.id,
                 'author': profile.username,
+                'author_display_name': profile.display_name,
                 'author_avatar': avatar_info(profile, profile.username)
                 if profile.is_public
                 else None,

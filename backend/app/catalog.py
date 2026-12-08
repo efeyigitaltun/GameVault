@@ -90,6 +90,7 @@ def _recent_reviews(db, game_id):
         {
             'id': review.id,
             'author': profile.username,
+            'author_display_name': profile.display_name,
             'author_avatar': avatar_info(profile, profile.username) if profile.is_public else None,
             'like_count': like_count,
             'rating': review.rating,
