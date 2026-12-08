@@ -2,7 +2,15 @@
 
 **Güncel adres:** https://gamevault-e.me
 
-## 7 Aralık 2026 güncel durum · Canlı turuncu
+## 8 Aralık 2026 · Kapaklar, arka planlar ve yorum adları
+
+- Canlı uygulama **`18a4670`**. Render **`dep-dcc38qifngtc7391sm70`**, 8 Aralık 2026 **19:46:34 Türkiye saati** başlangıcıyla **Deploy succeeded** oldu. Auto-Deploy kapalı kaldı.
+- Yedi sorunlu kapak yenilendi; LoL'de Sihirdar Vadisi, Valorant'ta Jett/Phoenix sahnesi kullanılıyor. Yeni dikey yüklemeler kartı doldurur; görsel açılamazsa temiz bir yedek gösterilir. Arka planın üst kısmı daha görünür, aşağıdaki mavi geçiş daha hafiftir.
+- Görünen profil adı inceleme, yanıt ve liste yorumlarına yansır. Sabit kullanıcı adı profil bağlantıları ve sahiplik kontrollerinde korunur. Yeni veritabanı geçişi yok.
+- Canlı API sağlık kontrolü, 362 oyun, dokuz güncel görsel yanıtı ve mevcut incelemelerde `authorDisplayName` doğrulandı. 9 Aralık'taki son tarayıcı kontrolünde LoL/Valorant arka plan ve kapakları açıldı; Absolver kapağı tek görsel ve `object-fit: cover` olarak doğrulandı. Kişisel kayıtlar değiştirilmedi.
+- Önceki doğrulama: 63 sunucu testi, dört boyutta 24 ad/detay/kapak testi, masaüstü ve mobil gerçek görsel önizlemesi. Derleme başarılı, mevcut beş lint uyarısı sürüyor. Docker ve geçici test servisleri kapalı. [Ayrıntılar ve kaynaklar](Kapak_Arka_Plan_ve_Yorum_Adlari.md).
+
+## 7 Aralık 2026 önceki durum · Canlı turuncu
 
 Son renk revizyonu: **`4a00e88`**, başlık turuncusu **`#ff914d`**. Render **`dep-dcbeigifngtc73bs7kug`**, Türkiye saatiyle **20:13:38** başlangıcıyla **39,4 saniyede Live**. Canlı Keşfet başlığında `rgb(255, 145, 77)` ve CSS/sağlık kontrolü doğrulandı. Veritabanı değişikliği yok; Auto-Deploy kapalı kaldı. Aşağıdaki `75871ea` kaydı önceki koyu turuncudur.
 
