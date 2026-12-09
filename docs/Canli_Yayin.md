@@ -2,6 +2,12 @@
 
 **Güncel adres:** https://gamevault-e.me
 
+## 9 Aralık 2026 · İstenen oyunlar ve seriler
+
+- **161 yeni oyun** eklendi; açık katalog **362 → 523** oldu. Prototype'ın dikey kapağı ve yanlış Xeno Runners adıyla görünen Path of Exile 2 kaydı düzeltildi. Mevcut puan, yorum ve kütüphane kayıtları korundu.
+- Kapak ve ayrı geniş arka planlar görsel olarak karşılaştırıldı. 162 detay yanıtı ve 325 canlı görsel yanıtı dosya hash değerleriyle doğrulandı; sağlık/PostgreSQL başarılı. Prototype kartı ve Hades II detayı gerçek tarayıcıda kontrol edildi.
+- Yalnızca katalog verisi değişti; uygulama `c8ec8b6` olarak kaldı ve yeni Render dağıtımı gerekmedi. Docker/yerel servisler açılmadı. [Oyun listesi, kapsam ve görsel kaynakları](Oyun_Katalogu_2026-12-09_Istenen_Seriler.md).
+
 ## 9 Aralık 2026 · Liste yanıtları, yorum denetimi ve sayfalama
 
 - Canlı uygulama **`c8ec8b6`**. Render **`dep-dcc9p80n74is73cmpr30`** dağıtımı **Deploy succeeded / Live** olarak doğrulandı. Auto-Deploy kapalı kaldı; test edilen commit elle dağıtıldı.
