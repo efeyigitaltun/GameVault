@@ -48,8 +48,8 @@ Ana sayfa ve liste ekranı açıldı; liste oluşturma penceresinde oyunlar yük
 GitHub main ve bilgisayardaki asıl proje klasörü `2afe79f` sürümüne eşitlendi. Özel ayarlar ve mevcut belgeler hash kontrolüyle korundu. Auto-Deploy kapalı kaldı. Docker açılmadı.
 
 
-## 9 Aralık 2026 · Liste yorumlarına yanıtlar (henüz yayımlanmadı)
+## 9 Aralık 2026 · Liste yorumlarına yanıtlar
 
 Liste yorumunun altındaki Yanıtla düğmesi yanıtları ve formu açar. Kullanıcı kendi yanıtını düzenleyebilir veya onaylayarak kaldırabilir; spoiler metni isteğe bağlı gizlenir. Yanıtlar ana yorumun ve listenin gizliliğini izler. Yorum/liste kaldırılınca yanıtları da kaldırılır. Liste sonradan özel yapılsa da yanıt sahibi kendi eski yanıtını geri çekebilir. Görünen ad güncel profilden, profil bağlantısı sabit kullanıcı adından alınır.
 
-`0019_list_comment_replies` yalnızca yeni yanıt tablosunu ekler; mevcut yorumlara dokunmaz. Dolu yanıt tablosu için downgrade engellenir. Canlıya geçerken önce migration uygulanmalıdır. Keşfet, listeler, kişisel/açık kütüphane ve yönetim sayfaları ortak numaralı sayfalamayı kullanır; arama/filtreler sayfa değişiminde korunur. Detay sayfasının üst görsel maskesi çok hafif başlayıp ilk yüzde 12 içinde tamamen görünür olur.
+`0019_list_comment_replies` yalnızca yeni yanıt tablosunu ekler; mevcut yorumlara dokunmaz. Dolu yanıt tablosu için downgrade engellenir. Geçiş canlıda uygulandı; mevcut yorumun yanıt alanı ve numaralı sayfa geçişi açılarak doğrulandı. Keşfet, listeler, kişisel/açık kütüphane ve yönetim sayfaları ortak numaralı sayfalamayı kullanır; arama/filtreler sayfa değişiminde korunur. Detay sayfasının üst görsel maskesi çok hafif başlayıp ilk yüzde 12 içinde tamamen görünür olur.

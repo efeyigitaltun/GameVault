@@ -59,8 +59,8 @@ Tarayıcı testindeki bilinen yönetici hesabı sadece `app.e2e_server` tarafın
 7 Aralık 2026 tarihinde yayımlanan `a2c62f7` sürümünde arka plan ayrı yüklenebilir/gizlenebilir, hikâye saati düzenlenebilir ve platformlar seçim kutularıyla yönetilebilir. [Ayrıntılı özellik ve kontrol kaydı](Sade_Karakter_Mobil_Menu_ve_Arka_Plan.md). Canlı form kaydetmeden açılarak doğrulandı.
 
 
-## 9 Aralık 2026 · Yorum denetimi (henüz yayımlanmadı)
+## 9 Aralık 2026 · Yorum denetimi
 
 Yönetim ekranında Oyun kataloğu ve Yorum denetimi bölümleri bulunur. Denetimde oyun incelemeleri, inceleme yanıtları, liste yorumları ve liste yanıtları ayrı filtrelenir; metin veya oyuncu adıyla aranır. Her kaldırma işlemi hedef metni gösteren onay penceresinden geçer. İnceleme metni kaldırılırken puanı korunur; ilgili beğeni ve yanıtlar kaldırılır. Liste yorumu kaldırılırsa altındaki yanıtlar da kaldırılır. İşlemler sunucuda yönetici rolü, Origin ve CSRF kontrolü ister. Normal kullanıcı ve konuklar denetim uçlarına erişemez.
 
-Yeni uçlar: `GET /api/admin/moderation`, `DELETE /api/admin/moderation/{kind}/{id}`. Yeni liste yanıtı türü için `0019_list_comment_replies` geçişi gerekir. Bu değişiklikler canlı veritabanına uygulanmadı. Ayrı PostgreSQL testlerinde 41 kontrol, dört ekran boyutunda 28 yorum/yanıt/sayfalama kontrolü geçti. Docker ve geçici test servisleri kapatıldı.
+Yeni uçlar: `GET /api/admin/moderation`, `DELETE /api/admin/moderation/{kind}/{id}`. Yeni liste yanıtı türü için `0019_list_comment_replies` geçişi gerekir. Geçiş canlı veritabanına uygulandı; yorum denetimi canlıda açılarak doğrulandı. Ayrı PostgreSQL testlerinde 41 kontrol, dört ekran boyutunda 28 yorum/yanıt/sayfalama kontrolü geçti. Docker ve geçici test servisleri kapatıldı.

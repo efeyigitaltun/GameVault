@@ -2,6 +2,14 @@
 
 **Güncel adres:** https://gamevault-e.me
 
+## 9 Aralık 2026 · Liste yanıtları, yorum denetimi ve sayfalama
+
+- Canlı uygulama **`c8ec8b6`**. Render **`dep-dcc9p80n74is73cmpr30`** dağıtımı **Deploy succeeded / Live** olarak doğrulandı. Auto-Deploy kapalı kaldı; test edilen commit elle dağıtıldı.
+- Oyun detayının üstünde hafif görsel geçişi, liste yorumlarına yanıtlar, yönetici yorum denetimi ve numaralı sayfalama yayımlandı. Yönetici inceleme metnini kaldırırken puan korunur; kaldırma açık onay ister.
+- `0019_list_comment_replies` yeni yanıt tablosunu ekledi. Mevcut hesap, oyun, puan, yorum ve liste sayılarında kayıp yok. Toplam 366 oyun kaydı, 362 açık oyun var. Canlı kontrol yalnızca okuma yaptı; kullanıcı içeriği oluşturulmadı veya kaldırılmadı.
+- Sağlık/PostgreSQL, yeni JS dosyası, liste yanıtı API'si ve konuk için yönetim API'sinin 401 yanıtı doğrulandı. Tarayıcıda Keşfet 2. sayfaya geçti; liste yorumunun yanıt alanı ve yönetici panelindeki dört denetim türü açıldı.
+- Yayın öncesinde 41 PostgreSQL ve dört ekran boyutunda 28 arayüz kontrolü geçti. Derleme ve değişen Python dosyalarının Ruff kontrolü başarılı; mevcut beş lint uyarısı sürüyor. Docker ve geçici yerel servisler kapalı.
+
 ## 8 Aralık 2026 · Kapaklar, arka planlar ve yorum adları
 
 - Canlı uygulama **`18a4670`**. Render **`dep-dcc38qifngtc7391sm70`**, 8 Aralık 2026 **19:46:34 Türkiye saati** başlangıcıyla **Deploy succeeded** oldu. Auto-Deploy kapalı kaldı.
