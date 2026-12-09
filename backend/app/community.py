@@ -11,7 +11,7 @@ from sqlalchemy.dialects.postgresql import insert
 from app.auth import throttle
 from app.auth_models import Profile
 from app.avatar_options import avatar_info
-from app.game_list_models import PlayerList, PlayerListComment
+from app.game_list_models import PlayerList, PlayerListComment, PlayerListCommentReply
 from app.game_lists import Viewer, find_list
 from app.models import Game
 from app.personal import Database, Owner, Writer, no_cache
@@ -85,6 +85,7 @@ class CommentView(ApiModel):
     id: int
     author: str
     author_display_name: str
+    reply_count: int = 0
     author_avatar: PublicAvatar | None = None
     text: str
     is_spoiler: bool
@@ -98,10 +99,17 @@ class CommentPage(ApiModel):
     offset: int
 
 
-def comment_view(db, row, profile=None):
+def comment_view(db, row, profile=None, reply_count=None):
     profile = profile or db.get(Profile, row.user_id)
     return {
         'id': row.id,
+        'reply_count': reply_count
+        if reply_count is not None
+        else db.scalar(
+            select(func.count())
+            .select_from(PlayerListCommentReply)
+            .where(PlayerListCommentReply.comment_id == row.id)
+        ),
         'author': profile.username,
         'author_display_name': profile.display_name,
         'author_avatar': avatar_info(profile, profile.username) if profile.is_public else None,
@@ -134,8 +142,17 @@ def comments(
             select(Profile).where(Profile.user_id.in_([r.user_id for r in rows]))
         ).all()
     }
+    counts = dict(
+        db.execute(
+            select(PlayerListCommentReply.comment_id, func.count())
+            .where(PlayerListCommentReply.comment_id.in_([row.id for row in rows]))
+            .group_by(PlayerListCommentReply.comment_id)
+        ).all()
+    )
     return {
-        'items': [comment_view(db, row, profiles[row.user_id]) for row in rows],
+        'items': [
+            comment_view(db, row, profiles[row.user_id], counts.get(row.id, 0)) for row in rows
+        ],
         'total': db.scalar(
             select(func.count())
             .select_from(PlayerListComment)

@@ -76,3 +76,19 @@ class PlayerListComment(Base):
     is_spoiler: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class PlayerListCommentReply(Base):
+    __tablename__ = 'player_list_comment_replies'
+    __table_args__ = (
+        CheckConstraint('char_length(btrim(text)) BETWEEN 1 AND 2000', name='ck_list_reply_text'),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    comment_id: Mapped[int] = mapped_column(
+        ForeignKey('player_list_comments.id', ondelete='CASCADE'), index=True
+    )
+    user_id: Mapped[int] = mapped_column(ForeignKey('users.id', ondelete='CASCADE'), index=True)
+    text: Mapped[str] = mapped_column(Text)
+    is_spoiler: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

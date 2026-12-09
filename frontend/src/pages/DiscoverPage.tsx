@@ -1,3 +1,4 @@
+import { Pagination } from '../components/Pagination';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { Action } from '../components/Action';
@@ -196,28 +197,17 @@ export function DiscoverPage() {
         </div>
       )}
       {catalog.data && (catalog.data.total > catalog.data.limit || page > 1) && (
-        <nav className={styles.pageActions} aria-label="Katalog sayfaları">
-          <Action
-            disabled={page === 1}
-            onClick={() => {
-              const next = new URLSearchParams(params);
-              next.set('sayfa', String(page - 1));
-              setParams(next);
-            }}
-          >
-            ÖNCEKİ
-          </Action>
-          <Action
-            disabled={catalog.data.offset + catalog.data.limit >= catalog.data.total}
-            onClick={() => {
-              const next = new URLSearchParams(params);
-              next.set('sayfa', String(page + 1));
-              setParams(next);
-            }}
-          >
-            SONRAKİ
-          </Action>
-        </nav>
+        <Pagination
+          label="Katalog sayfaları"
+          total={catalog.data.total}
+          limit={catalog.data.limit}
+          offset={(page - 1) * catalog.data.limit}
+          onChange={(offset) => {
+            const next = new URLSearchParams(params);
+            next.set('sayfa', String(Math.floor(offset / catalog.data!.limit) + 1));
+            setParams(next);
+          }}
+        />
       )}
 
       {draft && (

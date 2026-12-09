@@ -55,8 +55,8 @@ def check_writable(game):
         raise HTTPException(409, 'Arşivlenmiş oyunun incelemesine yanıt yazılamaz.')
 
 
-def reply_view(db, reply):
-    profile = db.get(Profile, reply.user_id)
+def reply_view(db, reply, profile=None):
+    profile = profile or db.get(Profile, reply.user_id)
     return {
         'id': reply.id,
         'author': profile.username,

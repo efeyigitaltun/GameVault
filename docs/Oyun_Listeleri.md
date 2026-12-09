@@ -46,3 +46,10 @@ Son kontrol sonucu (6 Aralık 2026): mevcut 245 Python testi başarılı; düzel
 Ana sayfa ve liste ekranı açıldı; liste oluşturma penceresinde oyunlar yüklendi ve varsayılan özel paylaşım doğrulandı. Kaydetmeden kapatıldı. Katalogda 600 × 900 kapaklar, sol alttaki gerçek puan rozetleri ve krem açılır filtreler doğrulandı. Ana menüde ilk ok tuşu seçimi değiştirdi; arka plana tıklama sonrası ok tuşu çalışmaya devam etti. Apex inceleme penceresindeki yıldız dolgusu beyaz (`rgb(255,255,255)`) ve mevcut puan 4 olarak doğrulandı; kaydetmeden kapatıldı. Yeni liste, oyun puanı veya kullanıcı kaydı oluşturulmadı; e-posta ve Gemini isteği gönderilmedi. Sağlık ve liste API kontrolleri HTTP 200 döndü. Sesin ilk tuşla açılması tarayıcı testlerinde doğrulandı; canlı kontrolde fiziksel ses duyumu ölçülmedi.
 
 GitHub main ve bilgisayardaki asıl proje klasörü `2afe79f` sürümüne eşitlendi. Özel ayarlar ve mevcut belgeler hash kontrolüyle korundu. Auto-Deploy kapalı kaldı. Docker açılmadı.
+
+
+## 9 Aralık 2026 · Liste yorumlarına yanıtlar (henüz yayımlanmadı)
+
+Liste yorumunun altındaki Yanıtla düğmesi yanıtları ve formu açar. Kullanıcı kendi yanıtını düzenleyebilir veya onaylayarak kaldırabilir; spoiler metni isteğe bağlı gizlenir. Yanıtlar ana yorumun ve listenin gizliliğini izler. Yorum/liste kaldırılınca yanıtları da kaldırılır. Liste sonradan özel yapılsa da yanıt sahibi kendi eski yanıtını geri çekebilir. Görünen ad güncel profilden, profil bağlantısı sabit kullanıcı adından alınır.
+
+`0019_list_comment_replies` yalnızca yeni yanıt tablosunu ekler; mevcut yorumlara dokunmaz. Dolu yanıt tablosu için downgrade engellenir. Canlıya geçerken önce migration uygulanmalıdır. Keşfet, listeler, kişisel/açık kütüphane ve yönetim sayfaları ortak numaralı sayfalamayı kullanır; arama/filtreler sayfa değişiminde korunur. Detay sayfasının üst görsel maskesi çok hafif başlayıp ilk yüzde 12 içinde tamamen görünür olur.

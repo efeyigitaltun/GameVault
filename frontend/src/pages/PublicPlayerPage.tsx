@@ -1,3 +1,4 @@
+import { Pagination } from '../components/Pagination';
 import { useEffect } from 'react';
 import { useParams, useSearchParams } from 'react-router';
 import { useApi } from '../hooks/useApi';
@@ -131,18 +132,13 @@ export function PublicPlayerPage() {
                   </div>
                 )}
                 {(page > 1 || library.data.total > 24) && (
-                  <nav className={styles.pagination} aria-label="Paylaşılan kütüphane sayfaları">
-                    <button disabled={page === 1} onClick={() => change('sayfa', String(page - 1))}>
-                      ← Önceki
-                    </button>
-                    <span>Sayfa {page}</span>
-                    <button
-                      disabled={page * 24 >= library.data.total}
-                      onClick={() => change('sayfa', String(page + 1))}
-                    >
-                      Sonraki →
-                    </button>
-                  </nav>
+                  <Pagination
+                    label="Paylaşılan kütüphane sayfaları"
+                    total={library.data.total}
+                    limit={24}
+                    offset={(page - 1) * 24}
+                    onChange={(offset) => change('sayfa', String(offset / 24 + 1))}
+                  />
                 )}
               </>
             )

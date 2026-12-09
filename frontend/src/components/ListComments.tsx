@@ -1,3 +1,4 @@
+import { ListCommentReplies } from './ListCommentReplies';
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link } from 'react-router';
@@ -13,6 +14,7 @@ interface Comment {
   id: number;
   author: string;
   authorDisplayName?: string;
+  replyCount?: number;
   authorAvatar: { key: string; url: string } | null;
   text: string;
   isSpoiler: boolean;
@@ -198,6 +200,11 @@ export function ListComments({ listId, isOwner }: { listId: number; isOwner: boo
                     </button>
                   )}
                 </div>
+                <ListCommentReplies
+                  listId={listId}
+                  commentId={comment.id}
+                  initialCount={comment.replyCount ?? 0}
+                />
                 {deleting === comment.id && (
                   <div className={styles.confirm}>
                     <p>Bu yorum kaldırılsın mı?</p>

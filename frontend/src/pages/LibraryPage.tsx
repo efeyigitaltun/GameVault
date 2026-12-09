@@ -1,3 +1,4 @@
+import { Pagination } from '../components/Pagination';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useAuth } from '../auth/AuthContext';
@@ -209,23 +210,13 @@ export function LibraryPage() {
               </div>
             )}
             {(page > 1 || data.total > 24) && (
-              <nav className={styles.pagination} aria-label="Kütüphane sayfaları">
-                <button
-                  disabled={page === 1}
-                  className={personalStyles.secondary}
-                  onClick={() => updateFilter('sayfa', String(page - 1))}
-                >
-                  ← Önceki
-                </button>
-                <span>Sayfa {page}</span>
-                <button
-                  disabled={page * 24 >= data.total}
-                  className={personalStyles.secondary}
-                  onClick={() => updateFilter('sayfa', String(page + 1))}
-                >
-                  Sonraki →
-                </button>
-              </nav>
+              <Pagination
+                label="Kütüphane sayfaları"
+                total={data.total}
+                limit={24}
+                offset={(page - 1) * 24}
+                onChange={(offset) => updateFilter('sayfa', String(offset / 24 + 1))}
+              />
             )}
           </>
         )

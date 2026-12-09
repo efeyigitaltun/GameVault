@@ -1,3 +1,5 @@
+import { Pagination } from '../components/Pagination';
+import { AdminModeration } from '../components/AdminModeration';
 import { useEffect, useState } from 'react';
 import { Navigate, useSearchParams } from 'react-router';
 import { useAuth } from '../auth/AuthContext';
@@ -36,7 +38,32 @@ export function AdminPage() {
         </div>
       </section>
     );
-  return <AdminCatalog />;
+  return <AdminWorkspace />;
+}
+
+function AdminWorkspace() {
+  const [section, setSection] = useState('games');
+  return (
+    <section className={styles.page}>
+      <div className={styles.actions} aria-label="Yönetim bölümleri">
+        <button
+          className={styles.sectionButton}
+          aria-pressed={section === 'games'}
+          onClick={() => setSection('games')}
+        >
+          Oyun kataloğu
+        </button>
+        <button
+          className={styles.sectionButton}
+          aria-pressed={section === 'comments'}
+          onClick={() => setSection('comments')}
+        >
+          Yorum denetimi
+        </button>
+      </div>
+      {section === 'games' ? <AdminCatalog /> : <AdminModeration />}
+    </section>
+  );
 }
 
 function AdminCatalog() {
@@ -190,22 +217,13 @@ function AdminCatalog() {
                 <Action onClick={() => setParams({})}>FİLTRELERİ TEMİZLE</Action>
               </section>
             )}
-            {(offset > 0 || offset + 20 < catalog.data.total) && (
-              <div className={styles.actions}>
-                <Action
-                  disabled={!offset}
-                  onClick={() => filter({ offset: String(Math.max(0, offset - 20)) })}
-                >
-                  ÖNCEKİ
-                </Action>
-                <Action
-                  disabled={offset + 20 >= catalog.data.total}
-                  onClick={() => filter({ offset: String(offset + 20) })}
-                >
-                  SONRAKİ
-                </Action>
-              </div>
-            )}
+            <Pagination
+              label="Yönetim katalog sayfaları"
+              total={catalog.data.total}
+              limit={20}
+              offset={offset}
+              onChange={(next) => filter({ offset: String(next) })}
+            />
           </>
         )
       )}

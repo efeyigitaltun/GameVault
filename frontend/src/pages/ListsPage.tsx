@@ -1,3 +1,4 @@
+import { Pagination } from '../components/Pagination';
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useAuth } from '../auth/AuthContext';
@@ -74,21 +75,15 @@ export function ListsPage() {
         </div>
       )}
       {lists.data && lists.data.total > 12 && (
-        <nav className={styles.heading} aria-label="Liste sayfaları">
-          <Action
-            disabled={page === 1}
-            onClick={() => setParams({ ...(mine ? { benim: '1' } : {}), sayfa: String(page - 1) })}
-          >
-            ÖNCEKİ
-          </Action>
-          <span>Sayfa {page}</span>
-          <Action
-            disabled={page * 12 >= lists.data.total}
-            onClick={() => setParams({ ...(mine ? { benim: '1' } : {}), sayfa: String(page + 1) })}
-          >
-            SONRAKİ
-          </Action>
-        </nav>
+        <Pagination
+          label="Liste sayfaları"
+          total={lists.data.total}
+          limit={12}
+          offset={(page - 1) * 12}
+          onChange={(offset) =>
+            setParams({ ...(mine ? { benim: '1' } : {}), sayfa: String(offset / 12 + 1) })
+          }
+        />
       )}
       {editing && auth.user && (
         <ListEditor
