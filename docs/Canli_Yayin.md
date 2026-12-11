@@ -2,6 +2,12 @@
 
 **Güncel adres:** https://gamevault-e.me
 
+## 12 Aralık 2026 · Oyun kısaltmaları ve numaralı arama
+
+- Canlı uygulama **`b02697f`**. Render **`dep-dce6mc5g1s2s73au5kbg`**, Türkiye saatiyle **00:29:20** başlangıcıyla **41,3 saniyede Deploy succeeded** oldu. Auto-Deploy kapalı kaldı.
+- Hades 2 / Hades II, GTA, COD, NFS, TLOU, GOW ve diğer yaygın kısaltmalar Keşfet, kütüphane ve yönetim panelinde destekleniyor. Bitişik yazımlar ve Romen/normal numaralar eşleşir; mevcut filtreler ve sayfalama korunur.
+- 63 PostgreSQL testi geçti. Canlıdaki 16 arama yanıtı beklenen sonuçlarla eşleşti; tarayıcıda Hades 2 aramasının Hades II sonucunu verdiği doğrulandı. Sağlık/PostgreSQL başarılı, katalog 723 oyun. Veri/şema değişmedi; Docker/yerel servis açılmadı. [Arama davranışı ve kontroller](Oyun_Arama.md).
+
 ## 11 Aralık 2026 · 100 oyun daha
 
 - Canlı kataloğa **100 yeni oyun daha** eklendi; açık oyun sayısı **623 → 723** oldu. Mevcut oyunlar ve kişisel kayıtlar işlem içi hash kontrolüyle korundu.

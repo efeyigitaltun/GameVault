@@ -34,4 +34,6 @@ Veritabanındaki adlar ve `search_title` alanları değiştirilmedi; şema geçi
 
 ## Yayın durumu
 
-Kod hazır ve test edildi. Bu kayıt hazırlanırken Render’a yeni uygulama sürümü dağıtılmadı; canlı aramanın değişmesi için bu kodun yayımlanması gerekir.
+12 Aralık 2026 tarihinde kullanıcı talebiyle `b02697f613218654439ecfd6b2a13cf90b129cd2` sürümü yayımlandı. Render `dep-dce6mc5g1s2s73au5kbg`, Türkiye saatiyle 00:29:20 başlangıcıyla 41,3 saniyede **Deploy succeeded** oldu. Auto-Deploy kapalı kaldı.
+
+Canlıdaki 16 arama yanıtı, test edilen sonuçlarla eşleşti. Tarayıcıda Hades 2 aramasının Hades II kartını gösterdiği doğrulandı. Sağlık/PostgreSQL başarılı; katalog 723 oyun. Şema veya kullanıcı verisi değişikliği yapılmadı; Docker/yerel servis açılmadı.
