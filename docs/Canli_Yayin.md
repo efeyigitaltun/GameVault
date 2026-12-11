@@ -2,6 +2,12 @@
 
 **Güncel adres:** https://gamevault-e.me
 
+## 11 Aralık 2026 · 100 yeni oyun
+
+- Canlı kataloğa **100 yeni oyun** eklendi; açık oyun sayısı **523 → 623** oldu. Dövüş, strateji, simülasyon, hayatta kalma ve RPG türlerinden oyunlar bulunuyor. Mevcut oyunlar ve kişisel kayıtlar işlem içi hash kontrolüyle korundu.
+- Her oyunun dikey kapağı ve ayrı geniş arka planı görsel olarak kontrol edildi. Canlıdaki 100 detay ve 200 görsel yanıtı doğrulandı; dosya hash değerleri eşleşti. Sağlık/PostgreSQL başarılı.
+- Yalnızca katalog verisi değişti; kod ve şema değişikliği, Render dağıtımı veya Docker açılması gerekmedi. [Oyunların tam listesi ve kaynaklar](Oyun_Katalogu_2026-12-11_100_Oyun.md).
+
 ## 9 Aralık 2026 · İstenen oyunlar ve seriler
 
 - **161 yeni oyun** eklendi; açık katalog **362 → 523** oldu. Prototype'ın dikey kapağı ve yanlış Xeno Runners adıyla görünen Path of Exile 2 kaydı düzeltildi. Mevcut puan, yorum ve kütüphane kayıtları korundu.
