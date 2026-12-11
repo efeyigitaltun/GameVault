@@ -2,6 +2,12 @@
 
 **Güncel adres:** https://gamevault-e.me
 
+## 11 Aralık 2026 · 100 oyun daha
+
+- Canlı kataloğa **100 yeni oyun daha** eklendi; açık oyun sayısı **623 → 723** oldu. Mevcut oyunlar ve kişisel kayıtlar işlem içi hash kontrolüyle korundu.
+- Kapak ve arka plan çiftleri görsel olarak incelendi. Canlıdaki 100 detay ve 200 görsel yanıtı doğrulandı; dosya hash değerleri eşleşti. Sağlık kontrolü başarılı.
+- Yalnızca katalog verisi değişti. Kod/şema değişikliği, Render dağıtımı veya Docker açılması gerekmedi. [Oyunların tam listesi ve kaynaklar](Oyun_Katalogu_2026-12-11_Ek_100_Oyun.md).
+
 ## 11 Aralık 2026 · 100 yeni oyun
 
 - Canlı kataloğa **100 yeni oyun** eklendi; açık oyun sayısı **523 → 623** oldu. Dövüş, strateji, simülasyon, hayatta kalma ve RPG türlerinden oyunlar bulunuyor. Mevcut oyunlar ve kişisel kayıtlar işlem içi hash kontrolüyle korundu.
