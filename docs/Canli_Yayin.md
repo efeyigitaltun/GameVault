@@ -2,6 +2,12 @@
 
 **Güncel adres:** https://gamevault-e.me
 
+## 12 Aralık 2026 · 100 yeni oyun
+
+- Canlı kataloğa **100 yeni oyun** eklendi; açık oyun sayısı **723 → 823** oldu. Hikâye, görsel roman, bulmaca ve platform oyunları ağırlıklı bu pakette Yakuza, Ace Attorney, Danganronpa, Sonic ve Crash oyunları da bulunuyor. Eski oyunlar ve kişisel kayıtlar işlem içi hash kontrolüyle korundu.
+- Kapak ve arka plan çiftleri görsel olarak incelendi. 14 arka plan daha iyi resmi sahnelerle değiştirildi. Canlıdaki 100 detay ve 200 görsel yanıtı dosya hash değerleriyle doğrulandı; sağlık/PostgreSQL başarılı.
+- Yalnızca katalog verisi değişti; uygulama **`b02697f`** olarak kaldı. Kod/şema değişikliği, Render dağıtımı veya Docker açılması gerekmedi. [Oyunların tam listesi ve kaynaklar](Oyun_Katalogu_2026-12-12_100_Oyun.md).
+
 ## 12 Aralık 2026 · Oyun kısaltmaları ve numaralı arama
 
 - Canlı uygulama **`b02697f`**. Render **`dep-dce6mc5g1s2s73au5kbg`**, Türkiye saatiyle **00:29:20** başlangıcıyla **41,3 saniyede Deploy succeeded** oldu. Auto-Deploy kapalı kaldı.
