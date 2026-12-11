@@ -30,7 +30,7 @@ from app.game_covers import (
 )
 from app.models import Game, Genre, Platform, Tag
 from app.schemas import ApiModel
-from app.search import search_key
+from app.search import game_search, search_key
 from app.seed import reference
 
 router = APIRouter(prefix='/api/admin', tags=['Administration'])
@@ -269,8 +269,8 @@ def list_games(
 ):
     response.headers['Cache-Control'] = 'no-store'
     conditions = []
-    if query := search_key(q.strip()):
-        conditions.append(Game.search_title.contains(query, autoescape=True))
+    if q.strip():
+        conditions.append(game_search(Game.search_title, q))
     if status != 'all':
         conditions.append(Game.is_archived.is_(status == 'archived'))
     total = db.scalar(select(func.count()).select_from(Game).where(*conditions))

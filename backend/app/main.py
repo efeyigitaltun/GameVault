@@ -1,35 +1,37 @@
-from typing import Annotated, Literal
 import logging
+from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Response
-from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from sqlalchemy import func, select, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from app.database import get_session
-from app.models import Game, Genre, Platform, game_genres, game_platforms
-from app.schemas import CatalogOptions, GameDetail, GameList
-from app.search import search_key
-from app.auth import router as auth_router, AuthSession, current_session
-from app.personal import router as personal_router
+from app.admin import router as admin_router
+from app.auth import AuthSession, current_session
+from app.auth import router as auth_router
+from app.avatars import router as avatars_router
+from app.catalog import game_data, rating_stats, rating_totals
 from app.character import router as character_router
 from app.character_ai import router as character_ai_router
-from app.avatars import router as avatars_router
-from app.players import router as players_router
-from app.admin import router as admin_router
-from app.password_reset import router as password_reset_router
-from app.email_verification import router as email_verification_router
-from app.google_login import GoogleCallbackPrivacy, router as google_router
-from app.game_covers import router as game_covers_router
-from app.review_replies import router as review_replies_router
-from app.game_lists import router as game_lists_router
 from app.community import router as community_router
+from app.database import get_session
+from app.email_verification import router as email_verification_router
+from app.game_covers import router as game_covers_router
+from app.game_lists import router as game_lists_router
+from app.google_login import GoogleCallbackPrivacy
+from app.google_login import router as google_router
 from app.list_comment_replies import router as list_comment_replies_router
+from app.models import Game, Genre, Platform, game_genres, game_platforms
 from app.moderation import router as moderation_router
+from app.password_reset import router as password_reset_router
+from app.personal import router as personal_router
 from app.personal_models import LibraryEntry, Review
-from app.catalog import game_data, rating_stats, rating_totals
+from app.players import router as players_router
+from app.review_replies import router as review_replies_router
+from app.schemas import CatalogOptions, GameDetail, GameList
+from app.search import game_search
 
 DatabaseSession = Annotated[Session, Depends(get_session)]
 logger = logging.getLogger(__name__)
@@ -116,8 +118,8 @@ def create_app() -> FastAPI:
         offset: Annotated[int, Query(ge=0)] = 0,
     ):
         conditions = [Game.is_archived.is_(False)]
-        if query := search_key(q.strip()):
-            conditions.append(Game.search_title.contains(query, autoescape=True))
+        if q.strip():
+            conditions.append(game_search(Game.search_title, q))
         if genre:
             conditions.append(Game.genres.any(Genre.name == genre))
         if platform:

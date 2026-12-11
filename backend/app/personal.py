@@ -12,7 +12,7 @@ from app.database import get_session
 from app.models import Game
 from app.personal_models import LibraryEntry, Review
 from app.schemas import ApiModel, GameSummary
-from app.search import search_key
+from app.search import game_search
 
 Status = Literal['want_to_play', 'playing', 'completed', 'paused', 'dropped']
 STATUSES = ('want_to_play', 'playing', 'completed', 'paused', 'dropped')
@@ -205,9 +205,8 @@ def library_data(
     conditions = [LibraryEntry.user_id == user_id, *visibility]
     if status:
         conditions.append(LibraryEntry.status == status)
-    search_query = search_key(q.strip())
-    if search_query:
-        conditions.append(Game.search_title.contains(search_query, autoescape=True))
+    if q.strip():
+        conditions.append(game_search(Game.search_title, q))
 
     total = db.scalar(select(func.count()).select_from(LibraryEntry).join(Game).where(*conditions))
     ordering = Game.search_title.asc() if sort == 'name' else LibraryEntry.created_at.desc()
