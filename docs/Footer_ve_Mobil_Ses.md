@@ -11,4 +11,6 @@ Mobil ana ekranda menü sesi ve ses açma/kapatma düğmesi kaldırıldı. 899 p
 - Masaüstü, tablet, mobil ve 320 piksel ekranlarda toplam 16 arayüz testi geçti. Footer bağlantıları, yatay taşma, mobil alt çubuğun bağlantıları örtmemesi, mobilde ses bağlamı oluşturulmaması ve masaüstü ses/klavye davranışı kontrol edildi.
 - Testler yerel, sahte API yanıtlarıyla çalıştı. Veritabanı ve Docker kullanılmadı; test sunucusu test bitiminde kapandı.
 
-Kod hazır; bu kayıt hazırlanırken canlıya dağıtılmadı.
+Kullanıcının açık ana dal ve canlı yayın onayıyla `aed4a5ade7d84a3b84809bfba392d7aaa217c280` main dalına aktarıldı ve yayımlandı. Render `dep-dcftmjfb9u1s73cualhg`, 14 Aralık 2026 Türkiye saatiyle 15:04:29 başlangıcıyla 49,1 saniyede **Deploy succeeded** oldu. Auto-Deploy kapalı kaldı.
+
+Canlı tarayıcıda 390 × 844 mobil görünümde footer ve alt bağlantıların sabit menünün üstünde kaldığı doğrulandı. Mobil ana ekranda ses düğmesi sayısı 0, 1440 × 900 masaüstü görünümde 1 oldu. Geçici ekran boyutu ayarı sıfırlandı. Canlı JS/CSS dosyalarının hash değerleri test edilen derlemeyle eşleşti. Üç bilgi sayfası ve API sağlığı başarılı; katalog 823 oyun. Kullanıcı verileri veya veritabanı şeması değiştirilmedi.

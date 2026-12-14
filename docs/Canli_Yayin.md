@@ -2,6 +2,12 @@
 
 **Güncel adres:** https://gamevault-e.me
 
+## 14 Aralık 2026 · Footer ve mobil menü sesi
+
+- Kullanıcının açık onayıyla **`aed4a5a`** main dalına aktarıldı ve canlıya alındı. Render **`dep-dcftmjfb9u1s73cualhg`**, Türkiye saatiyle **15:04:29** başlangıcıyla **49,1 saniyede Deploy succeeded** oldu. Auto-Deploy kapalı kaldı.
+- İç sayfalara ortak footer eklendi. Mobil ana ekranda menü sesi ve ses düğmesi kaldırıldı; masaüstü ses tercihi korundu.
+- Üretim derlemesi ve 16 yerel arayüz testi başarılı. Canlı tarayıcıda mobil footer ve mobil/masaüstü ses düğmesi kontrolleri yapıldı. JS/CSS hash değerleri derlemeyle eşleşti; bilgi bağlantıları ve API sağlığı başarılı, katalog 823 oyun. Veritabanı değişmedi. [Ayrıntılar](Footer_ve_Mobil_Ses.md).
+
 ## 12 Aralık 2026 · 100 yeni oyun
 
 - Canlı kataloğa **100 yeni oyun** eklendi; açık oyun sayısı **723 → 823** oldu. Hikâye, görsel roman, bulmaca ve platform oyunları ağırlıklı bu pakette Yakuza, Ace Attorney, Danganronpa, Sonic ve Crash oyunları da bulunuyor. Eski oyunlar ve kişisel kayıtlar işlem içi hash kontrolüyle korundu.
