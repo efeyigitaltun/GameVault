@@ -5,6 +5,7 @@ import { AuthPage } from './pages/AuthPage';
 import { ProtectedPage } from './pages/AccountPage';
 import { Modal } from './components/Modal';
 import { Feedback } from './components/Feedback';
+import { SiteFooter } from './components/SiteFooter';
 import { useEscapeToHome } from './hooks/useEscapeToHome';
 import { DiscoverPage } from './pages/DiscoverPage';
 import { GameDetailPage } from './pages/GameDetailPage';
@@ -171,6 +172,7 @@ export default function App() {
           />
         </Routes>
       </main>
+      <SiteFooter />
       <nav className={styles.bottomNav} aria-label="Mobil gezinme">
         <Link to="/kesfet" className={activeExplore ? styles.active : ''}>
           Keşfet

@@ -1,5 +1,7 @@
 .app {
-  min-height: max(100svh, 1080px);
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
   background: var(--surface-page);
   background-attachment: fixed;
 }
@@ -73,6 +75,8 @@
   font-weight: 700;
 }
 .main {
+  flex: 1;
+  width: 100%;
   max-width: calc(var(--content-width) + 2 * var(--page-gutter));
   padding: 36px var(--page-gutter) 64px;
   margin: auto;
@@ -225,7 +229,7 @@
   }
   .main {
     padding-top: 24px;
-    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    padding-bottom: 32px;
   }
   .bottomNav {
     position: fixed;

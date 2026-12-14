@@ -73,9 +73,13 @@ test('guest keyboard fallback respects locked sections and normal footer control
   await expect(page.getByRole('status')).toContainText('önce giriş yapmalısın');
   await expect(page).toHaveURL(/\/$/);
   const sound = page.getByRole('button', { name: 'Menü sesi', exact: true });
-  await sound.focus();
-  await page.keyboard.press('Enter');
-  await expect(sound).toHaveAttribute('aria-pressed', 'false');
+  if (await sound.isVisible()) {
+    await sound.focus();
+    await page.keyboard.press('Enter');
+    await expect(sound).toHaveAttribute('aria-pressed', 'false');
+  } else {
+    await expect(sound).toHaveCount(0);
+  }
   await expect(page).toHaveURL(/\/$/);
   await clickBackground(page);
   await page.keyboard.press('Home');

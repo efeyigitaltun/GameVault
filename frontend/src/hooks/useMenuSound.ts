@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+const mobileMenu = '(max-width: 899px), (hover: none) and (pointer: coarse)';
+const soundAvailable = () => !window.matchMedia(mobileMenu).matches;
+
 export function useMenuSound() {
+  const [available, setAvailable] = useState(soundAvailable);
   const audio = useRef<AudioContext | null>(null);
   const lastPlayed = useRef(-Infinity);
   const pending = useRef(false);
@@ -12,6 +16,19 @@ export function useMenuSound() {
     }
   });
   const mutedRef = useRef(muted);
+  useEffect(() => {
+    const media = window.matchMedia(mobileMenu);
+    const update = () => {
+      setAvailable(!media.matches);
+      if (media.matches) {
+        const context = audio.current;
+        audio.current = null;
+        if (context && context.state !== 'closed') void context.close().catch(() => {});
+      }
+    };
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
   useEffect(
     () => () => {
       const context = audio.current;
@@ -22,7 +39,7 @@ export function useMenuSound() {
   );
 
   const activate = useCallback(() => {
-    if (mutedRef.current || typeof AudioContext === 'undefined') return;
+    if (!soundAvailable() || mutedRef.current || typeof AudioContext === 'undefined') return;
     try {
       audio.current ??= new AudioContext();
       if (audio.current.state === 'suspended') void audio.current.resume().catch(() => {});
@@ -36,7 +53,13 @@ export function useMenuSound() {
     const context = audio.current;
     if (mutedRef.current || !context || pending.current) return;
     const emit = () => {
-      if (audio.current !== context || mutedRef.current || context.state !== 'running') return;
+      if (
+        !soundAvailable() ||
+        audio.current !== context ||
+        mutedRef.current ||
+        context.state !== 'running'
+      )
+        return;
       if (performance.now() - lastPlayed.current < 70) return;
       lastPlayed.current = performance.now();
       const tone = context.createOscillator();
@@ -82,5 +105,5 @@ export function useMenuSound() {
       /* Oturum tercihi. */
     }
   }
-  return { muted, activate, play, toggle };
+  return { available, muted, activate, play, toggle };
 }
