@@ -2,6 +2,12 @@
 
 **Güncel adres:** https://gamevault-e.me
 
+## 14 Aralık 2026 · Footer sosyal ikonları ve bağlantı sütunları
+
+- Canlı uygulama **`1ee5c25`**. Render **`dep-dcfts00473hc73ds7k5g`**, Türkiye saatiyle **15:16:00** başlangıcıyla **53,1 saniyede başarılı / Live** oldu. Auto-Deploy kapalı kaldı.
+- Instagram, Discord, X ve YouTube ikonları eklendi; hesaplar henüz olmadığından bağlantısızdır. Kısayollar ve bilgi bağlantıları alt alta düzenlendi.
+- Derleme/lint ve dört ekran boyutunda footer kontrolleri geçti. Canlı mobil görünümde dört ikon ve dikey sütunlar doğrulandı. JS/CSS hash değerleri eşleşti; sağlık ve katalog başarılı. [Ayrıntılar](Footer_ve_Mobil_Ses.md).
+
 ## 14 Aralık 2026 · Footer ve mobil menü sesi
 
 - Kullanıcının açık onayıyla **`aed4a5a`** main dalına aktarıldı ve canlıya alındı. Render **`dep-dcftmjfb9u1s73cualhg`**, Türkiye saatiyle **15:04:29** başlangıcıyla **49,1 saniyede Deploy succeeded** oldu. Auto-Deploy kapalı kaldı.
