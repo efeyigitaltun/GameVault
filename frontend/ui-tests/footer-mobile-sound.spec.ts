@@ -14,7 +14,7 @@ test('footer links are reachable without horizontal overflow or the mobile bar c
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     const mobileBar = page.getByRole('navigation', { name: 'Mobil gezinme' });
     if (await mobileBar.isVisible()) {
-      await footer.getByRole('link', { name: 'Kullanım koşulları' }).scrollIntoViewIfNeeded();
+      await page.keyboard.press('Control+End');
       const link = (await footer.getByRole('link', { name: 'Kullanım koşulları' }).boundingBox())!;
       const bar = (await mobileBar.boundingBox())!;
       expect(link.y + link.height).toBeLessThanOrEqual(bar.y);
